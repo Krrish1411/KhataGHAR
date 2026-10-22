@@ -72,7 +72,7 @@ Unlike traditional finance apps that store your financial history on corporate c
 ### Installation
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/khata-ghar.git
+git clone https://github.com/Krrish1411/khata-ghar.git
 cd khata-ghar
 
 # 2. Install dependencies
