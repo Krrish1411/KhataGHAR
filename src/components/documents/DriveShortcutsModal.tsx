@@ -69,7 +69,7 @@ export const DriveShortcutsModal: React.FC<DriveShortcutsModalProps> = ({
           </div>
           <div>
             <h3 className="font-display font-bold text-base text-ink leading-tight">Keyboard Shortcuts</h3>
-            <p className="text-[11px] text-ink/50 font-normal">Supercharge your document vault navigation</p>
+            <p className="text-sm text-muted font-normal">Supercharge your document vault navigation</p>
           </div>
         </div>
       }
@@ -78,7 +78,7 @@ export const DriveShortcutsModal: React.FC<DriveShortcutsModalProps> = ({
       <div className="space-y-4 py-1">
         {shortcutGroups.map((group) => (
           <div key={group.category} className="space-y-1.5">
-            <h4 className="text-[11px] font-bold uppercase tracking-wider text-ink/40 px-1">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-muted px-1">
               {group.category}
             </h4>
             <div className="divide-y divide-line/60 rounded-2xl border border-line bg-surface/40 overflow-hidden shadow-xs">
@@ -91,7 +91,7 @@ export const DriveShortcutsModal: React.FC<DriveShortcutsModalProps> = ({
                     <span className="shrink-0">{item.icon}</span>
                     <span className="font-medium">{item.desc}</span>
                   </div>
-                  <kbd className="px-2.5 py-1 bg-surface-2 border border-line rounded-lg font-mono text-[11px] font-semibold text-ink shadow-2xs whitespace-nowrap">
+                  <kbd className="px-2.5 py-1 bg-surface-2 border border-line rounded-lg font-mono text-xs font-semibold text-ink shadow-2xs whitespace-nowrap">
                     {item.key}
                   </kbd>
                 </div>
@@ -100,7 +100,7 @@ export const DriveShortcutsModal: React.FC<DriveShortcutsModalProps> = ({
           </div>
         ))}
 
-        <div className="p-3 bg-brand-50/70 dark:bg-brand-950/40 border border-brand-200/80 dark:border-brand-800/60 rounded-2xl text-[11px] text-brand-800 dark:text-brand-300 flex items-center gap-2">
+        <div className="p-3 bg-brand-50/70 dark:bg-brand-950/40 border border-brand-200/80 dark:border-brand-800/60 rounded-2xl text-xs text-brand-800 dark:text-brand-300 flex items-center gap-2">
           <span>⚡</span>
           <span>
             <strong>Smart Context:</strong> Shortcuts are automatically paused whenever you are typing in search or input fields.

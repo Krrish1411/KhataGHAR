@@ -1,7 +1,7 @@
 {
   "appId": "com.khataghar.desktop",
-  "productName": "KhataGHAR",
-  "copyright": "Copyright © 2026 KhataGHAR Sovereign OS",
+  "productName": "GrowLedger",
+  "copyright": "Copyright © 2026 GrowLedger · Krish Patel",
   "directories": {
     "output": "release",
     "buildResources": "build"
@@ -24,21 +24,21 @@
         "arch": ["x64"]
       }
     ],
-    "artifactName": "KhataGHAR-Windows-Setup-${version}.${ext}"
+    "artifactName": "GrowLedger-Windows-Setup-${version}.${ext}"
   },
   "nsis": {
     "oneClick": false,
     "allowToChangeInstallationDirectory": true,
     "createDesktopShortcut": true,
     "createStartMenuShortcut": true,
-    "shortcutName": "KhataGHAR"
+    "shortcutName": "GrowLedger"
   },
   "portable": {
-    "artifactName": "KhataGHAR-Windows-Portable-${version}.exe"
+    "artifactName": "GrowLedger-Windows-Portable-${version}.exe"
   },
   "linux": {
     "icon": "build/icons",
-    "maintainer": "KhataGHAR <support@khataghar.org>",
+    "maintainer": "Krish Patel <support@growledger.app>",
     "target": [
       {
         "target": "AppImage",
@@ -54,7 +54,7 @@
       }
     ],
     "category": "Office",
-    "artifactName": "KhataGHAR-Linux-${version}-${arch}.${ext}"
+    "artifactName": "GrowLedger-Linux-${version}-${arch}.${ext}"
   },
   "mac": {
     "icon": "build/icon.icns",
@@ -70,6 +70,6 @@
       }
     ],
     "category": "public.app-category.finance",
-    "artifactName": "KhataGHAR-macOS-${version}-${arch}.${ext}"
+    "artifactName": "GrowLedger-macOS-${version}-${arch}.${ext}"
   }
 }

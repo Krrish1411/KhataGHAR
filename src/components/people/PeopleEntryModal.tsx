@@ -6,11 +6,12 @@ import { Button } from '../common/Button';
 import { useVault } from '../../context/VaultContext';
 import { formatDateISO } from '../../utils/dates';
 import type { PeopleLedgerEntry, PeopleEntryType, CurrencyCode, Account, Asset } from '../../types';
-import { Users2, ArrowUpRight, ArrowDownLeft, HandCoins, Landmark, Plus, ShieldCheck, Wallet, Briefcase } from 'lucide-react';
+import { Users2, ArrowUpRight, ArrowDownLeft, HandCoins, Landmark, Plus, ShieldCheck, Wallet, Briefcase, Paperclip, StickyNote } from 'lucide-react';
 import { ContactSelect } from './ContactSelect';
 import { AccountModal } from '../accounts/AccountModal';
 import { AssetModal } from '../assets/AssetModal';
 import { AttachmentField, type AttachmentItem } from '../documents/AttachmentField';
+import { StyledDatePicker } from '../common/StyledDatePicker';
 
 interface PeopleEntryModalProps {
   isOpen: boolean;
@@ -58,6 +59,8 @@ export const PeopleEntryModal: React.FC<PeopleEntryModalProps> = ({
   const [hasInterest, setHasInterest] = useState(entryToEdit?.hasInterest || false);
   const [interestRate, setInterestRate] = useState(entryToEdit?.interestRate ? String(entryToEdit.interestRate) : '');
   const [notes, setNotes] = useState(entryToEdit?.notes || '');
+  const [showNotes, setShowNotes] = useState(Boolean(entryToEdit?.notes));
+  const [showAttachments, setShowAttachments] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
 
@@ -237,7 +240,8 @@ export const PeopleEntryModal: React.FC<PeopleEntryModalProps> = ({
         description="Record informal money lent to, borrowed from, or held for family, friends, or help"
         maxWidth="md"
       >
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="flex flex-col max-h-[80vh]">
+          <div className="flex-1 min-h-0 overflow-y-auto pr-1 space-y-4 no-scrollbar">
           {error && (
             <div className="p-3 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs rounded-xl">
               {error}
@@ -337,7 +341,7 @@ export const PeopleEntryModal: React.FC<PeopleEntryModalProps> = ({
                   <ShieldCheck className="w-4 h-4 text-sky-500" />
                   <span>Custodial Holding Location</span>
                 </div>
-                <span className="text-[10px] font-semibold text-sky-700/80 dark:text-sky-400 bg-sky-100 dark:bg-sky-900/50 px-2 py-0.5 rounded-md">
+                <span className="text-xs font-semibold text-sky-700/80 dark:text-sky-400 bg-sky-100 dark:bg-sky-900/50 px-2 py-0.5 rounded-md">
                   Safekeeping
                 </span>
               </div>
@@ -383,7 +387,7 @@ export const PeopleEntryModal: React.FC<PeopleEntryModalProps> = ({
 
               {heldInType === 'account' && (
                 <div className="space-y-1">
-                  <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     <span>Account Holding Funds</span>
                     <button
                       type="button"
@@ -411,7 +415,7 @@ export const PeopleEntryModal: React.FC<PeopleEntryModalProps> = ({
 
               {heldInType === 'asset' && (
                 <div className="space-y-1">
-                  <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     <span>Asset Holding Funds</span>
                     <button
                       type="button"
@@ -438,7 +442,7 @@ export const PeopleEntryModal: React.FC<PeopleEntryModalProps> = ({
               )}
 
               {heldInType === 'unallocated' && (
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 italic">
+                <p className="text-xs text-slate-500 dark:text-slate-400 italic">
                   Recorded as a general custodial obligation. It is not tied to any single bank account or investment asset.
                 </p>
               )}
@@ -447,7 +451,7 @@ export const PeopleEntryModal: React.FC<PeopleEntryModalProps> = ({
             /* Account Linked with lent/borrowed */
             accounts.length > 0 && (
               <div className="p-3.5 bg-slate-50 dark:bg-navy-800/80 rounded-2xl border border-slate-200/80 dark:border-navy-700/80 space-y-1">
-                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   <span>
                     {type === 'lent' ? 'Account Lent From' : 'Account Receiving Borrowed Funds'}
                   </span>
@@ -476,20 +480,19 @@ export const PeopleEntryModal: React.FC<PeopleEntryModalProps> = ({
             )
           )}
 
-          <div className="grid grid-cols-2 gap-3">
-            <Input
-              type="date"
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <StyledDatePicker
               label="Transaction Date"
               value={date}
-              onChange={(e) => setDate(e.target.value)}
-              required
+              onChange={setDate}
             />
 
-            <Input
-              type="date"
+            <StyledDatePicker
               label="Expected Due Date (Optional)"
               value={dueDate}
-              onChange={(e) => setDueDate(e.target.value)}
+              onChange={setDueDate}
+              allowClear
+              placeholder="No due date"
             />
           </div>
 
@@ -518,22 +521,59 @@ export const PeopleEntryModal: React.FC<PeopleEntryModalProps> = ({
             )}
           </div>
 
-          <Input
-            label="Purpose / Notes"
-            placeholder="e.g. Holding family wedding funds, emergency advance"
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-          />
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <button
+              type="button"
+              onClick={() => setShowNotes((v) => !v)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                showNotes || notes
+                  ? 'border-pine/50 bg-pine-soft text-pine-text'
+                  : 'border-line bg-card2 text-muted hover:text-ink'
+              }`}
+            >
+              <StickyNote className="w-3.5 h-3.5" />
+              <span>{showNotes ? 'Hide Notes' : '+ Add Purpose / Notes'}</span>
+            </button>
 
-          <AttachmentField
-            label="IOUs, Promissory Notes & Agreement Documents"
-            attachments={attachments}
-            onChange={setAttachments}
-            entityType="people"
-            defaultFolderId="people"
-          />
+            <button
+              type="button"
+              onClick={() => setShowAttachments((v) => !v)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                showAttachments || attachments.length > 0
+                  ? 'border-pine/50 bg-pine-soft text-pine-text'
+                  : 'border-line bg-card2 text-muted hover:text-ink'
+              }`}
+            >
+              <Paperclip className="w-3.5 h-3.5" />
+              <span>{attachments.length > 0 ? `IOUs / Docs (${attachments.length})` : '+ Attach IOU / Agreement'}</span>
+            </button>
+          </div>
 
-          <div className="flex items-center justify-end gap-2 pt-2">
+          {(showNotes || notes) && (
+            <div className="anim-pop">
+              <Input
+                label="Purpose / Notes"
+                placeholder="e.g. Holding family wedding funds, emergency advance"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+              />
+            </div>
+          )}
+
+          {(showAttachments || attachments.length > 0) && (
+            <div className="anim-pop">
+              <AttachmentField
+                label="IOUs, Promissory Notes & Agreement Documents"
+                attachments={attachments}
+                onChange={setAttachments}
+                entityType="people"
+                defaultFolderId="people"
+              />
+            </div>
+          )}
+          </div>
+
+          <div className="shrink-0 flex items-center justify-end gap-2 pt-3 mt-3 border-t border-line bg-card">
             <Button type="button" variant="ghost" onClick={onClose}>
               Cancel
             </Button>

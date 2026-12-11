@@ -87,7 +87,7 @@ export const ExpenseRadialMeter: React.FC<ExpenseRadialMeterProps> = ({
           <h3 className="font-display font-bold text-xs uppercase tracking-wider text-ink">
             Expense Allocation Matrix
           </h3>
-          <span className="text-[11px] text-ink/50">{periodLabel}</span>
+          <span className="text-xs text-muted">{periodLabel}</span>
         </div>
 
         {/* Essential vs Discretionary Pills */}
@@ -100,10 +100,10 @@ export const ExpenseRadialMeter: React.FC<ExpenseRadialMeterProps> = ({
             <button
               key={tab.id}
               onClick={() => setFilterMode(tab.id as any)}
-              className={`px-2 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer ${
+              className={`px-2 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                 filterMode === tab.id
                   ? 'bg-card text-ink font-bold shadow-xs border border-line'
-                  : 'text-ink/60 hover:text-ink'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               {tab.label}
@@ -113,7 +113,7 @@ export const ExpenseRadialMeter: React.FC<ExpenseRadialMeterProps> = ({
       </div>
 
       {categories.length === 0 ? (
-        <div className="py-14 text-center text-xs text-ink/40 space-y-2">
+        <div className="py-14 text-center text-xs text-muted space-y-2">
           <PieChart className="w-8 h-8 mx-auto text-ink/30" />
           <p>No expenses recorded in this period</p>
         </div>
@@ -177,13 +177,13 @@ export const ExpenseRadialMeter: React.FC<ExpenseRadialMeterProps> = ({
                       ? '••••••'
                       : formatCurrency(activeCategory.amount, baseCurrency, numberFormat, false)}
                   </span>
-                  <span className="text-xs font-semibold text-ink/75 mt-0.5">
+                  <span className="text-xs font-semibold text-muted mt-0.5">
                     {formatPercent(filteredTotal > 0 ? (activeCategory.amount / filteredTotal) * 100 : 0)} of total spend
                   </span>
                 </>
               ) : (
                 <>
-                  <span className="text-xs font-bold text-ink/75 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-muted uppercase tracking-wider">
                     Total Spend
                   </span>
                   <span className="text-2xl sm:text-3xl font-display font-extrabold text-ink tabular-nums font-mono num mt-0.5">
@@ -191,7 +191,7 @@ export const ExpenseRadialMeter: React.FC<ExpenseRadialMeterProps> = ({
                       ? '••••••'
                       : formatCurrency(filteredTotal, baseCurrency, numberFormat, false)}
                   </span>
-                  <span className="text-xs font-semibold text-ink/70 mt-0.5">
+                  <span className="text-xs font-semibold text-muted mt-0.5">
                     {filteredCategories.length} Categories
                   </span>
                 </>
@@ -224,7 +224,7 @@ export const ExpenseRadialMeter: React.FC<ExpenseRadialMeterProps> = ({
                       {cat.name}
                     </span>
                     {cat.isEssential && (
-                      <span className="text-[10.5px] font-semibold bg-pine-50 dark:bg-pine-950/60 text-pine-700 dark:text-pine-300 border border-pine-200/70 px-1.5 py-0.5 rounded-md">
+                      <span className="text-xs font-semibold bg-pine-50 dark:bg-pine-950/60 text-pine-700 dark:text-pine-300 border border-pine-200/70 px-1.5 py-0.5 rounded-md">
                         Essential
                       </span>
                     )}
@@ -236,7 +236,7 @@ export const ExpenseRadialMeter: React.FC<ExpenseRadialMeterProps> = ({
                         ? '••••'
                         : formatCurrency(cat.amount, baseCurrency, numberFormat, false)}
                     </span>
-                    <span className="text-xs font-semibold text-ink/65 block num">
+                    <span className="text-xs font-semibold text-muted block num">
                       {formatPercent(cat.pct)}
                     </span>
                   </div>

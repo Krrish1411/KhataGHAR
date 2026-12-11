@@ -22,7 +22,7 @@ export const SupportSettingsCard: React.FC<SupportSettingsCardProps> = ({ onOpen
     try {
       if (disableReminders) {
         localStorage.setItem('khata_coffee_opt_out', 'true');
-        setFeedbackMsg('Support reminders disabled. KhataGHAR stays 100% free forever.');
+        setFeedbackMsg('Support reminders disabled. GrowLedger stays 100% free forever.');
       } else {
         localStorage.removeItem('khata_coffee_opt_out');
         setFeedbackMsg('Support reminders enabled (gentle 7-day interval).');
@@ -45,11 +45,11 @@ export const SupportSettingsCard: React.FC<SupportSettingsCardProps> = ({ onOpen
               <h3 className="font-display font-bold text-sm sm:text-base text-ink">
                 Support Independent Development
               </h3>
-              <span className="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300/40 text-[10px] font-bold">
+              <span className="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300/40 text-xs font-bold">
                 100% Free Forever
               </span>
             </div>
-            <p className="text-[11.5px] text-ink/55 mt-0.5">
+            <p className="text-sm text-muted mt-0.5">
               Built with care by <b className="text-ink/80">Krish Patel</b> · No corporate investors, no ads, no trackers
             </p>
           </div>
@@ -78,23 +78,23 @@ export const SupportSettingsCard: React.FC<SupportSettingsCardProps> = ({ onOpen
 
       {/* Rationale & P2P Relay Callout */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-        <div className="p-3.5 rounded-xl bg-moss/50 border border-line space-y-1.5 text-xs text-ink/70 leading-relaxed">
-          <div className="flex items-center gap-1.5 font-bold text-ink text-[11.5px]">
+        <div className="p-3.5 rounded-xl bg-moss/50 border border-line space-y-1.5 text-xs text-muted leading-relaxed">
+          <div className="flex items-center gap-1.5 font-bold text-ink text-xs">
             <ShieldCheck className="w-3.5 h-3.5 text-pine-600 dark:text-pine-400" />
             <span>Sovereign Wealth Engineering</span>
           </div>
-          <p className="text-[11px] text-ink/60">
-            KhataGHAR will never gate features behind monthly subscriptions or sell your financial history. It is engineered to run locally and privately on your device forever.
+          <p className="text-sm text-muted">
+            GrowLedger will never gate features behind monthly subscriptions or sell your financial history. It is engineered to run locally and privately on your device forever.
           </p>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/50 dark:border-amber-900/40 space-y-1.5 text-xs text-ink/70 leading-relaxed">
-          <div className="flex items-center gap-1.5 font-bold text-amber-800 dark:text-amber-300 text-[11.5px]">
-            <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-            <span>Zero-Cloud P2P Sync Relays</span>
+        <div className="p-3.5 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/50 dark:border-amber-900/40 space-y-1.5 text-sm text-muted leading-relaxed">
+          <div className="flex items-center gap-1.5 font-bold text-amber-800 dark:text-amber-300 text-sm">
+            <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+            <span>Open-Source Apps &amp; Encrypted Backups</span>
           </div>
-          <p className="text-[11px] text-ink/60">
-            Your patronage directly funds public WebRTC STUN/TURN signaling relays, allowing seamless encrypted sync between your PC and phone without a central database.
+          <p className="text-sm text-muted">
+            Your support funds cross-platform Android, Linux, Windows, and PWA releases plus zero-server AES-256 encrypted <code className="font-mono font-bold text-ink">.khataghar</code> portable backups — keeping 100% of your keys on your own devices.
           </p>
         </div>
       </div>
@@ -104,22 +104,22 @@ export const SupportSettingsCard: React.FC<SupportSettingsCardProps> = ({ onOpen
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-card border border-line">
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-ink">
+              <span className="text-sm font-bold text-ink">
                 Milestone & Appreciation Reminders
               </span>
-              <span className={`px-2 py-0.2 rounded-md text-[10px] font-bold ${
+              <span className={`px-2 py-0.2 rounded-md text-xs font-bold ${
                 !isOptedOut
                   ? 'bg-pine-100 dark:bg-pine-950/60 text-pine-700 dark:text-pine-300 border border-pine-300/40'
-                  : 'bg-moss text-ink/50 border border-line'
+                  : 'bg-moss text-muted border border-line'
               }`}>
                 {!isOptedOut ? 'Enabled' : 'Disabled'}
               </span>
             </div>
-            <p className="text-[11.5px] text-ink/55">
+            <p className="text-sm text-muted">
               Show a gentle appreciation prompt once every 7 days (after logging 10+ entries). Turn off if you prefer zero in-app prompts.
             </p>
             {feedbackMsg && (
-              <p className="text-[11px] text-pine-600 dark:text-pine-400 font-semibold pt-1 flex items-center gap-1">
+              <p className="text-xs text-pine-600 dark:text-pine-400 font-semibold pt-1 flex items-center gap-1">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>{feedbackMsg}</span>
               </p>
@@ -131,7 +131,7 @@ export const SupportSettingsCard: React.FC<SupportSettingsCardProps> = ({ onOpen
               <button
                 type="button"
                 onClick={onOpenPreview}
-                className="px-2.5 py-1.5 rounded-lg border border-line bg-moss hover:bg-card text-ink/70 text-[11px] font-semibold transition cursor-pointer"
+                className="px-2.5 py-1.5 rounded-lg border border-line bg-moss hover:bg-card text-muted text-xs font-semibold transition cursor-pointer"
               >
                 Preview Prompt
               </button>

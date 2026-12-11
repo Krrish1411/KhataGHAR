@@ -1,8 +1,20 @@
 # Changelog
 
-All notable changes to the **KhataGHAR** Sovereign Wealth Operating System are documented in this file.
+All notable changes to **GrowLedger** (formerly KhataGHAR) are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [2.0.0] - 2026-12-11 — GrowLedger: Count it. Grow it.
+
+### Added & Improved
+- **Rebranded to GrowLedger (`v2.0.0`)**: Updated app name, tagline (*Count it. Grow it.*), Rupee (`₹`) app icons across Web/PWA/Desktop/Android, and GitHub release workflows.
+- **Calm Money UI & Readability**: Pine, Neel, and Gulal palettes in Light & Dark modes with high-contrast `--muted` tokens and upgraded `text-sm` descriptions across Settings, People, Welcome, and all views.
+- **Global Floating `+ Quick Add` & `Ctrl+K` Command Palette**: Live math evaluation (`150+150 = 300`), top 4 frequent categories + searchable dropdown, last-used account memory, Portal-based `StyledSelect` & `StyledDatePicker`, and collapsible Notes/Tags/Attachments with pinned footers.
+- **Standard Basic Calculator & Persistent State**: Built-in Basic Calculator with saved calculation tape; all financial calculators persist inputs across navigation.
+- **AES-256-GCM Encrypted Auto-Backup on Close**: Desktop Electron silent save, Android background snapshot, and Browser `.growledger` auto-download on tab close.
+- **Skippable 3-Step Onboarding Quick Tour**: Appears once per newly created vault with 1-click Skip.
 
 ---
 

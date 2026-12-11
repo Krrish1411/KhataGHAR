@@ -159,10 +159,10 @@ export const DocumentFolderModal: React.FC<DocumentFolderModalProps> = ({
               <span className="text-xs font-bold text-ink block truncate max-w-[240px]">
                 {name.trim() || 'Folder Name Preview'}
               </span>
-              <span className="text-[10px] text-ink/40 font-mono">0 files • Sovereign Vault</span>
+              <span className="text-xs text-muted font-mono">0 files • Sovereign Vault</span>
             </div>
           </div>
-          <span className="text-[10px] font-bold text-ink/40 px-2 py-1 rounded-lg bg-surface border border-line shrink-0">
+          <span className="text-xs font-bold text-muted px-2 py-1 rounded-lg bg-surface border border-line shrink-0">
             Live Preview
           </span>
         </div>
@@ -180,7 +180,7 @@ export const DocumentFolderModal: React.FC<DocumentFolderModalProps> = ({
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <label className="text-xs font-bold text-ink">Accent Color</label>
-            <span className="text-[11px] font-mono text-ink/40">
+            <span className="text-xs font-mono text-muted">
               {FOLDER_COLORS.find((c) => c.hex === color)?.label || color}
             </span>
           </div>
@@ -207,7 +207,7 @@ export const DocumentFolderModal: React.FC<DocumentFolderModalProps> = ({
           <div className="flex items-center justify-between">
             <label className="text-xs font-bold text-ink">Folder Icon</label>
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] text-ink/40">Custom:</span>
+              <span className="text-xs text-muted">Custom:</span>
               <input
                 type="text"
                 value={icon}
@@ -225,10 +225,10 @@ export const DocumentFolderModal: React.FC<DocumentFolderModalProps> = ({
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-2.5 py-1 rounded-xl text-[11px] font-semibold transition-all shrink-0 cursor-pointer ${
+                className={`px-2.5 py-1 rounded-xl text-xs font-semibold transition-all shrink-0 cursor-pointer ${
                   activeCategory === cat.id
                     ? 'bg-brand-500/10 text-brand-600 font-bold border border-brand-500/20 shadow-2xs'
-                    : 'text-ink/60 hover:bg-surface-2 hover:text-ink'
+                    : 'text-muted hover:bg-surface-2 hover:text-ink'
                 }`}
               >
                 {cat.label}

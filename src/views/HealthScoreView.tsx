@@ -133,7 +133,7 @@ export const HealthScoreView: React.FC = () => {
           <h1 className="font-display font-extrabold text-[22px] sm:text-[24px] tracking-tight text-ink">
             Financial Health Score
           </h1>
-          <p className="text-xs text-ink/50 mt-0.5">
+          <p className="text-sm text-muted mt-0.5">
             0–100 composite diagnostic rating based on savings, debt safety, liquid buffer, and budget discipline
           </p>
         </div>
@@ -172,7 +172,7 @@ export const HealthScoreView: React.FC = () => {
                 <span className={`font-display font-black text-4xl num tracking-tight ${ratingColor}`}>
                   {health.score}
                 </span>
-                <span className="text-[10px] uppercase font-bold text-ink/45 tracking-wider">
+                <span className="text-xs uppercase font-bold text-muted tracking-wider">
                   out of 100
                 </span>
               </div>
@@ -193,7 +193,7 @@ export const HealthScoreView: React.FC = () => {
                 <Sparkles className="w-4 h-4 text-pine-600" />
                 <span>Diagnostic Assessment & Key Indicators</span>
               </h2>
-              <p className="text-xs text-ink/50 mt-0.5">
+              <p className="text-sm text-muted mt-0.5">
                 Evaluated against financial health standards for household resilience.
               </p>
             </div>
@@ -205,7 +205,7 @@ export const HealthScoreView: React.FC = () => {
                   <CheckCircle2 className="w-3.5 h-3.5 flex-shrink-0 text-pine-600" />
                   <span>Key Strengths</span>
                 </div>
-                <ul className="text-xs text-ink/75 space-y-1.5">
+                <ul className="text-sm text-muted space-y-1.5">
                   {health.keyStrengths.map((s, idx) => (
                     <li key={idx} className="flex items-start gap-1.5 leading-snug">
                       <span className="text-pine-600 font-bold mt-0.5">•</span>
@@ -221,7 +221,7 @@ export const HealthScoreView: React.FC = () => {
                   <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 text-mari-600" />
                   <span>Recommended Next Steps</span>
                 </div>
-                <ul className="text-xs text-ink/75 space-y-1.5">
+                <ul className="text-sm text-muted space-y-1.5">
                   {health.keyImprovements.map((imp, idx) => (
                     <li key={idx} className="flex items-start gap-1.5 leading-snug">
                       <span className="text-mari-600 font-bold mt-0.5">•</span>
@@ -237,7 +237,7 @@ export const HealthScoreView: React.FC = () => {
 
       {/* 5-Score Sub-Breakdown Matrix */}
       <div className="space-y-3">
-        <h2 className="font-display font-bold text-xs uppercase tracking-wider text-ink/75 px-1">
+        <h2 className="font-display font-bold text-xs uppercase tracking-wider text-muted px-1">
           Diagnostic Breakdown by Dimension
         </h2>
 
@@ -265,15 +265,15 @@ export const HealthScoreView: React.FC = () => {
                       <h3 className="font-display font-bold text-sm text-ink">
                         {dim.name}
                       </h3>
-                      <span className="text-[11px] text-ink/45 block mt-0.5">
+                      <span className="text-xs text-muted block mt-0.5">
                         Weight: {dim.weight} • {dim.target}
                       </span>
                     </div>
                     <div className="text-right">
                       <span className={`font-display font-extrabold text-base num ${scoreColor}`}>
-                        {dim.score} / {dim.maxScore} <span className="text-xs font-semibold text-ink/40">({normalizedScore}%)</span>
+                        {dim.score} / {dim.maxScore} <span className="text-xs font-semibold text-muted">({normalizedScore}%)</span>
                       </span>
-                      <span className="text-[11px] font-semibold text-ink/50 block">
+                      <span className="text-xs font-semibold text-muted block">
                         {dim.currentValue}
                       </span>
                     </div>
@@ -288,7 +288,7 @@ export const HealthScoreView: React.FC = () => {
                   </div>
                 </div>
 
-                <p className="text-xs text-ink/65 pt-2.5 border-t border-line/60 leading-relaxed">
+                <p className="text-sm text-muted pt-2.5 border-t border-line/60 leading-relaxed">
                   {dim.advice}
                 </p>
               </div>
@@ -300,7 +300,7 @@ export const HealthScoreView: React.FC = () => {
       {/* Interactive What-If Health Simulator */}
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
-          <h2 className="font-display font-bold text-xs uppercase tracking-wider text-ink/75 flex items-center gap-1.5">
+          <h2 className="font-display font-bold text-xs uppercase tracking-wider text-muted flex items-center gap-1.5">
             <Zap className="w-4 h-4 text-mari-600" />
             <span>Interactive "What-If" Score Simulator</span>
           </h2>
@@ -315,19 +315,19 @@ export const HealthScoreView: React.FC = () => {
               <span className="text-xs font-bold text-ink block">
                 Simulate Tactical Financial Decisions
               </span>
-              <span className="text-[11.5px] text-ink/60 mt-0.5 block">
+              <span className="text-xs text-muted mt-0.5 block">
                 Adjust the levers below to preview how spending cuts, debt prepayments, or emergency fund growth boost your score in real time.
               </span>
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
               <div className="text-right">
-                <span className="text-[10.5px] uppercase font-bold text-ink/45 block">Current Score</span>
+                <span className="text-xs uppercase font-bold text-muted block">Current Score</span>
                 <span className="font-display font-extrabold text-xl text-ink num">{health.score}</span>
               </div>
               <ArrowRight className="w-4 h-4 text-pine-600" />
               <div className="text-left">
-                <span className="text-[10.5px] uppercase font-bold text-pine-700 dark:text-pine-400 block">Projected Score</span>
+                <span className="text-xs uppercase font-bold text-pine-700 dark:text-pine-400 block">Projected Score</span>
                 <span className="font-display font-extrabold text-2xl text-pine-700 dark:text-pine-400 num">{projectedScore}</span>
               </div>
             </div>
@@ -351,12 +351,12 @@ export const HealthScoreView: React.FC = () => {
                 onChange={(e) => setSimReduceSpend(Number(e.target.value))}
                 className="w-full accent-pine-600 cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-ink/40">
+              <div className="flex justify-between text-xs text-muted">
                 <span>₹0</span>
                 <span>₹15k</span>
                 <span>₹30k/mo</span>
               </div>
-              <span className="text-[10.5px] text-ink/50 block pt-1">
+              <span className="text-xs text-muted block pt-1">
                 Boosts Savings Rate score by ~{Math.round((simReduceSpend / 5000) * 3.5)} pts
               </span>
             </div>
@@ -378,12 +378,12 @@ export const HealthScoreView: React.FC = () => {
                 onChange={(e) => setSimDebtPrepay(Number(e.target.value))}
                 className="w-full accent-mari-600 cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-ink/40">
+              <div className="flex justify-between text-xs text-muted">
                 <span>₹0</span>
                 <span>₹1 Lakh</span>
                 <span>₹2 Lakh</span>
               </div>
-              <span className="text-[10.5px] text-ink/50 block pt-1">
+              <span className="text-xs text-muted block pt-1">
                 Shrinks DTI debt drag by ~{Math.round((simDebtPrepay / 25000) * 3.5)} pts
               </span>
             </div>
@@ -405,12 +405,12 @@ export const HealthScoreView: React.FC = () => {
                 onChange={(e) => setSimBufferBoost(Number(e.target.value))}
                 className="w-full accent-skyx-600 cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-ink/40">
+              <div className="flex justify-between text-xs text-muted">
                 <span>+0 mo</span>
                 <span>+3 mos</span>
                 <span>+6 mos</span>
               </div>
-              <span className="text-[10.5px] text-ink/50 block pt-1">
+              <span className="text-xs text-muted block pt-1">
                 Fortifies Emergency Runway score by ~{simBufferBoost * 5} pts
               </span>
             </div>
@@ -420,7 +420,7 @@ export const HealthScoreView: React.FC = () => {
 
       {/* Industry Financial Benchmarks Comparison */}
       <div className="space-y-3">
-        <h2 className="font-display font-bold text-xs uppercase tracking-wider text-ink/75 px-1 flex items-center gap-1.5">
+        <h2 className="font-display font-bold text-xs uppercase tracking-wider text-muted px-1 flex items-center gap-1.5">
           <Scale className="w-4 h-4 text-pine-600" />
           <span>Golden Rule Financial Benchmarks</span>
         </h2>
@@ -431,7 +431,7 @@ export const HealthScoreView: React.FC = () => {
             <div className="flex justify-between items-start">
               <div>
                 <span className="text-xs font-bold text-ink block">50 / 30 / 20 Budget Rule</span>
-                <span className="text-[11px] text-ink/50 mt-0.5 block">Needs ≤50% • Wants ≤30% • Savings ≥20%</span>
+                <span className="text-xs text-muted mt-0.5 block">Needs ≤50% • Wants ≤30% • Savings ≥20%</span>
               </div>
               <Badge tone={health.rule503020?.isOptimal ? 'pine' : 'mari'}>
                 {health.rule503020?.isOptimal ? 'Optimal' : 'Needs Tuning'}
@@ -440,15 +440,15 @@ export const HealthScoreView: React.FC = () => {
             <div className="space-y-2 pt-1 text-xs">
               <div className="grid grid-cols-3 gap-1 text-center font-bold">
                 <div className="p-1.5 rounded-lg bg-blue-50/60 dark:bg-blue-950/40 border border-blue-200/50 dark:border-blue-800/40">
-                  <span className="text-[10px] text-blue-700 dark:text-blue-300 block">Needs</span>
+                  <span className="text-xs text-blue-700 dark:text-blue-300 block">Needs</span>
                   <span className="text-ink text-xs num">{health.rule503020?.needsPercent ?? 50}%</span>
                 </div>
                 <div className="p-1.5 rounded-lg bg-amber-50/60 dark:bg-amber-950/40 border border-amber-200/50 dark:border-amber-800/40">
-                  <span className="text-[10px] text-amber-700 dark:text-amber-300 block">Wants</span>
+                  <span className="text-xs text-amber-700 dark:text-amber-300 block">Wants</span>
                   <span className="text-ink text-xs num">{health.rule503020?.wantsPercent ?? 30}%</span>
                 </div>
                 <div className="p-1.5 rounded-lg bg-pine-50/60 dark:bg-pine-950/40 border border-pine-200/50 dark:border-pine-800/40">
-                  <span className="text-[10px] text-pine-700 dark:text-pine-300 block">Savings</span>
+                  <span className="text-xs text-pine-700 dark:text-pine-300 block">Savings</span>
                   <span className="text-ink text-xs num">{health.rule503020?.savingsPercent ?? 20}%</span>
                 </div>
               </div>
@@ -477,14 +477,14 @@ export const HealthScoreView: React.FC = () => {
             <div className="flex justify-between items-start">
               <div>
                 <span className="text-xs font-bold text-ink block">6-Month Emergency Shield</span>
-                <span className="text-[11px] text-ink/50 mt-0.5 block">Liquid survival cushion in accounts</span>
+                <span className="text-xs text-muted mt-0.5 block">Liquid survival cushion in accounts</span>
               </div>
               <Badge tone={health.emergencyFundScore.value >= 6 ? 'pine' : health.emergencyFundScore.value >= 3 ? 'mari' : 'flare'}>
                 {health.emergencyFundScore.value >= 6 ? 'Fortress' : health.emergencyFundScore.value >= 3 ? 'Adequate' : 'Growing'}
               </Badge>
             </div>
             <div className="space-y-1.5 pt-1 text-xs">
-              <div className="flex justify-between text-ink/70">
+              <div className="flex justify-between text-muted">
                 <span>Emergency Cushion:</span>
                 <span className="font-bold text-ink num">
                   {health.emergencyFundScore.value >= 999
@@ -511,14 +511,14 @@ export const HealthScoreView: React.FC = () => {
             <div className="flex justify-between items-start">
               <div>
                 <span className="text-xs font-bold text-ink block">30% Debt Ceiling (DTI)</span>
-                <span className="text-[11px] text-ink/50 mt-0.5 block">Max total EMIs as % of income</span>
+                <span className="text-xs text-muted mt-0.5 block">Max total EMIs as % of income</span>
               </div>
               <Badge tone={health.debtToIncomeScore.value <= 30 ? 'pine' : 'flare'}>
                 {health.debtToIncomeScore.value === 0 ? 'Debt-Free ✨' : health.debtToIncomeScore.value <= 30 ? 'Safe Debt' : 'Elevated'}
               </Badge>
             </div>
             <div className="space-y-1.5 pt-1 text-xs">
-              <div className="flex justify-between text-ink/70">
+              <div className="flex justify-between text-muted">
                 <span>Debt Obligations:</span>
                 <span className="font-bold text-ink num">
                   {health.debtToIncomeScore.value.toFixed(1)}% of income

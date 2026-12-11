@@ -112,39 +112,62 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
-  // Unlock with password (or decoy PIN)
+  // Unlock with password (or opaque decoy PIN)
   const unlockVaultWithPassword = async (vaultId: string, password: string): Promise<boolean> => {
     // Always fetch fresh from IndexedDB to ensure updated salt/verifier are used after password changes
     const targetVault = (await db.vaults.get(vaultId)) || allVaults.find((v) => v.id === vaultId);
     if (!targetVault) return false;
 
-    // Check if entered password matches Decoy PIN hash
-    if (targetVault.decoyConfig?.enabled && targetVault.decoyConfig.pinHash) {
-      const enteredHash = await hashStringSHA256(password);
-      if (enteredHash === targetVault.decoyConfig.pinHash) {
+    try {
+      const migrationResult = await autoMigrateVaultTo600k(targetVault, password);
+      if (migrationResult.isValid) {
         lastUnlockTimeRef.current = Date.now();
-        setIsDecoyMode(true);
-        // Derive session key directly from the entered Decoy PIN so encrypted snapshot can be decrypted
-        const decoyKey = await deriveKey(password, targetVault.salt);
+        setIsDecoyMode(false);
         activeVaultRef.current = targetVault;
+        setSessionKey(migrationResult.modernKey);
         setActiveVault(targetVault);
-        setSessionKey(decoyKey);
         await refreshVaultList(false, targetVault);
         return true;
       }
-    }
 
-    try {
-      const migrationResult = await autoMigrateVaultTo600k(targetVault, password);
-      if (!migrationResult.isValid) return false;
+      // Check opaque encrypted decoy blob (no plaintext pinHash or enabled tell in VaultMeta)
+      const decoyBlobRow = await db.appConfig.get(`decoy_blob_${vaultId}`);
+      if (decoyBlobRow?.value) {
+        const blob = JSON.parse(decoyBlobRow.value) as {
+          verifier: string;
+          snapshot?: { iv: string; ciphertext: string };
+        };
+        if (blob?.verifier) {
+          const decoyKey = await deriveKey(password, targetVault.salt, DEFAULT_PBKDF2_ITERATIONS);
+          const isDecoyValid = await verifyKey(decoyKey, blob.verifier);
+          if (isDecoyValid) {
+            lastUnlockTimeRef.current = Date.now();
+            setIsDecoyMode(true);
+            activeVaultRef.current = targetVault;
+            setActiveVault(targetVault);
+            setSessionKey(decoyKey);
+            await refreshVaultList(false, targetVault);
+            return true;
+          }
+        }
+      }
 
-      lastUnlockTimeRef.current = Date.now();
-      setIsDecoyMode(false);
-      activeVaultRef.current = targetVault;
-      setSessionKey(migrationResult.modernKey);
-      setActiveVault(targetVault);
-      await refreshVaultList(false, targetVault);
-      return true;
+      // Legacy fallback if older vault still has decoyConfig.pinHash
+      if (targetVault.decoyConfig?.enabled && targetVault.decoyConfig.pinHash) {
+        const enteredHash = await hashStringSHA256(password);
+        if (enteredHash === targetVault.decoyConfig.pinHash) {
+          lastUnlockTimeRef.current = Date.now();
+          setIsDecoyMode(true);
+          const decoyKey = await deriveKey(password, targetVault.salt);
+          activeVaultRef.current = targetVault;
+          setActiveVault(targetVault);
+          setSessionKey(decoyKey);
+          await refreshVaultList(false, targetVault);
+          return true;
+        }
+      }
+
+      return false;
     } catch (err) {
       console.error('Error during vault unlock:', err);
       return false;

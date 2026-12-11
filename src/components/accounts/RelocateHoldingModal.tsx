@@ -133,7 +133,7 @@ export const RelocateHoldingModal: React.FC<RelocateHoldingModalProps> = ({
         )}
 
         {accountHoldingEntries.length === 0 ? (
-          <div className="p-4 text-center text-xs text-ink/60">
+          <div className="p-4 text-center text-xs text-muted">
             No active custodial holdings found under this account.
           </div>
         ) : (
@@ -162,14 +162,14 @@ export const RelocateHoldingModal: React.FC<RelocateHoldingModalProps> = ({
                       <div className="min-w-0">
                         <div className="font-bold text-xs text-ink truncate">{entry.contactName}</div>
                         {entry.notes && (
-                          <div className="text-[10.5px] text-ink/50 truncate">{entry.notes}</div>
+                          <div className="text-xs text-muted truncate">{entry.notes}</div>
                         )}
                       </div>
                       <div className="text-right shrink-0">
                         <div className="font-mono font-bold text-xs text-mari-700 dark:text-mari-300">
                           {formatCurrency(rem, entry.currency || baseCurrency, numberFormat)}
                         </div>
-                        <div className="text-[10px] text-ink/40">Remaining</div>
+                        <div className="text-xs text-muted">Remaining</div>
                       </div>
                     </div>
                   );
@@ -255,7 +255,7 @@ export const RelocateHoldingModal: React.FC<RelocateHoldingModalProps> = ({
               )}
 
               {destType === 'unallocated' && (
-                <div className="p-3 bg-slate-50 dark:bg-navy-900/50 rounded-xl border border-line text-xs text-ink/70">
+                <div className="p-3 bg-slate-50 dark:bg-navy-900/50 rounded-xl border border-line text-xs text-muted">
                   This will detach the custodial obligation from any specific account. It remains tracked under the contact in People Ledger.
                 </div>
               )}

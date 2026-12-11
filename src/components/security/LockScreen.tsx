@@ -7,6 +7,7 @@ import { OnboardingModal } from './OnboardingModal';
 import { WelcomeLandingView } from '../welcome/WelcomeLandingView';
 import { WelcomeP2PSyncModal } from '../sync/WelcomeP2PSyncModal';
 import { importVaultEncrypted } from '../../services/backup';
+import { FEATURES } from '../../config/features';
 import { Lock, Unlock, Shield, Plus, Upload, KeyRound, CheckCircle2, Sparkles, ArrowLeftRight } from 'lucide-react';
 
 export const LockScreen: React.FC = () => {
@@ -104,9 +105,9 @@ export const LockScreen: React.FC = () => {
             <Lock className="w-8 h-8 stroke-[2.2]" />
           </div>
           <h1 className="text-3xl font-extrabold tracking-tight text-ink font-display" translate="no">
-            KhataGHAR
+            GrowLedger
           </h1>
-          <p className="text-xs sm:text-sm text-ink/65 font-medium">
+          <p className="text-sm sm:text-sm text-muted font-medium">
             Encrypted On-Device Financial Enclave
           </p>
         </div>
@@ -120,7 +121,7 @@ export const LockScreen: React.FC = () => {
           {/* Vault Selector if multiple vaults */}
           {allVaults.length > 1 && (
             <div className="mb-4">
-              <label className="block text-xs font-bold text-ink/60 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-bold text-muted uppercase tracking-wider mb-1.5">
                 Select Enclave Vault
               </label>
               <div className="grid grid-cols-1 gap-1.5">
@@ -142,10 +143,10 @@ export const LockScreen: React.FC = () => {
                       }`}
                     >
                       <div className="flex items-center gap-2.5 truncate">
-                        <Shield className={`w-4 h-4 flex-shrink-0 ${isSelected ? 'text-pine-600 dark:text-pine-400' : 'text-ink/40'}`} />
+                        <Shield className={`w-4 h-4 flex-shrink-0 ${isSelected ? 'text-pine-600 dark:text-pine-400' : 'text-muted'}`} />
                         <span className="text-xs sm:text-sm font-semibold truncate">{vault.name}</span>
                         {vault.isPrimary && (
-                          <span className="text-[10px] bg-card text-ink/60 px-1.5 py-0.5 rounded font-normal border border-line">
+                          <span className="text-xs bg-card text-muted px-1.5 py-0.5 rounded font-normal border border-line">
                             Primary
                           </span>
                         )}
@@ -187,7 +188,7 @@ export const LockScreen: React.FC = () => {
           </form>
 
           {/* Secondary Options */}
-          <div className="mt-5 pt-3.5 border-t border-line flex items-center justify-between text-xs sm:text-[13px] text-ink/60">
+          <div className="mt-5 pt-3.5 border-t border-line flex items-center justify-between text-xs sm:text-[13px] text-muted">
             <button
               onClick={() => setIsCreateOpen(true)}
               className="flex items-center gap-1.5 hover:text-pine-600 font-semibold transition-colors cursor-pointer"
@@ -195,13 +196,15 @@ export const LockScreen: React.FC = () => {
               <Plus className="w-3.5 h-3.5" />
               <span>New Vault</span>
             </button>
-            <button
-              onClick={() => setIsSyncOpen(true)}
-              className="flex items-center gap-1.5 hover:text-pine-600 font-semibold transition-colors cursor-pointer"
-            >
-              <ArrowLeftRight className="w-3.5 h-3.5 text-pine-600" />
-              <span>P2P Sync</span>
-            </button>
+            {FEATURES.P2P_SYNC_ENABLED && (
+              <button
+                onClick={() => setIsSyncOpen(true)}
+                className="flex items-center gap-1.5 hover:text-pine-600 font-semibold transition-colors cursor-pointer"
+              >
+                <ArrowLeftRight className="w-3.5 h-3.5 text-pine-600" />
+                <span>P2P Sync</span>
+              </button>
+            )}
             <button
               onClick={() => setIsRestoreOpen(true)}
               className="flex items-center gap-1.5 hover:text-pine-600 font-semibold transition-colors cursor-pointer"
@@ -225,7 +228,7 @@ export const LockScreen: React.FC = () => {
         </div>
 
         {/* Security Info */}
-        <div className="text-center text-[11px] text-ink/45 flex items-center justify-center gap-1.5">
+        <div className="text-center text-xs text-muted flex items-center justify-center gap-1.5">
           <Shield className="w-3.5 h-3.5 text-pine-600/70" />
           <span>AES-256-GCM Encrypted at Rest • Zero Server Telemetry</span>
         </div>
@@ -246,7 +249,7 @@ export const LockScreen: React.FC = () => {
           isOpen={isRestoreOpen}
           onClose={() => setIsRestoreOpen(false)}
           title="Restore Encrypted Backup"
-          description="Select a Khata Ghar backup file (.json) and enter the password or 12-word recovery phrase used during export."
+          description="Select a GrowLedger backup file (.json) and enter the password or 12-word recovery phrase used during export."
           maxWidth="md"
         >
           {restoreError && (
@@ -268,7 +271,7 @@ export const LockScreen: React.FC = () => {
                 className="block w-full text-xs text-slate-500 dark:text-slate-400 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 dark:file:bg-navy-800 file:text-slate-700 dark:file:text-slate-200 hover:file:bg-slate-200 cursor-pointer"
               />
               {backupFileName && (
-                <p className="text-[11px] text-emerald-500 mt-1">Selected: {backupFileName}</p>
+                <p className="text-xs text-emerald-500 mt-1">Selected: {backupFileName}</p>
               )}
             </div>
 

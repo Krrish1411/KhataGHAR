@@ -410,13 +410,13 @@ export const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
           {/* Live P&L Accounting Indicator */}
           <div className="p-3.5 rounded-xl border border-line bg-card space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-ink/60">Estimated Cost Basis of Sold Units:</span>
+              <span className="text-muted">Estimated Cost Basis of Sold Units:</span>
               <span className="font-semibold num text-ink">
                 {formatCurrency(liveSaleMetrics.costBasis, baseCurrency, numberFormat)}
               </span>
             </div>
             <div className="flex items-center justify-between text-xs pt-2 border-t border-line/60">
-              <span className="text-ink/75 font-medium">Realized Capital Gain / Loss:</span>
+              <span className="text-muted font-medium">Realized Capital Gain / Loss:</span>
               {liveSaleMetrics.realizedGain > 0 ? (
                 <span className="flex items-center gap-1 font-bold text-pine-700 dark:text-pine-400 num">
                   <TrendingUp className="w-3.5 h-3.5" />
@@ -428,7 +428,7 @@ export const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
                   -{formatCurrency(Math.abs(liveSaleMetrics.realizedGain), baseCurrency, numberFormat)} (Loss)
                 </span>
               ) : (
-                <span className="font-bold text-ink/60 num">₹0.00 (At Par)</span>
+                <span className="font-bold text-muted num">₹0.00 (At Par)</span>
               )}
             </div>
           </div>
@@ -780,7 +780,7 @@ export const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
             className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               type === 'expense'
                 ? 'bg-flare-600 text-white shadow-xs'
-                : 'text-ink/65 hover:text-ink'
+                : 'text-muted hover:text-ink'
             }`}
           >
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -792,7 +792,7 @@ export const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
             className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               type === 'income'
                 ? 'bg-pine-600 text-white shadow-xs'
-                : 'text-ink/65 hover:text-ink'
+                : 'text-muted hover:text-ink'
             }`}
           >
             <ArrowDownLeft className="w-3.5 h-3.5" />
@@ -804,7 +804,7 @@ export const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
             className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               type === 'transfer'
                 ? 'bg-skyx-600 text-white shadow-xs'
-                : 'text-ink/65 hover:text-ink'
+                : 'text-muted hover:text-ink'
             }`}
           >
             <ArrowLeftRight className="w-3.5 h-3.5" />

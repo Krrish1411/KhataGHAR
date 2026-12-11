@@ -1166,7 +1166,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
           </div>
           <div className="text-center">
             <h3 className="font-display font-bold text-lg text-ink">Drop files here to upload</h3>
-            <p className="text-xs text-ink/60">
+            <p className="text-sm text-muted">
               Files will be AES-256 encrypted and stored locally in your sovereign vault
             </p>
           </div>
@@ -1185,7 +1185,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
               <button
                 type="button"
                 onClick={handleClearSelection}
-                className="p-1.5 rounded-xl hover:bg-surface-2 text-ink/60 hover:text-ink transition-colors cursor-pointer shrink-0 border border-line/60 shadow-2xs"
+                className="p-1.5 rounded-xl hover:bg-surface-2 text-muted hover:text-ink transition-colors cursor-pointer shrink-0 border border-line/60 shadow-2xs"
                 title="Clear selection (Esc)"
               >
                 <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -1290,7 +1290,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
 
                   {isMoveMenuOpen && (
                     <div className="absolute right-0 top-full mt-1.5 w-52 py-1.5 bg-card border border-line rounded-2xl shadow-2xl z-50 text-xs text-ink space-y-0.5 anim-scale">
-                      <span className="px-3 py-1 text-[10px] font-bold text-ink/40 uppercase block">
+                      <span className="px-3 py-1 text-xs font-bold text-muted uppercase block">
                         Move to Folder:
                       </span>
                       <button
@@ -1298,7 +1298,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                         onClick={() => handleMoveSelected('unfiled')}
                         className="w-full text-left px-3 py-1.5 hover:bg-surface-2 flex items-center gap-2 cursor-pointer"
                       >
-                        <Folder className="w-3.5 h-3.5 text-ink/40" /> Unfiled
+                        <Folder className="w-3.5 h-3.5 text-muted" /> Unfiled
                       </button>
                       {folders.map((f) => (
                         <button
@@ -1345,7 +1345,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                   title={`Paste ${clipboard.docIds.length + clipboard.folderIds.length} items here (Ctrl+V)`}
                 >
                   <Clipboard className="w-3.5 h-3.5" />
-                  <span className="text-[11px] font-bold">Paste</span>
+                  <span className="text-xs font-bold">Paste</span>
                 </button>
               )}
 
@@ -1364,11 +1364,11 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
           /* STANDARD TOOLBAR WHEN NOTHING SELECTED */
           <div className="flex items-center justify-between gap-2 w-full min-w-0">
             {/* Left: Mobile Drawer Trigger + Breadcrumbs navigation */}
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-ink/60 overflow-hidden min-w-0">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-muted overflow-hidden min-w-0">
               <button
                 type="button"
                 onClick={() => setIsMobileSidebarOpen(true)}
-                className="md:hidden p-1.5 rounded-xl border border-line bg-surface hover:bg-surface-2 text-ink/70 hover:text-ink shadow-2xs mr-0.5 cursor-pointer shrink-0"
+                className="md:hidden p-1.5 rounded-xl border border-line bg-surface hover:bg-surface-2 text-muted hover:text-ink shadow-2xs mr-0.5 cursor-pointer shrink-0"
                 title="Open Folders and Financial Links"
               >
                 <PanelLeft className="w-4 h-4 text-brand-600" />
@@ -1384,7 +1384,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                 className={`px-2.5 sm:px-3 py-1.5 rounded-xl transition-all shrink-0 ${
                   navSection === 'files' && activeFolderId === 'all' && selectedEntityFilter === 'all'
                     ? 'bg-brand-500/10 text-brand-600 dark:text-brand-400 font-bold shadow-2xs'
-                    : 'hover:bg-surface-2 text-ink/70 hover:text-ink'
+                    : 'hover:bg-surface-2 text-muted hover:text-ink'
                 }`}
               >
                 Files
@@ -1430,25 +1430,25 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
 
             {/* Center: Search pill with shortcut hint */}
             <div className="relative flex-1 max-w-md hidden sm:block mx-2">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink/40 pointer-events-none" />
+              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
               <input
                 ref={searchInputRef}
                 type="text"
                 placeholder="Search Vault files, receipts, notes... (Press /)"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                className="w-full pl-9 pr-14 py-2 bg-surface-2/60 border border-line rounded-2xl text-xs text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition-all shadow-2xs"
+                className="w-full pl-9 pr-14 py-2 bg-surface-2/60 border border-line rounded-2xl text-xs text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition-all shadow-2xs"
               />
               {searchQuery ? (
                 <button
                   type="button"
                   onClick={() => onSearchChange('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-ink/40 hover:text-ink"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               ) : (
-                <kbd className="absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-surface border border-line font-mono text-[10px] text-ink/40">
+                <kbd className="absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-surface border border-line font-mono text-xs text-muted">
                   /
                 </kbd>
               )}
@@ -1490,14 +1490,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
               />
 
               {/* Type Filter Pills */}
-              <div className="hidden lg:flex items-center gap-1 bg-surface-2 p-0.5 rounded-xl border border-line text-[11px] font-medium">
+              <div className="hidden lg:flex items-center gap-1 bg-surface-2 p-0.5 rounded-xl border border-line text-xs font-medium">
                 <button
                   type="button"
                   onClick={() => onSelectFileTypeFilter('all')}
                   className={`px-2.5 py-1 rounded-lg transition-all ${
                     fileTypeFilter === 'all'
                       ? 'bg-surface text-brand-600 font-bold shadow-2xs'
-                      : 'text-ink/60 hover:text-ink'
+                      : 'text-muted hover:text-ink'
                   }`}
                 >
                   All
@@ -1508,7 +1508,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                   className={`px-2.5 py-1 rounded-lg transition-all ${
                     fileTypeFilter === 'image'
                       ? 'bg-surface text-brand-600 font-bold shadow-2xs'
-                      : 'text-ink/60 hover:text-ink'
+                      : 'text-muted hover:text-ink'
                   }`}
                 >
                   Images
@@ -1519,7 +1519,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                   className={`px-2.5 py-1 rounded-lg transition-all ${
                     fileTypeFilter === 'pdf'
                       ? 'bg-surface text-brand-600 font-bold shadow-2xs'
-                      : 'text-ink/60 hover:text-ink'
+                      : 'text-muted hover:text-ink'
                   }`}
                 >
                   PDFs
@@ -1530,7 +1530,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                   className={`px-2.5 py-1 rounded-lg transition-all ${
                     fileTypeFilter === 'other'
                       ? 'bg-surface text-brand-600 font-bold shadow-2xs'
-                      : 'text-ink/60 hover:text-ink'
+                      : 'text-muted hover:text-ink'
                   }`}
                 >
                   Other
@@ -1541,7 +1541,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
               <button
                 type="button"
                 onClick={onToggleViewMode}
-                className="p-2 rounded-xl border border-line bg-surface hover:bg-surface-2 text-ink/70 hover:text-ink transition-all shadow-2xs cursor-pointer"
+                className="p-2 rounded-xl border border-line bg-surface hover:bg-surface-2 text-muted hover:text-ink transition-all shadow-2xs cursor-pointer"
                 title={`Switch to ${viewMode === 'grid' ? 'List' : 'Grid'} view (V)`}
               >
                 {viewMode === 'grid' ? <List className="w-3.5 h-3.5" /> : <Grid className="w-3.5 h-3.5" />}
@@ -1565,7 +1565,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                       ? 'Name (A-Z)'
                       : 'Size (Largest)'}
                   </span>
-                  <ChevronDown className={`w-3 h-3 text-ink/40 transition-transform ${isSortMenuOpen ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-3 h-3 text-muted transition-transform ${isSortMenuOpen ? 'rotate-180' : ''}`} />
                 </button>
 
                 {isSortMenuOpen && (
@@ -1613,7 +1613,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                 className={`p-2 rounded-xl border transition-all shadow-2xs cursor-pointer ${
                   isInspectorOpen
                     ? 'border-brand-500 bg-brand-500/10 text-brand-600'
-                    : 'border-line bg-surface hover:bg-surface-2 text-ink/60 hover:text-ink'
+                    : 'border-line bg-surface hover:bg-surface-2 text-muted hover:text-ink'
                 }`}
                 title="Toggle Details Inspector (I)"
               >
@@ -1624,7 +1624,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
               <button
                 type="button"
                 onClick={() => setIsShortcutsModalOpen(true)}
-                className="p-2 rounded-xl border border-line bg-surface hover:bg-surface-2 text-ink/60 hover:text-ink transition-all shadow-2xs cursor-pointer"
+                className="p-2 rounded-xl border border-line bg-surface hover:bg-surface-2 text-muted hover:text-ink transition-all shadow-2xs cursor-pointer"
                 title="Keyboard shortcuts (?)"
               >
                 <Keyboard className="w-3.5 h-3.5" />
@@ -1656,14 +1656,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                   navSection === 'files' && activeFolderId === 'all' && selectedEntityFilter === 'all'
                     ? 'bg-brand-500/10 text-brand-600 dark:text-brand-400 font-bold'
-                    : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                    : 'text-muted hover:bg-surface-2 hover:text-ink'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
                   <FolderLock className="w-4 h-4 text-brand-500" />
                   <span>My Files</span>
                 </div>
-                <span className="text-[11px] font-mono text-ink/40">{documents.length}</span>
+                <span className="text-xs font-mono text-muted">{documents.length}</span>
               </button>
 
               <button
@@ -1676,7 +1676,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                   navSection === 'recent'
                     ? 'bg-brand-500/10 text-brand-600 dark:text-brand-400 font-bold'
-                    : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                    : 'text-muted hover:bg-surface-2 hover:text-ink'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
@@ -1695,20 +1695,20 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                   navSection === 'starred'
                     ? 'bg-brand-500/10 text-brand-600 dark:text-brand-400 font-bold'
-                    : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                    : 'text-muted hover:bg-surface-2 hover:text-ink'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
                   <Star className="w-4 h-4 text-amber-500" />
                   <span>Starred</span>
                 </div>
-                <span className="text-[11px] font-mono text-ink/40">{starredIds.size}</span>
+                <span className="text-xs font-mono text-muted">{starredIds.size}</span>
               </button>
             </div>
 
             {/* Financial Link Filters (Where & What Is Linked) */}
             <div className="space-y-1 pt-2 border-t border-line/60">
-              <span className="px-3 py-1 text-[10px] font-bold text-ink/40 uppercase tracking-wider block">
+              <span className="px-3 py-1 text-xs font-bold text-muted uppercase tracking-wider block">
                 Financial Links
               </span>
 
@@ -1718,11 +1718,11 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                 className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
                   selectedEntityFilter === 'all'
                     ? 'bg-brand-500/10 text-brand-600 font-bold'
-                    : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                    : 'text-muted hover:bg-surface-2 hover:text-ink'
                 }`}
               >
                 <span>All Documents</span>
-                <span className="text-[10px] font-mono text-ink/40">{documents.length}</span>
+                <span className="text-xs font-mono text-muted">{documents.length}</span>
               </button>
 
               <button
@@ -1731,14 +1731,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                 className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
                   selectedEntityFilter === 'transaction'
                     ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-bold'
-                    : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                    : 'text-muted hover:bg-surface-2 hover:text-ink'
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <Receipt className="w-3.5 h-3.5 text-emerald-500" />
                   <span>Receipts (Txs)</span>
                 </div>
-                <span className="text-[10px] font-mono text-ink/40">
+                <span className="text-xs font-mono text-muted">
                   {documents.filter((d) => d.linkedType === 'transaction' || d.links?.some((l) => l.entityType === 'transaction')).length}
                 </span>
               </button>
@@ -1749,14 +1749,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                 className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
                   selectedEntityFilter === 'asset'
                     ? 'bg-blue-500/10 text-blue-700 dark:text-blue-400 font-bold'
-                    : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                    : 'text-muted hover:bg-surface-2 hover:text-ink'
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <Landmark className="w-3.5 h-3.5 text-blue-500" />
                   <span>Deeds (Assets)</span>
                 </div>
-                <span className="text-[10px] font-mono text-ink/40">
+                <span className="text-xs font-mono text-muted">
                   {documents.filter((d) => d.linkedType === 'asset' || d.links?.some((l) => l.entityType === 'asset')).length}
                 </span>
               </button>
@@ -1767,14 +1767,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                 className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
                   selectedEntityFilter === 'liability'
                     ? 'bg-rose-500/10 text-rose-700 dark:text-rose-400 font-bold'
-                    : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                    : 'text-muted hover:bg-surface-2 hover:text-ink'
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <TrendingUp className="w-3.5 h-3.5 text-rose-500" />
                   <span>Loans (Debts)</span>
                 </div>
-                <span className="text-[10px] font-mono text-ink/40">
+                <span className="text-xs font-mono text-muted">
                   {documents.filter((d) => d.linkedType === 'liability' || d.links?.some((l) => l.entityType === 'liability')).length}
                 </span>
               </button>
@@ -1785,14 +1785,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                 className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
                   selectedEntityFilter === 'account'
                     ? 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 font-bold'
-                    : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                    : 'text-muted hover:bg-surface-2 hover:text-ink'
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <Landmark className="w-3.5 h-3.5 text-indigo-500" />
                   <span>Bank KYC</span>
                 </div>
-                <span className="text-[10px] font-mono text-ink/40">
+                <span className="text-xs font-mono text-muted">
                   {documents.filter((d) => d.linkedType === 'account' || d.links?.some((l) => l.entityType === 'account')).length}
                 </span>
               </button>
@@ -1803,14 +1803,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                 className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
                   selectedEntityFilter === 'note'
                     ? 'bg-amber-500/10 text-amber-700 dark:text-amber-400 font-bold'
-                    : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                    : 'text-muted hover:bg-surface-2 hover:text-ink'
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <StickyNote className="w-3.5 h-3.5 text-amber-500" />
                   <span>Vault Notes</span>
                 </div>
-                <span className="text-[10px] font-mono text-ink/40">
+                <span className="text-xs font-mono text-muted">
                   {documents.filter((d) => d.linkedType === 'note' || d.links?.some((l) => l.entityType === 'note')).length}
                 </span>
               </button>
@@ -1821,14 +1821,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                 className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
                   selectedEntityFilter === 'people'
                     ? 'bg-purple-500/10 text-purple-700 dark:text-purple-400 font-bold'
-                    : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                    : 'text-muted hover:bg-surface-2 hover:text-ink'
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <Users className="w-3.5 h-3.5 text-purple-500" />
                   <span>Khatabook</span>
                 </div>
-                <span className="text-[10px] font-mono text-ink/40">
+                <span className="text-xs font-mono text-muted">
                   {documents.filter((d) => d.linkedType === 'people' || d.links?.some((l) => l.entityType === 'people')).length}
                 </span>
               </button>
@@ -1839,14 +1839,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                 className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
                   selectedEntityFilter === 'goal'
                     ? 'bg-teal-500/10 text-teal-700 dark:text-teal-400 font-bold'
-                    : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                    : 'text-muted hover:bg-surface-2 hover:text-ink'
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <Target className="w-3.5 h-3.5 text-teal-500" />
                   <span>Savings Goals</span>
                 </div>
-                <span className="text-[10px] font-mono text-ink/40">
+                <span className="text-xs font-mono text-muted">
                   {documents.filter((d) => d.linkedType === 'goal' || d.links?.some((l) => l.entityType === 'goal')).length}
                 </span>
               </button>
@@ -1858,7 +1858,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                 className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
                   selectedEntityFilter === 'unlinked'
                     ? 'bg-amber-500/10 text-amber-700 dark:text-amber-400 font-bold'
-                    : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                    : 'text-muted hover:bg-surface-2 hover:text-ink'
                 }`}
                 title="Documents not linked to any financial transaction or asset"
               >
@@ -1866,7 +1866,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                   <Unlink className="w-3.5 h-3.5 text-amber-500" />
                   <span>Unlinked Files</span>
                 </div>
-                <span className="text-[10px] font-mono text-ink/40">
+                <span className="text-xs font-mono text-muted">
                   {documents.filter((d) => (!d.linkedType || d.linkedType === 'none') && (!d.links || d.links.length === 0)).length}
                 </span>
               </button>
@@ -1901,7 +1901,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsMobileSidebarOpen(false)}
-                  className="p-1.5 rounded-xl hover:bg-surface-2 text-ink/60 hover:text-ink cursor-pointer"
+                  className="p-1.5 rounded-xl hover:bg-surface-2 text-muted hover:text-ink cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1920,14 +1920,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                     className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       navSection === 'files' && activeFolderId === 'all' && selectedEntityFilter === 'all'
                         ? 'bg-brand-500/10 text-brand-600 dark:text-brand-400 font-bold'
-                        : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                        : 'text-muted hover:bg-surface-2 hover:text-ink'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <FolderLock className="w-4 h-4 text-brand-500" />
                       <span>My Files</span>
                     </div>
-                    <span className="text-[11px] font-mono text-ink/40">{documents.length}</span>
+                    <span className="text-xs font-mono text-muted">{documents.length}</span>
                   </button>
 
                   <button
@@ -1941,7 +1941,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                     className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       navSection === 'recent'
                         ? 'bg-brand-500/10 text-brand-600 dark:text-brand-400 font-bold'
-                        : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                        : 'text-muted hover:bg-surface-2 hover:text-ink'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
@@ -1961,20 +1961,20 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                     className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       navSection === 'starred'
                         ? 'bg-brand-500/10 text-brand-600 dark:text-brand-400 font-bold'
-                        : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                        : 'text-muted hover:bg-surface-2 hover:text-ink'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <Star className="w-4 h-4 text-amber-500" />
                       <span>Starred</span>
                     </div>
-                    <span className="text-[11px] font-mono text-ink/40">{starredIds.size}</span>
+                    <span className="text-xs font-mono text-muted">{starredIds.size}</span>
                   </button>
                 </div>
 
                 {/* Financial Link Filters */}
                 <div className="space-y-1 pt-2 border-t border-line/60">
-                  <span className="px-3 py-1 text-[10px] font-bold text-ink/40 uppercase tracking-wider block">
+                  <span className="px-3 py-1 text-xs font-bold text-muted uppercase tracking-wider block">
                     Financial Links
                   </span>
 
@@ -1987,11 +1987,11 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                     className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
                       selectedEntityFilter === 'all'
                         ? 'bg-brand-500/10 text-brand-600 font-bold'
-                        : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                        : 'text-muted hover:bg-surface-2 hover:text-ink'
                     }`}
                   >
                     <span>All Documents</span>
-                    <span className="text-[10px] font-mono text-ink/40">{documents.length}</span>
+                    <span className="text-xs font-mono text-muted">{documents.length}</span>
                   </button>
 
                   <button
@@ -2003,14 +2003,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                     className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
                       selectedEntityFilter === 'transaction'
                         ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-bold'
-                        : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                        : 'text-muted hover:bg-surface-2 hover:text-ink'
                     }`}
                   >
                     <div className="flex items-center gap-2">
                       <Receipt className="w-3.5 h-3.5 text-emerald-500" />
                       <span>Receipts (Txs)</span>
                     </div>
-                    <span className="text-[10px] font-mono text-ink/40">
+                    <span className="text-xs font-mono text-muted">
                       {documents.filter((d) => d.linkedType === 'transaction' || d.links?.some((l) => l.entityType === 'transaction')).length}
                     </span>
                   </button>
@@ -2024,14 +2024,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                     className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
                       selectedEntityFilter === 'asset'
                         ? 'bg-blue-500/10 text-blue-700 dark:text-blue-400 font-bold'
-                        : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                        : 'text-muted hover:bg-surface-2 hover:text-ink'
                     }`}
                   >
                     <div className="flex items-center gap-2">
                       <Landmark className="w-3.5 h-3.5 text-blue-500" />
                       <span>Deeds (Assets)</span>
                     </div>
-                    <span className="text-[10px] font-mono text-ink/40">
+                    <span className="text-xs font-mono text-muted">
                       {documents.filter((d) => d.linkedType === 'asset' || d.links?.some((l) => l.entityType === 'asset')).length}
                     </span>
                   </button>
@@ -2045,14 +2045,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                     className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
                       selectedEntityFilter === 'liability'
                         ? 'bg-rose-500/10 text-rose-700 dark:text-rose-400 font-bold'
-                        : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                        : 'text-muted hover:bg-surface-2 hover:text-ink'
                     }`}
                   >
                     <div className="flex items-center gap-2">
                       <TrendingUp className="w-3.5 h-3.5 text-rose-500" />
                       <span>Loans (Debts)</span>
                     </div>
-                    <span className="text-[10px] font-mono text-ink/40">
+                    <span className="text-xs font-mono text-muted">
                       {documents.filter((d) => d.linkedType === 'liability' || d.links?.some((l) => l.entityType === 'liability')).length}
                     </span>
                   </button>
@@ -2066,14 +2066,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                     className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
                       selectedEntityFilter === 'account'
                         ? 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 font-bold'
-                        : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                        : 'text-muted hover:bg-surface-2 hover:text-ink'
                     }`}
                   >
                     <div className="flex items-center gap-2">
                       <Landmark className="w-3.5 h-3.5 text-indigo-500" />
                       <span>Bank KYC</span>
                     </div>
-                    <span className="text-[10px] font-mono text-ink/40">
+                    <span className="text-xs font-mono text-muted">
                       {documents.filter((d) => d.linkedType === 'account' || d.links?.some((l) => l.entityType === 'account')).length}
                     </span>
                   </button>
@@ -2087,14 +2087,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                     className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
                       selectedEntityFilter === 'note'
                         ? 'bg-amber-500/10 text-amber-700 dark:text-amber-400 font-bold'
-                        : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                        : 'text-muted hover:bg-surface-2 hover:text-ink'
                     }`}
                   >
                     <div className="flex items-center gap-2">
                       <StickyNote className="w-3.5 h-3.5 text-amber-500" />
                       <span>Vault Notes</span>
                     </div>
-                    <span className="text-[10px] font-mono text-ink/40">
+                    <span className="text-xs font-mono text-muted">
                       {documents.filter((d) => d.linkedType === 'note' || d.links?.some((l) => l.entityType === 'note')).length}
                     </span>
                   </button>
@@ -2108,14 +2108,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                     className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
                       selectedEntityFilter === 'people'
                         ? 'bg-purple-500/10 text-purple-700 dark:text-purple-400 font-bold'
-                        : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                        : 'text-muted hover:bg-surface-2 hover:text-ink'
                     }`}
                   >
                     <div className="flex items-center gap-2">
                       <Users className="w-3.5 h-3.5 text-purple-500" />
                       <span>Khatabook</span>
                     </div>
-                    <span className="text-[10px] font-mono text-ink/40">
+                    <span className="text-xs font-mono text-muted">
                       {documents.filter((d) => d.linkedType === 'people' || d.links?.some((l) => l.entityType === 'people')).length}
                     </span>
                   </button>
@@ -2129,14 +2129,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                     className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
                       selectedEntityFilter === 'goal'
                         ? 'bg-teal-500/10 text-teal-700 dark:text-teal-400 font-bold'
-                        : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                        : 'text-muted hover:bg-surface-2 hover:text-ink'
                     }`}
                   >
                     <div className="flex items-center gap-2">
                       <Target className="w-3.5 h-3.5 text-teal-500" />
                       <span>Savings Goals</span>
                     </div>
-                    <span className="text-[10px] font-mono text-ink/40">
+                    <span className="text-xs font-mono text-muted">
                       {documents.filter((d) => d.linkedType === 'goal' || d.links?.some((l) => l.entityType === 'goal')).length}
                     </span>
                   </button>
@@ -2150,14 +2150,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                     className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
                       selectedEntityFilter === 'unlinked'
                         ? 'bg-amber-500/10 text-amber-700 dark:text-amber-400 font-bold'
-                        : 'text-ink/70 hover:bg-surface-2 hover:text-ink'
+                        : 'text-muted hover:bg-surface-2 hover:text-ink'
                     }`}
                   >
                     <div className="flex items-center gap-2">
                       <Unlink className="w-3.5 h-3.5 text-amber-500" />
                       <span>Unlinked Files</span>
                     </div>
-                    <span className="text-[10px] font-mono text-ink/40">
+                    <span className="text-xs font-mono text-muted">
                       {documents.filter((d) => (!d.linkedType || d.linkedType === 'none') && (!d.links || d.links.length === 0)).length}
                     </span>
                   </button>
@@ -2208,7 +2208,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
               className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap shrink-0 border transition-all cursor-pointer ${
                 navSection === 'files' && activeFolderId === 'all' && selectedEntityFilter === 'all'
                   ? 'bg-brand-500 text-white border-brand-500 shadow-2xs'
-                  : 'bg-surface border-line text-ink/70 hover:bg-surface-2'
+                  : 'bg-surface border-line text-muted hover:bg-surface-2'
               }`}
             >
               All ({documents.length})
@@ -2274,10 +2274,10 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
             <div className="mb-6 shrink-0">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-ink/50">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-muted">
                     Folders
                   </h3>
-                  <span className="px-2 py-0.5 rounded-full bg-surface-2 text-[10px] font-mono font-bold text-ink/60">
+                  <span className="px-2 py-0.5 rounded-full bg-surface-2 text-xs font-mono font-bold text-muted">
                     {displayedSubfolders.length}
                   </span>
                 </div>
@@ -2339,7 +2339,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                           >
                             {folder.name}
                           </span>
-                          <span className="text-[10px] font-mono text-ink/40 block mt-0.5">
+                          <span className="text-xs font-mono text-muted block mt-0.5">
                             {count} {count === 1 ? 'file' : 'files'}
                           </span>
                         </div>
@@ -2356,7 +2356,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                           className={`p-1 rounded-lg transition-all cursor-pointer ${
                             isSelected
                               ? 'opacity-100 text-brand-600'
-                              : 'opacity-0 group-hover:opacity-100 text-ink/40 hover:text-ink'
+                              : 'opacity-0 group-hover:opacity-100 text-muted hover:text-ink'
                           }`}
                           title="Select folder (Ctrl+Click)"
                         >
@@ -2373,7 +2373,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                             e.stopPropagation();
                             setContextMenu({ x: e.clientX, y: e.clientY, folder });
                           }}
-                          className="p-1 rounded-lg text-ink/40 hover:text-ink hover:bg-surface-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity ml-1 shrink-0 cursor-pointer"
+                          className="p-1 rounded-lg text-muted hover:text-ink hover:bg-surface-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity ml-1 shrink-0 cursor-pointer"
                           title="Folder options"
                         >
                           <MoreVertical className="w-3.5 h-3.5" />
@@ -2387,15 +2387,15 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                 <button
                   type="button"
                   onClick={onNewFolderClick}
-                  className="p-3.5 rounded-2xl border border-dashed border-line hover:border-brand-500/60 bg-card/50 hover:bg-brand-500/5 transition-all cursor-pointer flex items-center gap-3 text-ink/60 hover:text-brand-600 group text-left min-h-[68px]"
+                  className="p-3.5 rounded-2xl border border-dashed border-line hover:border-brand-500/60 bg-card/50 hover:bg-brand-500/5 transition-all cursor-pointer flex items-center gap-3 text-muted hover:text-brand-600 group text-left min-h-[68px]"
                   title="Create a new folder"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-surface-2 group-hover:bg-brand-500/10 grid place-items-center text-ink/50 group-hover:text-brand-600 transition-colors shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-surface-2 group-hover:bg-brand-500/10 grid place-items-center text-muted group-hover:text-brand-600 transition-colors shrink-0">
                     <Plus className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
                     <span className="text-xs font-bold block truncate">New Folder</span>
-                    <span className="text-[10px] text-ink/40">Create category</span>
+                    <span className="text-xs text-muted">Create category</span>
                   </div>
                 </button>
               </div>
@@ -2404,14 +2404,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
 
           {/* Document Section Header */}
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-ink/50">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-muted">
               {activeFolder ? activeFolder.name : 'All Vault Files'} ({displayedDocs.length})
             </h3>
             {(displayedDocs.length > 0 || displayedSubfolders.length > 0) && (
               <button
                 type="button"
                 onClick={handleSelectAll}
-                className="text-xs text-ink/50 hover:text-brand-600 font-semibold flex items-center gap-1 cursor-pointer"
+                className="text-xs text-muted hover:text-brand-600 font-semibold flex items-center gap-1 cursor-pointer"
               >
                 {selectedDocIds.size === displayedDocs.length &&
                 (displayedSubfolders.length === 0 || selectedFolderIds.size === displayedSubfolders.length)
@@ -2430,7 +2430,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
               </div>
               <div>
                 <h4 className="font-display font-bold text-sm text-ink">No documents found</h4>
-                <p className="text-xs text-ink/50 max-w-sm mt-0.5">
+                <p className="text-sm text-muted max-w-sm mt-0.5">
                   {searchQuery
                     ? 'No documents match your search query.'
                     : selectedEntityFilter !== 'all'
@@ -2492,7 +2492,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                         className={`p-1 rounded-lg bg-surface/90 backdrop-blur-xs shadow-2xs transition-all pointer-events-auto cursor-pointer ${
                           isSelected
                             ? 'opacity-100 text-brand-600 bg-brand-500/10'
-                            : 'opacity-0 group-hover:opacity-100 text-ink/40 hover:text-ink'
+                            : 'opacity-0 group-hover:opacity-100 text-muted hover:text-ink'
                         }`}
                         title="Select (Ctrl+Click)"
                       >
@@ -2525,7 +2525,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                             handleSelectDoc(doc.id);
                             setContextMenu({ x: e.clientX, y: e.clientY, doc });
                           }}
-                          className="w-6 h-6 rounded-full bg-surface shadow-md border border-line/60 flex items-center justify-center text-ink/70 hover:text-ink hover:bg-surface-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                          className="w-6 h-6 rounded-full bg-surface shadow-md border border-line/60 flex items-center justify-center text-muted hover:text-ink hover:bg-surface-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all hover:scale-105 active:scale-95 cursor-pointer"
                           title="File options"
                         >
                           <MoreVertical className="w-3.5 h-3.5" />
@@ -2584,7 +2584,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                       )}
 
                       {/* Subtitle: Size & Date */}
-                      <div className="flex items-center justify-between text-[10px] text-ink/40 font-mono mt-0.5">
+                      <div className="flex items-center justify-between text-xs text-muted font-mono mt-0.5">
                         <span>{formatFileSize(doc.fileSize || 0)}</span>
                         <span title={doc.createdAt ? formatReadableDateTime(doc.createdAt) : ''}>
                           {formatReadableDate(doc.createdAt) || 'Recent'}
@@ -2595,7 +2595,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                       {linkInfo ? (
                         <div className="mt-1">
                           <span
-                            className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[9px] font-semibold truncate max-w-full border ${linkInfo.color}`}
+                            className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-xs font-semibold truncate max-w-full border ${linkInfo.color}`}
                             title={`${linkInfo.label}: ${linkInfo.name} ${linkInfo.subtext}`}
                           >
                             <linkInfo.icon className="w-2.5 h-2.5 shrink-0" />
@@ -2604,7 +2604,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                         </div>
                       ) : (
                         <div className="mt-1">
-                          <span className="inline-block text-[9px] text-ink/30 font-medium">
+                          <span className="inline-block text-xs text-ink/30 font-medium">
                             Unlinked
                           </span>
                         </div>
@@ -2621,12 +2621,12 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
             <div className="rounded-2xl border border-line bg-surface overflow-hidden shadow-2xs">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-line bg-surface-2/50 text-[11px] font-bold text-ink/50 uppercase tracking-wider">
+                  <tr className="border-b border-line bg-surface-2/50 text-xs font-bold text-muted uppercase tracking-wider">
                     <th className="py-2.5 pl-4 pr-2 w-10">
                       <button
                         type="button"
                         onClick={handleSelectAll}
-                        className="text-ink/40 hover:text-ink cursor-pointer"
+                        className="text-muted hover:text-ink cursor-pointer"
                         title="Select All (Ctrl+A)"
                       >
                         {displayedDocs.length > 0 &&
@@ -2691,7 +2691,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                               type="button"
                               onClick={() => handleSelectFolder(folder.id, { ctrlKey: true } as any)}
                               className={`p-1 rounded cursor-pointer ${
-                                isSelected ? 'text-brand-600' : 'text-ink/40 hover:text-ink'
+                                isSelected ? 'text-brand-600' : 'text-muted hover:text-ink'
                               }`}
                             >
                               {isSelected ? (
@@ -2713,18 +2713,18 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                           </td>
 
                           {/* Modified Date */}
-                          <td className="py-2.5 px-3 text-ink/50 text-[11px] font-mono hidden sm:table-cell whitespace-nowrap">
+                          <td className="py-2.5 px-3 text-muted text-xs font-mono hidden sm:table-cell whitespace-nowrap">
                             {folder.updatedAt ? formatReadableDate(folder.updatedAt) : 'Folder'}
                           </td>
 
                           {/* Size / File count */}
-                          <td className="py-2.5 px-3 text-ink/50 text-[11px] font-mono hidden md:table-cell whitespace-nowrap">
+                          <td className="py-2.5 px-3 text-muted text-xs font-mono hidden md:table-cell whitespace-nowrap">
                             {count} {count === 1 ? 'file' : 'files'}
                           </td>
 
                           {/* Type */}
                           <td className="py-2.5 px-3 hidden lg:table-cell">
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-surface-2 text-ink/60 border border-line">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-surface-2 text-muted border border-line">
                               <Folder className="w-3 h-3 text-amber-500" />
                               <span>Folder</span>
                             </span>
@@ -2738,7 +2738,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                                 e.stopPropagation();
                                 setContextMenu({ x: e.clientX, y: e.clientY, folder });
                               }}
-                              className="p-1 rounded-lg text-ink/40 hover:text-ink hover:bg-surface-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer"
+                              className="p-1 rounded-lg text-muted hover:text-ink hover:bg-surface-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer"
                               title="Folder options"
                             >
                               <MoreVertical className="w-3.5 h-3.5" />
@@ -2780,7 +2780,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                           <button
                             type="button"
                             onClick={() => handleSelectDoc(doc.id, { ctrlKey: true } as any)}
-                            className={`p-1 rounded text-ink/40 hover:text-ink ${
+                            className={`p-1 rounded text-muted hover:text-ink ${
                               isSelected ? 'text-brand-600' : ''
                             }`}
                           >
@@ -2824,14 +2824,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                         </td>
 
                         {/* Uploaded Date */}
-                        <td className="py-2.5 px-3 text-ink/50 text-[11px] font-mono hidden sm:table-cell whitespace-nowrap">
+                        <td className="py-2.5 px-3 text-muted text-xs font-mono hidden sm:table-cell whitespace-nowrap">
                           <span title={doc.createdAt ? formatReadableDateTime(doc.createdAt) : ''}>
                             {formatReadableDate(doc.createdAt) || 'Recent'}
                           </span>
                         </td>
 
                         {/* Size */}
-                        <td className="py-2.5 px-3 text-ink/50 text-[11px] font-mono hidden md:table-cell whitespace-nowrap">
+                        <td className="py-2.5 px-3 text-muted text-xs font-mono hidden md:table-cell whitespace-nowrap">
                           {formatFileSize(doc.fileSize || 0)}
                         </td>
 
@@ -2839,19 +2839,19 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                         <td className="py-2.5 px-3 hidden lg:table-cell">
                           {linkInfo ? (
                             <span
-                              className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-semibold border ${linkInfo.color}`}
+                              className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-semibold border ${linkInfo.color}`}
                               title={`${linkInfo.label}: ${linkInfo.name} ${linkInfo.subtext}`}
                             >
                               <linkInfo.icon className="w-3 h-3 shrink-0" />
                               <span className="truncate max-w-[180px]">{linkInfo.name}</span>
                               {linkInfo.subtext && (
-                                <span className="opacity-70 font-mono text-[9px]">
+                                <span className="opacity-70 font-mono text-xs">
                                   {linkInfo.subtext}
                                 </span>
                               )}
                             </span>
                           ) : (
-                            <span className="text-ink/30 text-[11px]">— Unlinked</span>
+                            <span className="text-ink/30 text-xs">— Unlinked</span>
                           )}
                         </td>
 
@@ -2874,7 +2874,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                             <button
                               type="button"
                               onClick={(e) => handleDownloadDoc(doc, e)}
-                              className="p-1.5 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-surface-2 text-ink/50 hover:text-ink transition-opacity"
+                              className="p-1.5 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-surface-2 text-muted hover:text-ink transition-opacity"
                               title="Download unencrypted"
                             >
                               <Download className="w-3.5 h-3.5" />
@@ -2887,7 +2887,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                                 handleSelectDoc(doc.id);
                                 setContextMenu({ x: e.clientX, y: e.clientY, doc });
                               }}
-                              className="p-1.5 rounded-lg hover:bg-surface-2 text-ink/40 hover:text-ink"
+                              className="p-1.5 rounded-lg hover:bg-surface-2 text-muted hover:text-ink"
                               title="More actions"
                             >
                               <MoreVertical className="w-3.5 h-3.5" />
@@ -2924,13 +2924,13 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
             {primarySelectedDoc ? (
               <div className="space-y-5">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-ink/50">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-muted">
                     File Inspector
                   </h3>
                   <button
                     type="button"
                     onClick={() => setIsInspectorOpen(false)}
-                    className="p-1 rounded-lg hover:bg-surface-2 text-ink/40 hover:text-ink"
+                    className="p-1 rounded-lg hover:bg-surface-2 text-muted hover:text-ink"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -2951,7 +2951,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                         mimeType={primarySelectedDoc.fileType}
                         size="2xl"
                       />
-                      <span className="text-xs font-mono font-bold text-ink/50 mt-2">
+                      <span className="text-xs font-mono font-bold text-muted mt-2">
                         {primarySelectedDoc.fileType}
                       </span>
                     </div>
@@ -2961,7 +2961,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                 {/* File Metadata List */}
                 <div className="space-y-3 text-xs">
                   <div>
-                    <span className="text-[10px] font-bold text-ink/40 uppercase">Name</span>
+                    <span className="text-xs font-bold text-muted uppercase">Name</span>
                     <p className="font-bold text-ink break-words mt-0.5">
                       {primarySelectedDoc.name}
                     </p>
@@ -2969,14 +2969,14 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
 
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <span className="text-[10px] font-bold text-ink/40 uppercase">Size</span>
+                      <span className="text-xs font-bold text-muted uppercase">Size</span>
                       <p className="font-mono text-ink mt-0.5">
                         {formatFileSize(primarySelectedDoc.fileSize || 0)}
                       </p>
                     </div>
 
                     <div>
-                      <span className="text-[10px] font-bold text-ink/40 uppercase">Format</span>
+                      <span className="text-xs font-bold text-muted uppercase">Format</span>
                       <p className="font-mono text-ink mt-0.5 truncate uppercase">
                         {extractExtension(primarySelectedDoc.name) ||
                           primarySelectedDoc.fileType.split('/')[1] ||
@@ -2986,7 +2986,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                   </div>
 
                   <div>
-                    <span className="text-[10px] font-bold text-ink/40 uppercase">Security</span>
+                    <span className="text-xs font-bold text-muted uppercase">Security</span>
                     <div className="flex items-center gap-1.5 text-pine-600 dark:text-pine-400 font-semibold mt-0.5">
                       <ShieldCheck className="w-3.5 h-3.5" />
                       <span>AES-256 Encrypted Sovereign SQLite</span>
@@ -2995,7 +2995,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
 
                   <div className="p-2.5 rounded-xl bg-surface-2/40 border border-line/60 space-y-1.5">
                     <div>
-                      <span className="text-[10px] font-bold text-ink/40 uppercase block">Uploaded Date & Time</span>
+                      <span className="text-xs font-bold text-muted uppercase block">Uploaded Date & Time</span>
                       <p className="font-semibold text-ink text-xs font-mono mt-0.5">
                         {formatReadableDateTime(primarySelectedDoc.createdAt) || formatReadableDate(primarySelectedDoc.createdAt) || 'Recently uploaded'}
                       </p>
@@ -3003,8 +3003,8 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
 
                     {primarySelectedDoc.updatedAt && primarySelectedDoc.updatedAt !== primarySelectedDoc.createdAt && (
                       <div className="pt-1.5 border-t border-line/40">
-                        <span className="text-[10px] font-bold text-ink/40 uppercase block">Last Modified</span>
-                        <p className="text-ink/70 text-[11px] font-mono mt-0.5">
+                        <span className="text-xs font-bold text-muted uppercase block">Last Modified</span>
+                        <p className="text-muted text-sm font-mono mt-0.5">
                           {formatReadableDateTime(primarySelectedDoc.updatedAt)}
                         </p>
                       </div>
@@ -3013,7 +3013,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
 
                   {/* Deep Financial Link Card */}
                   <div className="pt-2 border-t border-line/60">
-                    <span className="text-[10px] font-bold text-ink/40 uppercase block mb-1">
+                    <span className="text-xs font-bold text-muted uppercase block mb-1">
                       Linked Financial Record
                     </span>
                     {(() => {
@@ -3026,9 +3026,9 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                               <span>{link.name}</span>
                             </div>
                             {link.subtext && (
-                              <p className="text-[10px] opacity-80 font-mono">{link.subtext}</p>
+                              <p className="text-xs opacity-80 font-mono">{link.subtext}</p>
                             )}
-                            <div className="pt-1 flex items-center justify-between text-[10px]">
+                            <div className="pt-1 flex items-center justify-between text-xs">
                               <span className="font-semibold uppercase">{link.label}</span>
                               <button
                                 type="button"
@@ -3051,7 +3051,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                         );
                       }
                       return (
-                        <div className="p-2.5 rounded-xl bg-surface-2/40 border border-line text-ink/50 text-[11px] flex items-center justify-between">
+                        <div className="p-2.5 rounded-xl bg-surface-2/40 border border-line text-muted text-xs flex items-center justify-between">
                           <span>Not attached to any financial record</span>
                           <button
                             type="button"
@@ -3100,13 +3100,13 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
               /* Folder Inspector */
               <div className="space-y-5">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-ink/50">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-muted">
                     Folder Inspector
                   </h3>
                   <button
                     type="button"
                     onClick={() => setIsInspectorOpen(false)}
-                    className="p-1 rounded-lg hover:bg-surface-2 text-ink/40 hover:text-ink cursor-pointer"
+                    className="p-1 rounded-lg hover:bg-surface-2 text-muted hover:text-ink cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -3120,7 +3120,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                 {/* Metadata */}
                 <div className="space-y-3 text-xs">
                   <div>
-                    <span className="text-[10px] font-bold text-ink/40 uppercase">Folder Name</span>
+                    <span className="text-xs font-bold text-muted uppercase">Folder Name</span>
                     <p className="font-bold text-ink break-words mt-0.5">
                       {selectedFolderObj.name}
                     </p>
@@ -3128,13 +3128,13 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
 
                   <div className="grid grid-cols-2 gap-2 pt-1 border-t border-line/60">
                     <div>
-                      <span className="text-[10px] font-bold text-ink/40 uppercase">Items</span>
+                      <span className="text-xs font-bold text-muted uppercase">Items</span>
                       <p className="font-mono font-bold text-ink mt-0.5">
                         {documents.filter((d) => d.folderId === selectedFolderObj.id).length} files
                       </p>
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-ink/40 uppercase">Total Size</span>
+                      <span className="text-xs font-bold text-muted uppercase">Total Size</span>
                       <p className="font-mono font-bold text-ink mt-0.5">
                         {formatFileSize(
                           documents
@@ -3146,8 +3146,8 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                   </div>
 
                   <div className="pt-1 border-t border-line/60">
-                    <span className="text-[10px] font-bold text-ink/40 uppercase">Category</span>
-                    <p className="text-ink/70 mt-0.5">
+                    <span className="text-xs font-bold text-muted uppercase">Category</span>
+                    <p className="text-muted mt-0.5">
                       {selectedFolderObj.isSystem ? 'System Category Folder' : 'Custom Vault Folder'}
                     </p>
                   </div>
@@ -3173,7 +3173,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="text-center py-20 text-xs text-ink/40 space-y-2">
+              <div className="text-center py-20 text-xs text-muted space-y-2">
                 <Info className="w-6 h-6 mx-auto text-ink/30" />
                 <p>Click on any file or folder to inspect its properties, encryption, and financial linkages</p>
               </div>
@@ -3208,7 +3208,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                   <Eye className="w-3.5 h-3.5 text-brand-500" />
                   <span>Open Preview & Details</span>
                 </div>
-                <kbd className="text-[10px] text-ink/40">Enter</kbd>
+                <kbd className="text-xs text-muted">Enter</kbd>
               </button>
 
               <button
@@ -3232,7 +3232,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                   <Copy className="w-3.5 h-3.5 text-emerald-500" />
                   <span>Copy</span>
                 </div>
-                <kbd className="text-[10px] text-ink/40">Ctrl+C</kbd>
+                <kbd className="text-xs text-muted">Ctrl+C</kbd>
               </button>
 
               <button
@@ -3244,7 +3244,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                   <Scissors className="w-3.5 h-3.5 text-blue-500" />
                   <span>Cut / Move</span>
                 </div>
-                <kbd className="text-[10px] text-ink/40">Ctrl+X</kbd>
+                <kbd className="text-xs text-muted">Ctrl+X</kbd>
               </button>
 
               <button
@@ -3256,7 +3256,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                   <Edit2 className="w-3.5 h-3.5 text-amber-500" />
                   <span>Rename</span>
                 </div>
-                <kbd className="text-[10px] text-ink/40">F2</kbd>
+                <kbd className="text-xs text-muted">F2</kbd>
               </button>
 
               <button
@@ -3271,7 +3271,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                   <Star className="w-3.5 h-3.5 text-amber-500" />
                   <span>{starredIds.has(contextMenu.doc!.id) ? 'Unstar' : 'Star'}</span>
                 </div>
-                <kbd className="text-[10px] text-ink/40">S</kbd>
+                <kbd className="text-xs text-muted">S</kbd>
               </button>
 
               <button
@@ -3287,7 +3287,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                   <Info className="w-3.5 h-3.5 text-indigo-500" />
                   <span>View Details</span>
                 </div>
-                <kbd className="text-[10px] text-ink/40">I</kbd>
+                <kbd className="text-xs text-muted">I</kbd>
               </button>
 
               <button
@@ -3316,7 +3316,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>Delete File</span>
                 </div>
-                <kbd className="text-[10px] text-rose-400">Del</kbd>
+                <kbd className="text-xs text-rose-400">Del</kbd>
               </button>
             </>
           ) : contextMenu.folder ? (
@@ -3356,7 +3356,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                   <Copy className="w-3.5 h-3.5 text-emerald-500" />
                   <span>Copy Folder</span>
                 </div>
-                <kbd className="text-[10px] text-ink/40">Ctrl+C</kbd>
+                <kbd className="text-xs text-muted">Ctrl+C</kbd>
               </button>
 
               <button
@@ -3368,7 +3368,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                   <Scissors className="w-3.5 h-3.5 text-blue-500" />
                   <span>Cut Folder</span>
                 </div>
-                <kbd className="text-[10px] text-ink/40">Ctrl+X</kbd>
+                <kbd className="text-xs text-muted">Ctrl+X</kbd>
               </button>
 
               <button
@@ -3457,12 +3457,12 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
                   <span>
                     {clipboard.action === 'cut' ? 'Ready to move' : 'Copied to clipboard'}
                   </span>
-                  <span className="px-1.5 py-0.5 rounded-md bg-brand-500/10 text-brand-700 dark:text-brand-300 text-[10px] font-mono font-semibold">
+                  <span className="px-1.5 py-0.5 rounded-md bg-brand-500/10 text-brand-700 dark:text-brand-300 text-xs font-mono font-semibold">
                     {clipboard.docIds.length + clipboard.folderIds.length}{' '}
                     {clipboard.docIds.length + clipboard.folderIds.length === 1 ? 'item' : 'items'}
                   </span>
                 </div>
-                <div className="text-[10px] text-ink/50 truncate">
+                <div className="text-xs text-muted truncate">
                   {selectedFolderIds.size === 1 && selectedFolderObj
                     ? `Ready to paste into "${selectedFolderObj.name}"`
                     : activeFolder
@@ -3486,7 +3486,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
               <button
                 type="button"
                 onClick={() => setClipboard(null)}
-                className="p-1.5 rounded-xl hover:bg-surface-2 text-ink/40 hover:text-ink transition-colors cursor-pointer"
+                className="p-1.5 rounded-xl hover:bg-surface-2 text-muted hover:text-ink transition-colors cursor-pointer"
                 title="Clear clipboard"
               >
                 <X className="w-4 h-4" />

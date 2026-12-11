@@ -14,6 +14,10 @@ interface AnimatedNumberProps {
   durationMs?: number;
 }
 
+/**
+ * Digital-clock style smooth counting number with tabular-nums alignment.
+ * Counts smoothly from 0 on mount and interpolates on updates.
+ */
 export const AnimatedNumber: React.FC<AnimatedNumberProps> = ({
   value,
   currency = 'INR',
@@ -23,15 +27,15 @@ export const AnimatedNumber: React.FC<AnimatedNumberProps> = ({
   isPercent = false,
   decimals = 2,
   className = '',
-  durationMs = 600,
+  durationMs = 280,
 }) => {
-  const [displayValue, setDisplayValue] = useState<number>(value);
-  const prevValueRef = useRef<number>(value);
-  const frameRef = useRef<number | null>(null);
+  const [displayValue, setDisplayValue] = useState<number>(0);
+  const prevValueRef = useRef<number>(0);
 
   useEffect(() => {
     if (isPrivacyMode) {
       setDisplayValue(value);
+      prevValueRef.current = value;
       return;
     }
 
@@ -45,48 +49,41 @@ export const AnimatedNumber: React.FC<AnimatedNumberProps> = ({
       return;
     }
 
+    let rafId = 0;
     const startTime = performance.now();
 
-    const animate = (currentTime: number) => {
-      const elapsed = currentTime - startTime;
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
       const progress = Math.min(1, elapsed / durationMs);
-      // Ease out cubic: 1 - (1 - x)^3
-      const easeOut = 1 - Math.pow(1 - progress, 3);
-      const current = startVal + diff * easeOut;
-
+      // Ease-out quintic for crisp digital-clock deceleration
+      const eased = 1 - Math.pow(1 - progress, 4);
+      const current = startVal + diff * eased;
       setDisplayValue(current);
 
       if (progress < 1) {
-        frameRef.current = requestAnimationFrame(animate);
+        rafId = requestAnimationFrame(tick);
       } else {
-        setDisplayValue(endVal);
         prevValueRef.current = endVal;
+        setDisplayValue(endVal);
       }
     };
 
-    frameRef.current = requestAnimationFrame(animate);
-
-    return () => {
-      if (frameRef.current) cancelAnimationFrame(frameRef.current);
-    };
-  }, [value, durationMs, isPrivacyMode]);
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [value, isPrivacyMode, durationMs]);
 
   if (isPrivacyMode) {
-    return <span className={`tabular-nums font-mono ${className}`}>••••••</span>;
+    return <span className={`tabular-nums num ${className}`}>••••••</span>;
   }
 
-  let formatted = '';
+  let formatted: string;
   if (isPercent) {
-    formatted = formatPercent(displayValue);
+    formatted = formatPercent(displayValue, decimals);
   } else if (isCompact) {
-    formatted = formatCompactCurrency(displayValue, currency, numberFormat, false);
+    formatted = formatCompactCurrency(displayValue, currency, numberFormat);
   } else {
     formatted = formatCurrency(displayValue, currency, numberFormat, false, decimals);
   }
 
-  return (
-    <span className={`tabular-nums font-mono transition-colors ${className}`}>
-      {formatted}
-    </span>
-  );
+  return <span className={`tabular-nums num ${className}`}>{formatted}</span>;
 };

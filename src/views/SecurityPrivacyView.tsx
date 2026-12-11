@@ -21,7 +21,7 @@ export const SecurityPrivacyView: React.FC = () => {
           <h1 className="font-display font-extrabold text-[22px] sm:text-[24px] tracking-tight text-ink">
             Security Architecture & Cryptography Spec
           </h1>
-          <p className="text-xs text-ink/50 mt-0.5">
+          <p className="text-sm text-muted mt-0.5">
             Cryptographic guarantees, client-side isolation, and zero-knowledge boundaries
           </p>
         </div>
@@ -37,7 +37,7 @@ export const SecurityPrivacyView: React.FC = () => {
             <h2 className="font-display font-bold text-sm text-ink">
               Native Web Crypto API (Client-Side Only)
             </h2>
-            <span className="text-xs text-ink/50">
+            <span className="text-xs text-muted">
               Zero Server Footprint • Zero Telemetry • 100% Offline Cryptography
             </span>
           </div>
@@ -45,21 +45,21 @@ export const SecurityPrivacyView: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-xs">
           <div className="p-3.5 rounded-xl bg-moss/70 border border-line space-y-0.5">
-            <span className="text-[10px] uppercase font-bold text-ink/45 block tracking-wider">Key Derivation</span>
+            <span className="text-xs uppercase font-bold text-muted block tracking-wider">Key Derivation</span>
             <span className="font-mono font-bold text-ink block text-sm">PBKDF2-SHA256</span>
-            <span className="text-[11px] text-ink/50 block">600,000+ Iterations (OWASP)</span>
+            <span className="text-xs text-muted block">600,000+ Iterations (OWASP)</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-moss/70 border border-line space-y-0.5">
-            <span className="text-[10px] uppercase font-bold text-ink/45 block tracking-wider">Encryption Standard</span>
+            <span className="text-xs uppercase font-bold text-muted block tracking-wider">Encryption Standard</span>
             <span className="font-mono font-bold text-ink block text-sm">AES-256-GCM</span>
-            <span className="text-[11px] text-ink/50 block">Random 12-byte IV per record</span>
+            <span className="text-xs text-muted block">Random 12-byte IV per record</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-moss/70 border border-line space-y-0.5">
-            <span className="text-[10px] uppercase font-bold text-ink/45 block tracking-wider">Key Lifetime</span>
+            <span className="text-xs uppercase font-bold text-muted block tracking-wider">Key Lifetime</span>
             <span className="font-mono font-bold text-ink block text-sm">Volatile JS State</span>
-            <span className="text-[11px] text-ink/50 block">Wiped on lock or reload</span>
+            <span className="text-xs text-muted block">Wiped on lock or reload</span>
           </div>
         </div>
       </div>
@@ -74,7 +74,7 @@ export const SecurityPrivacyView: React.FC = () => {
               Encrypted at Rest in IndexedDB:
             </h3>
           </div>
-          <ul className="text-xs text-ink/75 space-y-2.5 list-disc list-inside leading-relaxed">
+          <ul className="text-sm text-muted space-y-2.5 list-disc list-inside leading-relaxed">
             <li><b>Transaction amounts</b>, descriptions, notes, and dates.</li>
             <li><b>Account names</b>, balances, institution details, and account numbers.</li>
             <li><b>People Ledger entries</b> (who you lent to/borrowed from, amounts, interest rates).</li>
@@ -94,7 +94,7 @@ export const SecurityPrivacyView: React.FC = () => {
               Stored As-Is (Non-Sensitive Metadata):
             </h3>
           </div>
-          <ul className="text-xs text-ink/75 space-y-2.5 list-disc list-inside leading-relaxed">
+          <ul className="text-sm text-muted space-y-2.5 list-disc list-inside leading-relaxed">
             <li><b>Random UUID record IDs</b> used internally as database keys (opaque strings).</li>
             <li><b>App preferences</b> like theme mode and number formatting.</li>
             <li><b>The vault name</b> shown in the header vault switcher.</li>

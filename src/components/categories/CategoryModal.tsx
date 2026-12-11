@@ -202,7 +202,7 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({
             className={`py-2 rounded-xl transition-all cursor-pointer ${
               type === 'expense'
                 ? 'bg-rose-600 text-white shadow-xs font-extrabold'
-                : 'text-ink/60 hover:text-ink'
+                : 'text-muted hover:text-ink'
             }`}
           >
             Expense Category
@@ -217,7 +217,7 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({
             className={`py-2 rounded-xl transition-all cursor-pointer ${
               type === 'income'
                 ? 'bg-pine-600 text-white shadow-xs font-extrabold'
-                : 'text-ink/60 hover:text-ink'
+                : 'text-muted hover:text-ink'
             }`}
           >
             Income Category
@@ -238,7 +238,7 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({
           </div>
 
           <div>
-            <label className="text-xs font-bold text-ink/70 block mb-1">Live Badge Preview</label>
+            <label className="text-xs font-bold text-muted block mb-1">Live Badge Preview</label>
             <div
               className="px-3 py-2 rounded-xl border border-line flex items-center gap-2 text-xs font-bold shadow-xs truncate"
               style={{
@@ -256,8 +256,8 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({
         {/* Color Palette Picker */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-bold text-ink/70">Badge Theme Color</label>
-            <span className="font-mono text-[10px] text-ink/40">{color}</span>
+            <label className="text-xs font-bold text-muted">Badge Theme Color</label>
+            <span className="font-mono text-xs text-muted">{color}</span>
           </div>
           <div className="flex items-center gap-2 p-2 bg-card rounded-xl border border-line flex-wrap">
             {PRESET_COLORS.map((c) => (
@@ -286,7 +286,7 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({
 
             {/* Icon Search */}
             <div className="relative w-full sm:w-48">
-              <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-ink/40" />
+              <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-muted" />
               <input
                 type="text"
                 value={iconSearch}
@@ -298,14 +298,14 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({
           </div>
 
           {/* Category Tabs */}
-          <div className="flex items-center gap-1 overflow-x-auto pb-1 no-scrollbar text-[11px] font-semibold">
+          <div className="flex items-center gap-1 overflow-x-auto pb-1 no-scrollbar text-xs font-semibold">
             <button
               type="button"
               onClick={() => setActiveIconTab('all')}
               className={`px-2.5 py-1 rounded-lg shrink-0 transition-all cursor-pointer ${
                 activeIconTab === 'all'
                   ? 'bg-pine-700 text-white font-bold'
-                  : 'bg-card text-ink/60 hover:text-ink border border-line'
+                  : 'bg-card text-muted hover:text-ink border border-line'
               }`}
             >
               All Icons
@@ -318,7 +318,7 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({
                 className={`px-2.5 py-1 rounded-lg shrink-0 transition-all cursor-pointer ${
                   activeIconTab === pack.id
                     ? 'bg-pine-700 text-white font-bold'
-                    : 'bg-card text-ink/60 hover:text-ink border border-line'
+                    : 'bg-card text-muted hover:text-ink border border-line'
                 }`}
               >
                 {pack.label}
@@ -330,7 +330,7 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({
               className={`px-2.5 py-1 rounded-lg shrink-0 transition-all cursor-pointer ${
                 activeIconTab === 'emojis'
                   ? 'bg-pine-700 text-white font-bold'
-                  : 'bg-card text-ink/60 hover:text-ink border border-line'
+                  : 'bg-card text-muted hover:text-ink border border-line'
               }`}
             >
               Emojis
@@ -353,7 +353,7 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({
                   className={`h-9 rounded-xl flex items-center justify-center transition-all cursor-pointer ${
                     isSelected
                       ? 'bg-pine-600 text-white font-bold ring-2 ring-pine-500 scale-105 shadow-xs'
-                      : 'text-ink/70 hover:bg-moss hover:text-ink'
+                      : 'text-muted hover:bg-moss hover:text-ink'
                   }`}
                 >
                   <IconRenderer name={ic} className="w-4 h-4" />
@@ -361,7 +361,7 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({
               );
             })}
             {filteredIcons.length === 0 && (
-              <div className="col-span-full py-4 text-center text-xs text-ink/40">
+              <div className="col-span-full py-4 text-center text-xs text-muted">
                 No icons found for &quot;{iconSearch}&quot;
               </div>
             )}

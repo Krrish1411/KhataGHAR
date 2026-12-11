@@ -128,7 +128,7 @@ export const Modal: React.FC<ModalProps> = ({
                 </h3>
               )}
               {description && (
-                <p className="text-xs text-ink/55 mt-1 leading-relaxed">
+                <p className="text-sm text-muted mt-1 leading-relaxed">
                   {description}
                 </p>
               )}
@@ -137,7 +137,7 @@ export const Modal: React.FC<ModalProps> = ({
               ref={closeButtonRef}
               onClick={onClose}
               aria-label="Close dialog"
-              className="flex-shrink-0 p-1.5 rounded-xl text-ink/40 hover:text-ink hover:bg-moss transition-colors cursor-pointer -mt-0.5 -mr-0.5"
+              className="flex-shrink-0 p-1.5 rounded-xl text-muted hover:text-ink hover:bg-moss transition-colors cursor-pointer -mt-0.5 -mr-0.5"
             >
               <X className="w-4 h-4" />
             </button>

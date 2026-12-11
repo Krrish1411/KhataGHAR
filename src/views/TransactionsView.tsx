@@ -475,98 +475,98 @@ export const TransactionsView: React.FC = () => {
     switch (type) {
       case 'expense':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-flare-50 dark:bg-flare-950/40 text-flare-600 border border-flare-200/60 dark:border-flare-800/40 shrink-0">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-flare-50 dark:bg-flare-950/40 text-flare-600 border border-flare-200/60 dark:border-flare-800/40 shrink-0">
             <ArrowUpRight className="w-3 h-3" />
             <span>Expense</span>
           </span>
         );
       case 'income':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-pine-50 dark:bg-pine-950/40 text-pine-600 border border-pine-200/60 dark:border-pine-800/40 shrink-0">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-pine-50 dark:bg-pine-950/40 text-pine-600 border border-pine-200/60 dark:border-pine-800/40 shrink-0">
             <ArrowDownLeft className="w-3 h-3" />
             <span>Income</span>
           </span>
         );
       case 'transfer':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-sky-50 dark:bg-sky-950/40 text-sky-600 border border-sky-200/60 dark:border-sky-800/40 shrink-0">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-sky-50 dark:bg-sky-950/40 text-sky-600 border border-sky-200/60 dark:border-sky-800/40 shrink-0">
             <ArrowLeftRight className="w-3 h-3" />
             <span>Transfer</span>
           </span>
         );
       case 'invest':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 border border-emerald-200/60 dark:border-emerald-800/40 shrink-0">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 border border-emerald-200/60 dark:border-emerald-800/40 shrink-0">
             <TrendingUp className="w-3 h-3" />
             <span>Asset Buy</span>
           </span>
         );
       case 'asset_sale':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-teal-50 dark:bg-teal-950/40 text-teal-600 border border-teal-200/60 dark:border-teal-800/40 shrink-0">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-teal-50 dark:bg-teal-950/40 text-teal-600 border border-teal-200/60 dark:border-teal-800/40 shrink-0">
             <TrendingUp className="w-3 h-3" />
             <span>Asset Sale</span>
           </span>
         );
       case 'debt_payment':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-600 border border-amber-200/60 dark:border-amber-800/40 shrink-0">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-600 border border-amber-200/60 dark:border-amber-800/40 shrink-0">
             <Landmark className="w-3 h-3" />
             <span>Loan EMI</span>
           </span>
         );
       case 'loan_received':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 border border-indigo-200/60 dark:border-indigo-800/40 shrink-0">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 border border-indigo-200/60 dark:border-indigo-800/40 shrink-0">
             <Landmark className="w-3 h-3" />
             <span>Loan Received</span>
           </span>
         );
       case 'lent':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-600 border border-rose-200/60 dark:border-rose-800/40 shrink-0">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-600 border border-rose-200/60 dark:border-rose-800/40 shrink-0">
             <span>🤝</span>
             <span>Lent</span>
           </span>
         );
       case 'lent_repaid':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 border border-emerald-200/60 dark:border-emerald-800/40 shrink-0">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 border border-emerald-200/60 dark:border-emerald-800/40 shrink-0">
             <span>📥</span>
             <span>Lent Repaid</span>
           </span>
         );
       case 'borrowed':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-purple-50 dark:bg-purple-950/40 text-purple-600 border border-purple-200/60 dark:border-purple-800/40 shrink-0">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-purple-50 dark:bg-purple-950/40 text-purple-600 border border-purple-200/60 dark:border-purple-800/40 shrink-0">
             <span>📥</span>
             <span>Borrowed</span>
           </span>
         );
       case 'borrowed_repaid':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-orange-50 dark:bg-orange-950/40 text-orange-600 border border-orange-200/60 dark:border-orange-800/40 shrink-0">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-orange-50 dark:bg-orange-950/40 text-orange-600 border border-orange-200/60 dark:border-orange-800/40 shrink-0">
             <span>📤</span>
             <span>Repaid Loan</span>
           </span>
         );
       case 'holding':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-violet-50 dark:bg-violet-950/40 text-violet-600 border border-violet-200/60 dark:border-violet-800/40 shrink-0">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-violet-50 dark:bg-violet-950/40 text-violet-600 border border-violet-200/60 dark:border-violet-800/40 shrink-0">
             <span>🛡️</span>
             <span>Holding In</span>
           </span>
         );
       case 'holding_returned':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-cyan-50 dark:bg-cyan-950/40 text-cyan-600 border border-cyan-200/60 dark:border-cyan-800/40 shrink-0">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-cyan-50 dark:bg-cyan-950/40 text-cyan-600 border border-cyan-200/60 dark:border-cyan-800/40 shrink-0">
             <span>📤</span>
             <span>Holding Out</span>
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-moss text-ink/70 border border-line shrink-0">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-moss text-muted border border-line shrink-0">
             {type}
           </span>
         );
@@ -637,7 +637,7 @@ export const TransactionsView: React.FC = () => {
     }
 
     return (
-      <div className="flex items-center gap-1 text-ink/40 text-xs">
+      <div className="flex items-center gap-1 text-muted text-xs">
         <Layers className="w-3 h-3" />
         <span>General</span>
       </div>
@@ -659,7 +659,7 @@ export const TransactionsView: React.FC = () => {
               Transactions & Ledger Entries
             </h1>
           </div>
-          <p className="text-xs text-ink/50 mt-1">
+          <p className="text-sm text-muted mt-1">
             Complete financial journal — {unifiedEntries.length} verified records across accounts, loans & holdings
           </p>
         </div>
@@ -713,7 +713,7 @@ export const TransactionsView: React.FC = () => {
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   typeFilter === tab.id
                     ? 'bg-card text-ink font-bold shadow-xs border border-line'
-                    : 'text-ink/60 hover:text-ink'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 {tab.label}
@@ -773,7 +773,7 @@ export const TransactionsView: React.FC = () => {
       {/* Filtered Totals Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="rounded-2xl border border-line bg-card p-4 sm:p-5 shadow-sm lift">
-          <span className="text-[10.5px] font-bold uppercase tracking-wider text-pine-700 dark:text-pine-400 block">
+          <span className="text-xs font-bold uppercase tracking-wider text-pine-700 dark:text-pine-400 block">
             Filtered Inflows
           </span>
           <div className="font-display font-extrabold text-[24px] num text-pine-700 dark:text-pine-400 mt-1">
@@ -785,11 +785,11 @@ export const TransactionsView: React.FC = () => {
               isPrivacyMode={isPrivacyMode}
             />
           </div>
-          <span className="text-[11px] text-ink/45 block mt-0.5">Credits, repayments & holdings in</span>
+          <span className="text-xs text-muted block mt-0.5">Credits, repayments & holdings in</span>
         </div>
 
         <div className="rounded-2xl border border-line bg-card p-4 sm:p-5 shadow-sm lift">
-          <span className="text-[10.5px] font-bold uppercase tracking-wider text-flare-600 block">
+          <span className="text-xs font-bold uppercase tracking-wider text-flare-600 block">
             Filtered Outflows
           </span>
           <div className="font-display font-extrabold text-[24px] num text-flare-600 mt-1">
@@ -801,11 +801,11 @@ export const TransactionsView: React.FC = () => {
               isPrivacyMode={isPrivacyMode}
             />
           </div>
-          <span className="text-[11px] text-ink/45 block mt-0.5">Debits, investments & holdings out</span>
+          <span className="text-xs text-muted block mt-0.5">Debits, investments & holdings out</span>
         </div>
 
         <div className="rounded-2xl border border-line bg-card p-4 sm:p-5 shadow-sm lift">
-          <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink block">
+          <span className="text-xs font-bold uppercase tracking-wider text-ink block">
             Net Differential ({filteredSummary.count} entries)
           </span>
           <div
@@ -821,7 +821,7 @@ export const TransactionsView: React.FC = () => {
               isPrivacyMode={isPrivacyMode}
             />
           </div>
-          <span className="text-[11px] text-ink/45 block mt-0.5">Inflow minus outflow balance</span>
+          <span className="text-xs text-muted block mt-0.5">Inflow minus outflow balance</span>
         </div>
       </div>
 
@@ -834,7 +834,7 @@ export const TransactionsView: React.FC = () => {
             </div>
             <div>
               <h3 className="font-display font-bold text-sm text-ink">No entries match your filters</h3>
-              <p className="text-xs text-ink/50 mt-1 max-w-sm mx-auto">
+              <p className="text-sm text-muted mt-1 max-w-sm mx-auto">
                 Try loosening your search term, changing the date range, or record a new entry.
               </p>
             </div>
@@ -857,7 +857,7 @@ export const TransactionsView: React.FC = () => {
                     Selected: {selectedEntry.title} (
                     {formatCurrency(selectedEntry.amount, baseCurrency, numberFormat, isPrivacyMode)})
                   </span>
-                  <span className="hidden md:inline-flex items-center gap-1 text-[11px] text-ink/50 font-normal shrink-0">
+                  <span className="hidden md:inline-flex items-center gap-1 text-xs text-muted font-normal shrink-0">
                     • <kbd className="px-1 py-0.5 rounded bg-card border border-line font-mono font-bold text-ink">Del</kbd> to delete, <kbd className="px-1 py-0.5 rounded bg-card border border-line font-mono font-bold text-ink">↑</kbd>/<kbd className="px-1 py-0.5 rounded bg-card border border-line font-mono font-bold text-ink">↓</kbd> to navigate
                   </span>
                 </div>
@@ -881,7 +881,7 @@ export const TransactionsView: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setSelectedEntryId(null)}
-                    className="px-1.5 py-1 rounded-lg text-ink/40 hover:text-ink hover:bg-moss cursor-pointer text-xs"
+                    className="px-1.5 py-1 rounded-lg text-muted hover:text-ink hover:bg-moss cursor-pointer text-xs"
                     title="Deselect (Esc)"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -894,7 +894,7 @@ export const TransactionsView: React.FC = () => {
             <div className="hidden md:block w-full">
               <table className="w-full text-left text-xs border-collapse table-fixed">
                 <thead>
-                  <tr className="bg-moss/70 border-b border-line text-ink/50 font-bold uppercase tracking-wider text-[10px]">
+                  <tr className="bg-moss/70 border-b border-line text-muted font-bold uppercase tracking-wider text-xs">
                     <th className="py-3 px-3.5 w-[105px]">Date</th>
                     <th className="py-3 px-3 w-[125px]">Flow / Type</th>
                     <th className="py-3 px-3 w-[185px]">Category / Entity</th>
@@ -926,7 +926,7 @@ export const TransactionsView: React.FC = () => {
                           }`}
                         >
                           {/* Date */}
-                          <td className="py-2.5 px-3.5 text-ink/60 font-mono text-xs whitespace-nowrap">
+                          <td className="py-2.5 px-3.5 text-muted font-mono text-xs whitespace-nowrap">
                             {formatReadableDate(entry.date)}
                           </td>
 
@@ -949,7 +949,7 @@ export const TransactionsView: React.FC = () => {
                                   <button
                                     type="button"
                                     onClick={(e) => toggleSplitExpand(entry.id, e)}
-                                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-skyx-100 dark:bg-skyx-950/60 text-skyx-700 dark:text-skyx-300 border border-skyx-300/60 dark:border-skyx-700/50 hover:bg-skyx-200/70 transition-colors shrink-0 cursor-pointer"
+                                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-bold bg-skyx-100 dark:bg-skyx-950/60 text-skyx-700 dark:text-skyx-300 border border-skyx-300/60 dark:border-skyx-700/50 hover:bg-skyx-200/70 transition-colors shrink-0 cursor-pointer"
                                     title="Toggle split line items"
                                   >
                                     <Layers className="w-2.5 h-2.5" />
@@ -963,7 +963,7 @@ export const TransactionsView: React.FC = () => {
                                 )}
                               </div>
                               {entry.subtitle && (
-                                <span className="text-[11px] text-ink/45 block truncate font-normal">
+                                <span className="text-xs text-muted block truncate font-normal">
                                   {entry.subtitle}
                                 </span>
                               )}
@@ -973,18 +973,18 @@ export const TransactionsView: React.FC = () => {
                           {/* Account */}
                           <td className="py-2.5 px-3 whitespace-nowrap">
                             {entry.type === 'transfer' && toAcc ? (
-                              <div className="flex items-center gap-1 text-[11px] font-medium">
-                                <span className="text-ink/75 truncate max-w-[70px]">{acc?.name || 'Account'}</span>
-                                <span className="text-ink/40 shrink-0">→</span>
+                              <div className="flex items-center gap-1 text-xs font-medium">
+                                <span className="text-muted truncate max-w-[70px]">{acc?.name || 'Account'}</span>
+                                <span className="text-muted shrink-0">→</span>
                                 <span className="font-bold text-mari-600 truncate max-w-[70px]">{toAcc.name}</span>
                               </div>
                             ) : acc ? (
                               <div className="flex items-center gap-1.5 text-xs text-ink/80 truncate">
-                                <Wallet className="w-3 h-3 text-ink/40 shrink-0" />
+                                <Wallet className="w-3 h-3 text-muted shrink-0" />
                                 <span className="truncate">{acc.name}</span>
                               </div>
                             ) : (
-                              <span className="text-ink/30 italic text-[11px]">Unlinked</span>
+                              <span className="text-ink/30 italic text-xs">Unlinked</span>
                             )}
                           </td>
 
@@ -1009,7 +1009,7 @@ export const TransactionsView: React.FC = () => {
                             </div>
                             {entry.type === 'asset_sale' && entry.realizedGain !== undefined && (
                               <div
-                                className={`text-[10px] font-semibold mt-0.5 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md ${
+                                className={`text-xs font-semibold mt-0.5 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md ${
                                   entry.realizedGain >= 0
                                     ? 'text-pine-700 dark:text-pine-300 bg-pine-500/10 border border-pine-500/20'
                                     : 'text-flare-600 dark:text-flare-400 bg-flare-500/10 border border-flare-500/20'
@@ -1030,7 +1030,7 @@ export const TransactionsView: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => handleEditEntry(entry)}
-                                className="p-1.5 text-ink/40 hover:text-pine-600 hover:bg-pine-50 dark:hover:bg-pine-950/40 rounded-lg cursor-pointer transition-colors"
+                                className="p-1.5 text-muted hover:text-pine-600 hover:bg-pine-50 dark:hover:bg-pine-950/40 rounded-lg cursor-pointer transition-colors"
                                 title="Edit entry"
                                 aria-label="Edit entry"
                               >
@@ -1039,7 +1039,7 @@ export const TransactionsView: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => handleDeleteEntry(entry)}
-                                className="p-1.5 text-ink/40 hover:text-flare-600 hover:bg-flare-50 dark:hover:bg-flare-950/40 rounded-lg cursor-pointer transition-colors"
+                                className="p-1.5 text-muted hover:text-flare-600 hover:bg-flare-50 dark:hover:bg-flare-950/40 rounded-lg cursor-pointer transition-colors"
                                 title="Delete entry"
                                 aria-label="Delete entry"
                               >
@@ -1054,12 +1054,12 @@ export const TransactionsView: React.FC = () => {
                           <tr key={`${entry.id}-split-details`} className="bg-moss/25 dark:bg-slate-900/40 border-b border-line">
                             <td colSpan={7} className="py-2.5 px-4 pl-12">
                               <div className="rounded-xl border border-line bg-card/90 p-3 space-y-2">
-                                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink/50 border-b border-line/60 pb-1.5">
+                                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-muted border-b border-line/60 pb-1.5">
                                   <span className="flex items-center gap-1.5">
                                     <Layers className="w-3.5 h-3.5 text-pine-600" />
                                     Itemized Split Allocation ({rawTx!.splits!.length} items)
                                   </span>
-                                  <span className="font-mono text-ink/70">
+                                  <span className="font-mono text-muted">
                                     Parent Total: {formatCurrency(entry.amount, baseCurrency, numberFormat, isPrivacyMode)}
                                   </span>
                                 </div>
@@ -1078,13 +1078,13 @@ export const TransactionsView: React.FC = () => {
                                             {splitCat?.name || 'Uncategorized'}
                                           </span>
                                           {split.note && (
-                                            <span className="text-ink/45 truncate text-[11px]">
+                                            <span className="text-muted truncate text-xs">
                                               — {split.note}
                                             </span>
                                           )}
                                         </div>
-                                        <div className="flex items-center gap-2 shrink-0 font-mono text-[11.5px]">
-                                          <span className="text-ink/40 text-[10.5px]">({splitPct}%)</span>
+                                        <div className="flex items-center gap-2 shrink-0 font-mono text-xs">
+                                          <span className="text-muted text-xs">({splitPct}%)</span>
                                           <span className="font-bold text-ink">
                                             {formatCurrency(split.amount, baseCurrency, numberFormat, isPrivacyMode)}
                                           </span>
@@ -1152,7 +1152,7 @@ export const TransactionsView: React.FC = () => {
                         </span>
                         {entry.type === 'asset_sale' && entry.realizedGain !== undefined && (
                           <span
-                            className={`text-[10px] font-semibold mt-0.5 px-1.5 py-0.5 rounded-md ${
+                            className={`text-xs font-semibold mt-0.5 px-1.5 py-0.5 rounded-md ${
                               entry.realizedGain >= 0
                                 ? 'text-pine-700 dark:text-pine-300 bg-pine-500/10 border border-pine-500/20'
                                 : 'text-flare-600 dark:text-flare-400 bg-flare-500/10 border border-flare-500/20'
@@ -1173,7 +1173,7 @@ export const TransactionsView: React.FC = () => {
                           <button
                             type="button"
                             onClick={(e) => toggleSplitExpand(entry.id, e)}
-                            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-skyx-100 dark:bg-skyx-950/60 text-skyx-700 dark:text-skyx-300 border border-skyx-300/60 dark:border-skyx-700/50 hover:bg-skyx-200/70 shrink-0 cursor-pointer"
+                            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-bold bg-skyx-100 dark:bg-skyx-950/60 text-skyx-700 dark:text-skyx-300 border border-skyx-300/60 dark:border-skyx-700/50 hover:bg-skyx-200/70 shrink-0 cursor-pointer"
                           >
                             <Layers className="w-2.5 h-2.5" />
                             <span>Split ({rawTx!.splits!.length})</span>
@@ -1182,28 +1182,28 @@ export const TransactionsView: React.FC = () => {
                         )}
                       </div>
                       {entry.subtitle && (
-                        <div className="text-[11px] text-ink/50 line-clamp-1">{entry.subtitle}</div>
+                        <div className="text-xs text-muted line-clamp-1">{entry.subtitle}</div>
                       )}
                     </div>
 
                     {/* Split Line Items Accordion for Mobile */}
                     {isSplit && isExpanded && (
                       <div className="rounded-xl border border-line bg-card/90 p-2.5 space-y-1.5 mt-2 text-xs">
-                        <div className="text-[10.5px] font-bold uppercase tracking-wider text-ink/50 border-b border-line/50 pb-1">
+                        <div className="text-xs font-bold uppercase tracking-wider text-muted border-b border-line/50 pb-1">
                           Split Line Items ({rawTx!.splits!.length})
                         </div>
                         <div className="divide-y divide-line/40">
                           {rawTx!.splits!.map((split, sIdx) => {
                             const splitCat = categoryLookup.get(split.categoryId || '');
                             return (
-                              <div key={sIdx} className="py-1 flex items-center justify-between text-[11.5px]">
+                              <div key={sIdx} className="py-1 flex items-center justify-between text-xs">
                                 <div className="flex items-center gap-1.5 min-w-0">
                                   <span
                                     className="w-2 h-2 rounded-full shrink-0"
                                     style={{ backgroundColor: splitCat?.color || '#0ea5e9' }}
                                   />
                                   <span className="font-semibold text-ink truncate">{splitCat?.name || 'Uncategorized'}</span>
-                                  {split.note && <span className="text-ink/40 truncate text-[10.5px]">— {split.note}</span>}
+                                  {split.note && <span className="text-muted truncate text-xs">— {split.note}</span>}
                                 </div>
                                 <span className="font-mono font-bold text-ink shrink-0">
                                   {formatCurrency(split.amount, baseCurrency, numberFormat, isPrivacyMode)}
@@ -1217,7 +1217,7 @@ export const TransactionsView: React.FC = () => {
 
                     {/* Bottom row: Date & Account on left, Action buttons on right */}
                     <div className="flex items-center justify-between gap-2 pt-1 border-t border-line/40 text-xs">
-                      <div className="flex items-center gap-2 text-ink/60 font-mono text-[11px] min-w-0 truncate">
+                      <div className="flex items-center gap-2 text-muted font-mono text-xs min-w-0 truncate">
                         <span>{formatReadableDate(entry.date)}</span>
                         <span>•</span>
                         {entry.type === 'transfer' && toAcc ? (
@@ -1238,7 +1238,7 @@ export const TransactionsView: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleEditEntry(entry)}
-                          className="p-1.5 text-ink/50 hover:text-pine-600 rounded-lg cursor-pointer"
+                          className="p-1.5 text-muted hover:text-pine-600 rounded-lg cursor-pointer"
                           title="Edit"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -1246,7 +1246,7 @@ export const TransactionsView: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleDeleteEntry(entry)}
-                          className="p-1.5 text-ink/50 hover:text-flare-600 rounded-lg"
+                          className="p-1.5 text-muted hover:text-flare-600 rounded-lg"
                           title="Delete"
                         >
                           <Trash2 className="w-3.5 h-3.5" />

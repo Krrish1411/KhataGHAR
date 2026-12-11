@@ -7,6 +7,8 @@ import { useVault } from '../../context/VaultContext';
 import type { Liability, LiabilityType, CurrencyCode } from '../../types';
 import { CreditCard } from 'lucide-react';
 import { AttachmentField, type AttachmentItem } from '../documents/AttachmentField';
+import { StyledDatePicker } from '../common/StyledDatePicker';
+import { Paperclip, StickyNote } from 'lucide-react';
 
 interface LiabilityModalProps {
   isOpen: boolean;
@@ -71,6 +73,8 @@ export const LiabilityModal: React.FC<LiabilityModalProps> = ({
     liabilityToEdit?.currency || activeVault?.currency || 'INR'
   );
   const [notes, setNotes] = useState(liabilityToEdit?.notes || '');
+  const [showNotes, setShowNotes] = useState(Boolean(liabilityToEdit?.notes));
+  const [showAttachments, setShowAttachments] = useState(false);
   const [linkToBank, setLinkToBank] = useState(false);
   const [bankAccountId, setBankAccountId] = useState(accounts[0]?.id || '');
   const [attachments, setAttachments] = useState<AttachmentItem[]>(() => {
@@ -236,7 +240,8 @@ export const LiabilityModal: React.FC<LiabilityModalProps> = ({
       description="Track institutional mortgages, vehicle loans, education loans, and credit card debts"
       maxWidth="md"
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="flex flex-col max-h-[80vh]">
+        <div className="flex-1 min-h-0 overflow-y-auto pr-1 space-y-4 no-scrollbar">
         {error && (
           <div className="p-3 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs rounded-xl">
             {error}
@@ -302,10 +307,10 @@ export const LiabilityModal: React.FC<LiabilityModalProps> = ({
                       setInterestType('fixed');
                     }
                   }}
-                  className={`text-[10px] px-2 py-0.5 rounded-md border font-semibold cursor-pointer transition-all ${
+                  className={`text-xs px-2 py-0.5 rounded-md border font-semibold cursor-pointer transition-all ${
                     category === preset
                       ? 'bg-pine-100 border-pine-300 text-pine-700 dark:bg-pine-900/40 dark:border-pine-800 dark:text-pine-300'
-                      : 'bg-moss border-line text-ink/60 hover:text-ink'
+                      : 'bg-moss border-line text-muted hover:text-ink'
                   }`}
                 >
                   {preset}
@@ -346,7 +351,7 @@ export const LiabilityModal: React.FC<LiabilityModalProps> = ({
         {/* Interest Type & Rate Configuration */}
         <div className="p-3.5 rounded-2xl bg-moss/60 border border-line space-y-3">
           <div className="flex items-center justify-between">
-            <label className="text-[11px] font-bold uppercase tracking-wider text-ink/60">
+            <label className="text-xs font-bold uppercase tracking-wider text-muted">
               Interest Structure
             </label>
             <div className="flex items-center gap-1 p-0.5 bg-card border border-line rounded-xl text-xs">
@@ -356,7 +361,7 @@ export const LiabilityModal: React.FC<LiabilityModalProps> = ({
                 className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
                   interestType === 'fixed'
                     ? 'bg-pine-700 text-white shadow-xs'
-                    : 'text-ink/60 hover:text-ink'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 Fixed Rate
@@ -367,7 +372,7 @@ export const LiabilityModal: React.FC<LiabilityModalProps> = ({
                 className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
                   interestType === 'floating'
                     ? 'bg-pine-700 text-white shadow-xs'
-                    : 'text-ink/60 hover:text-ink'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 Floating (RBI Repo)
@@ -379,7 +384,7 @@ export const LiabilityModal: React.FC<LiabilityModalProps> = ({
             <div className="space-y-2.5 pt-1">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div>
-                  <label className="block text-[10.5px] font-bold uppercase text-ink/50 mb-1">
+                  <label className="block text-xs font-bold uppercase text-muted mb-1">
                     Benchmark
                   </label>
                   <select
@@ -394,7 +399,7 @@ export const LiabilityModal: React.FC<LiabilityModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10.5px] font-bold uppercase text-ink/50 mb-1">
+                  <label className="block text-xs font-bold uppercase text-muted mb-1">
                     Benchmark Rate (%)
                   </label>
                   <input
@@ -407,7 +412,7 @@ export const LiabilityModal: React.FC<LiabilityModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10.5px] font-bold uppercase text-ink/50 mb-1">
+                  <label className="block text-xs font-bold uppercase text-muted mb-1">
                     Lender Spread (%)
                   </label>
                   <input
@@ -422,7 +427,7 @@ export const LiabilityModal: React.FC<LiabilityModalProps> = ({
 
               {/* Effective APR Dynamic Callout */}
               <div className="p-2.5 rounded-xl bg-card border border-pine-200 dark:border-pine-800 flex items-center justify-between text-xs">
-                <span className="text-ink/70 font-medium">Effective Floating APR:</span>
+                <span className="text-muted font-medium">Effective Floating APR:</span>
                 <span className="font-mono font-extrabold text-pine-700 dark:text-pine-400">
                   {benchmarkRate}% (Repo) + {spread}% (Spread) = {((parseFloat(benchmarkRate) || 0) + (parseFloat(spread) || 0)).toFixed(2)}% p.a.
                 </span>
@@ -440,14 +445,14 @@ export const LiabilityModal: React.FC<LiabilityModalProps> = ({
                 tabularNums
               />
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-[10px] font-bold text-ink/50 uppercase">Presets:</span>
+                <span className="text-xs font-bold text-muted uppercase">Presets:</span>
                 <button
                   type="button"
                   onClick={() => setInterestRate('0')}
-                  className={`text-[10.5px] px-2 py-0.5 rounded-lg border font-bold cursor-pointer transition-all ${
+                  className={`text-xs px-2 py-0.5 rounded-lg border font-bold cursor-pointer transition-all ${
                     interestRate === '0'
                       ? 'bg-pine-100 border-pine-400 text-pine-800 dark:bg-pine-900/50 dark:text-pine-200'
-                      : 'bg-card border-line text-ink/60 hover:text-ink'
+                      : 'bg-card border-line text-muted hover:text-ink'
                   }`}
                 >
                   0% (Sister / Family Loan)
@@ -455,10 +460,10 @@ export const LiabilityModal: React.FC<LiabilityModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setInterestRate('8.5')}
-                  className={`text-[10.5px] px-2 py-0.5 rounded-lg border font-bold cursor-pointer transition-all ${
+                  className={`text-xs px-2 py-0.5 rounded-lg border font-bold cursor-pointer transition-all ${
                     interestRate === '8.5'
                       ? 'bg-pine-100 border-pine-400 text-pine-800 dark:bg-pine-900/50 dark:text-pine-200'
-                      : 'bg-card border-line text-ink/60 hover:text-ink'
+                      : 'bg-card border-line text-muted hover:text-ink'
                   }`}
                 >
                   8.5% (Bank Standard)
@@ -466,10 +471,10 @@ export const LiabilityModal: React.FC<LiabilityModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setInterestRate('12.0')}
-                  className={`text-[10.5px] px-2 py-0.5 rounded-lg border font-bold cursor-pointer transition-all ${
+                  className={`text-xs px-2 py-0.5 rounded-lg border font-bold cursor-pointer transition-all ${
                     interestRate === '12.0'
                       ? 'bg-pine-100 border-pine-400 text-pine-800 dark:bg-pine-900/50 dark:text-pine-200'
-                      : 'bg-card border-line text-ink/60 hover:text-ink'
+                      : 'bg-card border-line text-muted hover:text-ink'
                   }`}
                 >
                   12% (Personal)
@@ -477,10 +482,10 @@ export const LiabilityModal: React.FC<LiabilityModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setInterestRate('36.0')}
-                  className={`text-[10.5px] px-2 py-0.5 rounded-lg border font-bold cursor-pointer transition-all ${
+                  className={`text-xs px-2 py-0.5 rounded-lg border font-bold cursor-pointer transition-all ${
                     interestRate === '36.0'
                       ? 'bg-flare-100 border-flare-400 text-flare-800 dark:bg-flare-900/50 dark:text-flare-200'
-                      : 'bg-card border-line text-ink/60 hover:text-ink'
+                      : 'bg-card border-line text-muted hover:text-ink'
                   }`}
                 >
                   36% (Card)
@@ -512,20 +517,54 @@ export const LiabilityModal: React.FC<LiabilityModalProps> = ({
         </div>
 
         <div>
-          <Input
-            type="date"
+          <StyledDatePicker
             label="Next EMI Due Date"
             value={nextDueDate}
-            onChange={(e) => setNextDueDate(e.target.value)}
+            onChange={setNextDueDate}
+            allowClear
+            placeholder="Select due date"
           />
         </div>
 
-        <Input
-          label="Notes / Loan Account Number"
-          placeholder="e.g. Loan A/C # 981240124"
-          value={notes}
-          onChange={(e) => setNotes(e.target.value)}
-        />
+        {/* Progressive Optional Pills (Notes & Loan Documents) */}
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <button
+            type="button"
+            onClick={() => setShowNotes((v) => !v)}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+              showNotes || notes
+                ? 'border-pine/50 bg-pine-soft text-pine-text'
+                : 'border-line bg-card2 text-muted hover:text-ink'
+            }`}
+          >
+            <StickyNote className="w-3.5 h-3.5" />
+            <span>{showNotes ? 'Hide Notes' : '+ Add Notes / A/C #'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowAttachments((v) => !v)}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+              showAttachments || attachments.length > 0
+                ? 'border-pine/50 bg-pine-soft text-pine-text'
+                : 'border-line bg-card2 text-muted hover:text-ink'
+            }`}
+          >
+            <Paperclip className="w-3.5 h-3.5" />
+            <span>{attachments.length > 0 ? `Documents (${attachments.length})` : '+ Attach Sanction / NOC'}</span>
+          </button>
+        </div>
+
+        {(showNotes || notes) && (
+          <div className="anim-pop">
+            <Input
+              label="Notes / Loan Account Number"
+              placeholder="e.g. Loan A/C # 981240124"
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+            />
+          </div>
+        )}
 
         {/* Bank Credit Toggle for New Liabilities */}
         {!liabilityToEdit && (
@@ -535,7 +574,7 @@ export const LiabilityModal: React.FC<LiabilityModalProps> = ({
                 <span className="block text-xs font-bold text-ink">
                   Bank Balance Credit
                 </span>
-                <span className="block text-[11px] text-ink/50 mt-0.5">
+                <span className="block text-xs text-muted mt-0.5">
                   {linkToBank
                     ? 'Credits newly disbursed loan amount into your bank account ledger'
                     : 'Pre-existing loan / debt — does not affect current bank balance (Recommended for existing loans)'}
@@ -573,15 +612,20 @@ export const LiabilityModal: React.FC<LiabilityModalProps> = ({
           </div>
         )}
 
-        <AttachmentField
-          label="Loan Documents, Sanctions & NOCs"
-          attachments={attachments}
-          onChange={setAttachments}
-          entityType="liability"
-          defaultFolderId="loans"
-        />
+        {(showAttachments || attachments.length > 0) && (
+          <div className="pt-2 border-t border-line/60 anim-pop">
+            <AttachmentField
+              label="Loan Documents, Sanctions & NOCs"
+              attachments={attachments}
+              onChange={setAttachments}
+              entityType="liability"
+              defaultFolderId="loans"
+            />
+          </div>
+        )}
+        </div>
 
-        <div className="flex items-center justify-end gap-2 pt-2">
+        <div className="shrink-0 flex items-center justify-end gap-2 pt-3 mt-3 border-t border-line bg-card">
           <Button type="button" variant="ghost" onClick={onClose}>
             Cancel
           </Button>

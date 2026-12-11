@@ -111,7 +111,7 @@ export const ContactSelect: React.FC<ContactSelectProps> = ({
   return (
     <div className={`relative ${className}`} ref={dropdownRef}>
       {label && (
-        <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+        <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-muted mb-1">
           <span>{label}</span>
           <button
             type="button"
@@ -134,13 +134,13 @@ export const ContactSelect: React.FC<ContactSelectProps> = ({
         <div className="flex items-center gap-2 min-w-0 flex-1">
           {value ? (
             <>
-              <div className="w-6 h-6 rounded-lg bg-pine-100 dark:bg-pine-950/80 border border-pine-300/40 text-pine-700 dark:text-pine-300 text-[10px] font-bold grid place-items-center shrink-0">
+              <div className="w-6 h-6 rounded-lg bg-pine-100 dark:bg-pine-950/80 border border-pine-300/40 text-pine-700 dark:text-pine-300 text-xs font-bold grid place-items-center shrink-0">
                 {selectedContact?.initials || value.slice(0, 2).toUpperCase()}
               </div>
               <span className="truncate font-bold text-ink">{value}</span>
               {selectedContact && selectedContact.netBalance !== 0 && (
                 <span
-                  className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md ${
+                  className={`text-xs font-mono font-bold px-1.5 py-0.5 rounded-md ${
                     selectedContact.netBalance > 0
                       ? 'bg-pine-50 text-pine-700 dark:bg-pine-950/60 dark:text-pine-300'
                       : 'bg-flare-50 text-flare-700 dark:bg-flare-950/60 dark:text-flare-300'
@@ -151,11 +151,11 @@ export const ContactSelect: React.FC<ContactSelectProps> = ({
               )}
             </>
           ) : (
-            <span className="text-ink/40 font-normal">{placeholder}</span>
+            <span className="text-muted font-normal">{placeholder}</span>
           )}
         </div>
 
-        <div className="flex items-center gap-1 text-ink/40 shrink-0">
+        <div className="flex items-center gap-1 text-muted shrink-0">
           {value && (
             <button
               type="button"
@@ -177,7 +177,7 @@ export const ContactSelect: React.FC<ContactSelectProps> = ({
         <div className="absolute z-50 left-0 right-0 mt-1.5 rounded-2xl border border-line bg-card shadow-xl p-2 space-y-2 animate-in fade-in duration-100">
           {/* Search box inside dropdown */}
           <div className="relative">
-            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
+            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
             <input
               type="text"
               autoFocus
@@ -207,7 +207,7 @@ export const ContactSelect: React.FC<ContactSelectProps> = ({
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add &quot;{searchTerm.trim()}&quot; as Contact</span>
               </span>
-              <span className="text-[10px] text-pine-600/70 font-normal">Press Enter ↵</span>
+              <span className="text-xs text-pine-600/70 font-normal">Press Enter ↵</span>
             </button>
           )}
 
@@ -232,7 +232,7 @@ export const ContactSelect: React.FC<ContactSelectProps> = ({
                     <div className="min-w-0">
                       <div className="font-bold text-xs text-ink truncate">{contact.name}</div>
                       {contact.phone && (
-                        <div className="text-[10px] text-ink/40 font-mono">{contact.phone}</div>
+                        <div className="text-xs text-muted font-mono">{contact.phone}</div>
                       )}
                     </div>
                   </div>
@@ -240,7 +240,7 @@ export const ContactSelect: React.FC<ContactSelectProps> = ({
                   <div className="flex items-center gap-1.5 shrink-0">
                     {contact.netBalance !== 0 ? (
                       <span
-                        className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md ${
+                        className={`text-xs font-mono font-bold px-1.5 py-0.5 rounded-md ${
                           contact.netBalance > 0
                             ? 'bg-pine-50 dark:bg-pine-950/60 text-pine-700 dark:text-pine-300 border border-pine-200/50'
                             : 'bg-flare-50 dark:bg-flare-950/60 text-flare-700 dark:text-flare-300 border border-flare-200/50'
@@ -250,7 +250,7 @@ export const ContactSelect: React.FC<ContactSelectProps> = ({
                         {formatCurrency(Math.abs(contact.netBalance), baseCurrency, numberFormat)}
                       </span>
                     ) : (
-                      <span className="text-[10px] text-ink/35 font-semibold">Settled</span>
+                      <span className="text-xs text-ink/35 font-semibold">Settled</span>
                     )}
                     {isSelected && <Check className="w-3.5 h-3.5 text-pine-600 shrink-0 ml-1" />}
                   </div>
@@ -259,7 +259,7 @@ export const ContactSelect: React.FC<ContactSelectProps> = ({
             })}
 
             {filteredContacts.length === 0 && !searchTerm.trim() && (
-              <div className="py-4 text-center text-xs text-ink/45">
+              <div className="py-4 text-center text-xs text-muted">
                 No contacts found. Type a name to add someone!
               </div>
             )}
@@ -267,7 +267,7 @@ export const ContactSelect: React.FC<ContactSelectProps> = ({
         </div>
       )}
 
-      {error && <p className="text-[11px] text-flare-600 mt-1">{error}</p>}
+      {error && <p className="text-xs text-flare-600 mt-1">{error}</p>}
 
       {/* Nested Contact Modal */}
       {isContactModalOpen && (

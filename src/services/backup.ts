@@ -18,8 +18,8 @@ import { db } from '../db';
 import { generateUUID } from './storage';
 
 export interface BackupHeader {
-  app: 'KhataGhar';
-  version: '1.0';
+  app: 'KhataGhar' | 'GrowLedger';
+  version: '1.0' | '2.0';
   formatVersion: 1;
   vaultName: string;
   exportDate: string;
@@ -97,6 +97,48 @@ export async function exportVaultEncrypted(
   return JSON.stringify(backupObj, null, 2);
 }
 
+/**
+ * Encrypts a vault snapshot using an already-derived in-memory CryptoKey (sessionKey).
+ * Used for zero-prompt AES-256-GCM encrypted auto-backups on app/tab close.
+ * Can be restored anytime with importVaultEncrypted() using the vault's master password.
+ */
+export async function exportVaultEncryptedWithKey(
+  vault: VaultMeta,
+  data: VaultData,
+  sessionKey: CryptoKey
+): Promise<string> {
+  const iv = generateIV();
+  const payload = JSON.stringify({
+    vault: {
+      ...vault,
+      id: generateUUID(),
+    },
+    data,
+  });
+
+  const encoder = new TextEncoder();
+  const ciphertextBuffer = await crypto.subtle.encrypt(
+    { name: 'AES-GCM', iv },
+    sessionKey,
+    encoder.encode(payload)
+  );
+
+  const backupObj: BackupFileStructure = {
+    header: {
+      app: 'GrowLedger',
+      version: '2.0',
+      formatVersion: 1,
+      vaultName: vault.name,
+      exportDate: new Date().toISOString(),
+      salt: vault.salt,
+      iv: bufferToHex(iv),
+    },
+    ciphertext: bufferToBase64(ciphertextBuffer),
+  };
+
+  return JSON.stringify(backupObj, null, 2);
+}
+
 // Restore Vault from Encrypted JSON
 export async function importVaultEncrypted(
   backupJsonString: string,
@@ -105,8 +147,8 @@ export async function importVaultEncrypted(
 ): Promise<{ vault: VaultMeta; data: VaultData; key: CryptoKey }> {
   const backupObj = JSON.parse(backupJsonString) as BackupFileStructure;
 
-  if (backupObj.header?.app !== 'KhataGhar') {
-    throw new Error('Invalid backup file: Not a Khata Ghar backup.');
+  if (backupObj.header?.app !== 'KhataGhar' && backupObj.header?.app !== 'GrowLedger') {
+    throw new Error('Invalid backup file: Not a GrowLedger / KhataGHAR backup.');
   }
 
   const { salt, iv } = backupObj.header;

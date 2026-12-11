@@ -282,7 +282,7 @@ export const P2PSyncModal: React.FC<P2PSyncModalProps> = ({ isOpen, onClose }) =
     setNotificationsAllowed(granted);
     if (granted) {
       sendNativeNotification({
-        title: 'KhataGHAR Notifications Enabled',
+        title: 'GrowLedger Notifications Enabled',
         body: 'You will receive desktop & device notifications when vaults synchronize.',
       });
     }
@@ -315,11 +315,11 @@ export const P2PSyncModal: React.FC<P2PSyncModalProps> = ({ isOpen, onClose }) =
               <span className="text-base sm:text-lg font-bold text-ink">
                 P2P Device Sync & Pairing
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pine-600 text-white shadow-2xs">
+              <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-pine-600 text-white shadow-2xs">
                 Zero-Knowledge
               </span>
             </div>
-            <span className="block text-xs text-ink/50">
+            <span className="block text-xs text-muted">
               Direct device-to-device encrypted wire via 6-digit numeric PIN
             </span>
           </div>
@@ -361,7 +361,7 @@ export const P2PSyncModal: React.FC<P2PSyncModalProps> = ({ isOpen, onClose }) =
             {!notificationsAllowed && (
               <button
                 onClick={handleEnableNotifications}
-                className="text-[11px] font-semibold text-pine-600 dark:text-pine-400 hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-xs font-semibold text-pine-600 dark:text-pine-400 hover:underline flex items-center gap-1 cursor-pointer"
                 title="Enable Native OS Notifications"
               >
                 <Bell className="w-3.5 h-3.5" />
@@ -371,7 +371,7 @@ export const P2PSyncModal: React.FC<P2PSyncModalProps> = ({ isOpen, onClose }) =
             {isPaired && (
               <button
                 onClick={handleDisconnect}
-                className="text-[11px] font-semibold text-flare-600 dark:text-flare-400 hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-xs font-semibold text-flare-600 dark:text-flare-400 hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <Unlink className="w-3 h-3" />
                 <span>Unlink</span>
@@ -392,7 +392,7 @@ export const P2PSyncModal: React.FC<P2PSyncModalProps> = ({ isOpen, onClose }) =
                 className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                   activeTab === 'host'
                     ? 'bg-card text-ink shadow-2xs border border-line'
-                    : 'text-ink/60 hover:text-ink'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 <Upload className="w-3.5 h-3.5 text-pine-600" />
@@ -406,7 +406,7 @@ export const P2PSyncModal: React.FC<P2PSyncModalProps> = ({ isOpen, onClose }) =
                 className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                   activeTab === 'join'
                     ? 'bg-card text-ink shadow-2xs border border-line'
-                    : 'text-ink/60 hover:text-ink'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 <Download className="w-3.5 h-3.5 text-pine-600" />
@@ -419,7 +419,7 @@ export const P2PSyncModal: React.FC<P2PSyncModalProps> = ({ isOpen, onClose }) =
               <div className="space-y-4 text-center p-5 rounded-2xl border border-line bg-card/60">
                 {!sessionPin ? (
                   <div className="space-y-3">
-                    <p className="text-xs text-ink/70 max-w-md mx-auto">
+                    <p className="text-sm text-muted max-w-md mx-auto">
                       Generate a temporary 6-digit PIN on this device. Enter the same PIN on your phone or other computer to link them securely.
                     </p>
                     <Button
@@ -434,7 +434,7 @@ export const P2PSyncModal: React.FC<P2PSyncModalProps> = ({ isOpen, onClose }) =
                   </div>
                 ) : (
                   <div className="space-y-3">
-                    <span className="text-xs text-ink/60 font-semibold block uppercase tracking-wider">
+                    <span className="text-xs text-muted font-semibold block uppercase tracking-wider">
                       Pairing PIN (Enter on Target Device)
                     </span>
                     <div className="flex items-center justify-center gap-3">
@@ -443,13 +443,13 @@ export const P2PSyncModal: React.FC<P2PSyncModalProps> = ({ isOpen, onClose }) =
                       </div>
                       <button
                         onClick={handleCopyPin}
-                        className="p-3 rounded-xl border border-line bg-card hover:bg-moss text-ink/70 transition-colors cursor-pointer shadow-2xs"
+                        className="p-3 rounded-xl border border-line bg-card hover:bg-moss text-muted transition-colors cursor-pointer shadow-2xs"
                         title="Copy PIN"
                       >
                         {hasCopiedPin ? <Check className="w-5 h-5 text-pine-600" /> : <Copy className="w-5 h-5" />}
                       </button>
                     </div>
-                    <div className="flex items-center justify-center gap-2 text-xs text-ink/50 pt-1">
+                    <div className="flex items-center justify-center gap-2 text-xs text-muted pt-1">
                       <span className="w-2 h-2 rounded-full bg-pine-500 animate-ping" />
                       <span>Broadcasting secure channel... waiting for connection</span>
                     </div>
@@ -461,7 +461,7 @@ export const P2PSyncModal: React.FC<P2PSyncModalProps> = ({ isOpen, onClose }) =
             {/* Join View */}
             {activeTab === 'join' && (
               <div className="space-y-4 p-5 rounded-2xl border border-line bg-card/60 max-w-md mx-auto text-center">
-                <span className="text-xs text-ink/70 block">
+                <span className="text-xs text-muted block">
                   Enter the 6-digit PIN displayed on your host device:
                 </span>
                 <div className="flex items-center justify-center gap-2">
@@ -502,7 +502,7 @@ export const P2PSyncModal: React.FC<P2PSyncModalProps> = ({ isOpen, onClose }) =
                     <h4 className="font-display font-bold text-sm text-ink">
                       Initial Pairing: Choose Primary Master Device
                     </h4>
-                    <p className="text-xs text-ink/70 mt-0.5">
+                    <p className="text-sm text-muted mt-0.5">
                       To prevent duplicate entries and account clutter, select which device holds your verified data. That device will clone its vault cleanly to the other:
                     </p>
                   </div>
@@ -518,11 +518,11 @@ export const P2PSyncModal: React.FC<P2PSyncModalProps> = ({ isOpen, onClose }) =
                           {renderPlatformIcon(localPlatform)}
                           <span className="font-bold text-xs text-ink">{localDeviceName}</span>
                         </div>
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pine-100 text-pine-800 dark:bg-pine-900/60 dark:text-pine-300">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-pine-100 text-pine-800 dark:bg-pine-900/60 dark:text-pine-300">
                           This Device
                         </span>
                       </div>
-                      <div className="mt-2 space-y-1 text-xs text-ink/70">
+                      <div className="mt-2 space-y-1 text-xs text-muted">
                         <div className="flex justify-between">
                           <span>Accounts:</span>
                           <b className="text-ink">{localStats.accountsCount}</b>
@@ -564,11 +564,11 @@ export const P2PSyncModal: React.FC<P2PSyncModalProps> = ({ isOpen, onClose }) =
                             {connectedPeer?.deviceName || 'Connected Peer'}
                           </span>
                         </div>
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-moss text-ink/60 border border-line">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-moss text-muted border border-line">
                           Remote
                         </span>
                       </div>
-                      <div className="mt-2 space-y-1 text-xs text-ink/70">
+                      <div className="mt-2 space-y-1 text-xs text-muted">
                         <div className="flex justify-between">
                           <span>Accounts:</span>
                           <b className="text-ink">{connectedPeer?.stats?.accountsCount ?? '—'}</b>
@@ -624,17 +624,17 @@ export const P2PSyncModal: React.FC<P2PSyncModalProps> = ({ isOpen, onClose }) =
                       <h4 className="font-display font-bold text-sm text-ink flex items-center gap-2">
                         <span>Vaults Paired &amp; Synchronized</span>
                         {status === 'syncing' ? (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-600 text-white flex items-center gap-1">
+                          <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-600 text-white flex items-center gap-1">
                             <RefreshCw className="w-2.5 h-2.5 animate-spin" />
                             <span>Syncing...</span>
                           </span>
                         ) : (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white">
+                          <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">
                             Live Active
                           </span>
                         )}
                       </h4>
-                      <p className="text-xs text-ink/60 mt-0.5">
+                      <p className="text-sm text-muted mt-0.5">
                         Linked with <b>{connectedPeer?.deviceName}</b> ({connectedPeer?.platform}). Any subsequent changes sync seamlessly both ways.
                       </p>
                     </div>
@@ -678,7 +678,7 @@ export const P2PSyncModal: React.FC<P2PSyncModalProps> = ({ isOpen, onClose }) =
         )}
 
         {/* Bottom Footer Information */}
-        <div className="pt-2 border-t border-line flex items-center justify-between text-[11px] text-ink/50">
+        <div className="pt-2 border-t border-line flex items-center justify-between text-xs text-muted">
           <div className="flex items-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-pine-600" />
             <span>End-to-End Encrypted Wire (AES-256-GCM)</span>

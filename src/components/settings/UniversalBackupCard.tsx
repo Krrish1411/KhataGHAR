@@ -55,6 +55,23 @@ export const UniversalBackupCard: React.FC = () => {
     folders,
   });
 
+  const [autoBackupOnClose, setAutoBackupOnClose] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('growledger_auto_backup_on_close') !== 'false';
+    } catch {
+      return true;
+    }
+  });
+
+  const handleToggleAutoBackupOnClose = (checked: boolean) => {
+    setAutoBackupOnClose(checked);
+    try {
+      localStorage.setItem('growledger_auto_backup_on_close', checked ? 'true' : 'false');
+    } catch {
+      // ignore storage errors
+    }
+  };
+
   // Export Plain Modal
   const [isPlainWarningOpen, setIsPlainWarningOpen] = useState(false);
   const [isExportingPlain, setIsExportingPlain] = useState(false);
@@ -87,7 +104,7 @@ export const UniversalBackupCard: React.FC = () => {
     try {
       const data = getDecryptedVaultData();
       const payload = {
-        app: 'KhataGHAR',
+        app: 'GrowLedger',
         format: 'khataghar-portable-snapshot',
         version: 2,
         isEncrypted: false,
@@ -198,7 +215,7 @@ export const UniversalBackupCard: React.FC = () => {
       setImportError('');
       setImportSuccess('');
 
-      if (parsed.format === 'khataghar-portable-snapshot' && !parsed.isEncrypted) {
+      if ((parsed.format === 'khataghar-portable-snapshot' || parsed.format === 'growledger-portable-snapshot' || parsed.app === 'GrowLedger') && !parsed.isEncrypted && parsed.data) {
         // Direct unencrypted snapshot
         setIsPendingEncrypted(false);
         setIsImportModalOpen(true);
@@ -279,7 +296,7 @@ export const UniversalBackupCard: React.FC = () => {
         <h3 className="font-display font-bold text-base sm:text-lg text-ink">
           Vault Backups & Migration
         </h3>
-        <p className="text-xs text-ink/60 mt-0.5">
+        <p className="text-sm text-muted mt-0.5">
           Everything is encrypted at rest using your local device key. Export portable snapshots or create password-protected backups for safe cloud storage.
         </p>
       </div>
@@ -296,7 +313,7 @@ export const UniversalBackupCard: React.FC = () => {
               <span className="font-display font-bold text-sm text-ink">
                 Universal Backup & Migration (.khataghar)
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 flex items-center gap-1">
+              <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 flex items-center gap-1">
                 <Laptop className="w-3 h-3" />
                 <span>PC ↔ Phone</span>
                 <Smartphone className="w-3 h-3" />
@@ -305,7 +322,7 @@ export const UniversalBackupCard: React.FC = () => {
           </div>
         </div>
 
-        <p className="text-xs text-ink/65 leading-relaxed">
+        <p className="text-sm text-muted leading-relaxed">
           Complete portable database snapshot with all accounts, transactions, people, budgets, notes, and attachments. 100% compatible across Desktop, Android, and Web.
         </p>
 
@@ -343,7 +360,7 @@ export const UniversalBackupCard: React.FC = () => {
               type="file"
               ref={fileInputRef}
               onChange={handleFileSelect}
-              accept=".khataghar,.json,.sqlite,.db"
+              accept=".growledger,.khataghar,.json,.sqlite,.db"
               className="hidden"
             />
             <Button
@@ -351,10 +368,34 @@ export const UniversalBackupCard: React.FC = () => {
               variant="outline"
               size="sm"
             >
-              <Upload className="w-3.5 h-3.5 mr-1.5 text-ink/70" />
-              <span>Import Backup (.khataghar / .json)</span>
+              <Upload className="w-3.5 h-3.5 mr-1.5 text-muted" />
+              <span>Import Backup (.growledger / .khataghar)</span>
             </Button>
           </div>
+        </div>
+
+        {/* Auto-Backup on Close Toggle */}
+        <div className="pt-3 mt-1 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="space-y-0.5">
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-bold text-ink">Auto-Backup on App / Tab Close</span>
+              <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-pine-soft text-pine-text">
+                {autoBackupOnClose ? 'Active' : 'Paused'}
+              </span>
+            </div>
+            <p className="text-sm text-muted">
+              Desktop &amp; Android save an <b className="text-ink">AES-256 encrypted</b> backup automatically on exit; Browser auto-downloads an encrypted <code className="font-mono font-bold text-ink">.growledger</code> file before closing the tab (unlocks with your Master Password).
+            </p>
+          </div>
+          <label className="relative inline-flex items-center cursor-pointer shrink-0 self-start sm:self-center">
+            <input
+              type="checkbox"
+              checked={autoBackupOnClose}
+              onChange={(e) => handleToggleAutoBackupOnClose(e.target.checked)}
+              className="sr-only peer"
+            />
+            <div className="w-11 h-6 bg-line peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-pine-700" />
+          </label>
         </div>
 
         {/* Security Tip Alert Box matching reference */}
@@ -386,7 +427,7 @@ export const UniversalBackupCard: React.FC = () => {
             </p>
           </div>
 
-          <div className="space-y-1.5 text-xs text-ink/70">
+          <div className="space-y-1.5 text-xs text-muted">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-3.5 h-3.5 text-pine-600 shrink-0" />
               <span>Intended for rapid transfer between your own trusted offline devices.</span>
@@ -445,7 +486,7 @@ export const UniversalBackupCard: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowExportPassword(!showExportPassword)}
-                className="absolute right-3 top-8 text-ink/40 hover:text-ink cursor-pointer"
+                className="absolute right-3 top-8 text-muted hover:text-ink cursor-pointer"
               >
                 {showExportPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -461,7 +502,7 @@ export const UniversalBackupCard: React.FC = () => {
                 required
               />
               {confirmExportPassword && (
-                <div className="mt-1 text-[11px] flex items-center gap-1">
+                <div className="mt-1 text-xs flex items-center gap-1">
                   {exportPassword === confirmExportPassword ? (
                     <span className="text-pine-600 flex items-center gap-1 font-semibold">
                       <CheckCircle2 className="w-3 h-3" /> Passwords match
@@ -550,7 +591,7 @@ export const UniversalBackupCard: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowImportPassword(!showImportPassword)}
-                  className="absolute right-3 top-8 text-ink/40 hover:text-ink cursor-pointer"
+                  className="absolute right-3 top-8 text-muted hover:text-ink cursor-pointer"
                   title={showImportPassword ? "Hide password" : "Show password"}
                 >
                   {showImportPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -564,7 +605,7 @@ export const UniversalBackupCard: React.FC = () => {
                 <div className="space-y-0.5">
                   <div className="font-bold">Unencrypted Snapshot Detected</div>
                   <p className="text-ink/80 leading-relaxed">
-                    KhataGHAR strictly encrypts all financial data at rest with AES-256. Choose a master password to encrypt and protect this restored vault on this device.
+                    GrowLedger strictly encrypts all financial data at rest with AES-256. Choose a master password to encrypt and protect this restored vault on this device.
                   </p>
                 </div>
               </div>
@@ -582,7 +623,7 @@ export const UniversalBackupCard: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowImportPassword(!showImportPassword)}
-                  className="absolute right-3 top-8 text-ink/40 hover:text-ink cursor-pointer"
+                  className="absolute right-3 top-8 text-muted hover:text-ink cursor-pointer"
                   title={showImportPassword ? "Hide password" : "Show password"}
                 >
                   {showImportPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -599,7 +640,7 @@ export const UniversalBackupCard: React.FC = () => {
                   required
                 />
                 {confirmImportPassword && (
-                  <div className="mt-1 text-[11px] flex items-center gap-1">
+                  <div className="mt-1 text-xs flex items-center gap-1">
                     {importPassword === confirmImportPassword ? (
                       <span className="text-pine-600 flex items-center gap-1 font-semibold">
                         <CheckCircle2 className="w-3 h-3" /> Passwords match

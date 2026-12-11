@@ -82,10 +82,23 @@ export const DashboardView: React.FC = () => {
   // Visible accounts on dashboard (excludes accounts where isVisibleOnDashboard === false)
   const visibleAccounts = useMemo(() => accounts.filter((a) => a.isVisibleOnDashboard !== false), [accounts]);
 
-  // Compute all derived financials & 8-month series via unified PaisaBook engine
+  // Compute all derived financials & 8-month series via unified moneyEngine
   const d = useMemo(
-    () => computeDerivedFinancials(accounts, transactions, peopleLedger, budgets, assets, liabilities, goals),
-    [accounts, transactions, peopleLedger, budgets, assets, liabilities, goals]
+    () =>
+      computeDerivedFinancials(
+        accounts,
+        transactions,
+        peopleLedger,
+        budgets,
+        assets,
+        liabilities,
+        goals,
+        plannedExpenses,
+        categories,
+        baseCurrency,
+        activeVault?.exchangeRates || {}
+      ),
+    [accounts, transactions, peopleLedger, budgets, assets, liabilities, goals, plannedExpenses, categories, baseCurrency, activeVault?.exchangeRates]
   );
 
   // Liquid Net Worth calculation (pure liquid cash/bank minus short term credit, excluding illiquid property/gold)
@@ -237,14 +250,14 @@ export const DashboardView: React.FC = () => {
                   <span className="text-xs font-extrabold uppercase tracking-wider text-ink">
                     {actionableInsights.length} item{actionableInsights.length > 1 ? 's' : ''} require attention
                   </span>
-                  <span className="text-[11px] font-semibold text-ink/50">
+                  <span className="text-xs font-semibold text-muted">
                     · Financial Insight
                   </span>
                 </div>
                 <p className="text-xs font-bold text-ink truncate">
                   {actionableInsights[0].title}
                 </p>
-                <p className="text-xs text-ink/75 leading-relaxed line-clamp-2 sm:line-clamp-none">
+                <p className="text-sm text-muted leading-relaxed line-clamp-2 sm:line-clamp-none">
                   {actionableInsights[0].description}
                 </p>
               </div>
@@ -266,7 +279,7 @@ export const DashboardView: React.FC = () => {
               </button>
               <button
                 onClick={dismissAllActionable}
-                className="p-2 rounded-xl hover:bg-black/10 text-ink/50 hover:text-ink transition-colors cursor-pointer"
+                className="p-2 rounded-xl hover:bg-black/10 text-muted hover:text-ink transition-colors cursor-pointer"
                 title="Dismiss alerts"
                 aria-label="Dismiss all notifications"
               >
@@ -278,7 +291,7 @@ export const DashboardView: React.FC = () => {
           {/* If multiple actionable insights, list each one clearly without '+1 more' hiding */}
           {actionableInsights.length > 1 && (
             <div className="mt-3 pt-3 border-t border-mari-400/30 flex flex-wrap gap-2 items-center">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-ink/50">
+              <span className="text-xs font-bold uppercase tracking-wider text-muted">
                 Also flagged:
               </span>
               {actionableInsights.slice(1).map((item) => (
@@ -293,11 +306,11 @@ export const DashboardView: React.FC = () => {
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-mari-600" />
                     <span className="font-semibold">{item.title}</span>
-                    <ArrowRight className="w-3 h-3 text-ink/40" />
+                    <ArrowRight className="w-3 h-3 text-muted" />
                   </button>
                   <button
                     onClick={(e) => dismissInsight(item.id, e)}
-                    className="ml-1 text-ink/40 hover:text-flare-600 cursor-pointer p-0.5 rounded"
+                    className="ml-1 text-muted hover:text-flare-600 cursor-pointer p-0.5 rounded"
                     title="Dismiss alert"
                   >
                     <X className="w-3 h-3" />
@@ -314,14 +327,14 @@ export const DashboardView: React.FC = () => {
         <div className="rupee-watermark">₹</div>
         <div className="relative">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] font-semibold text-pine-200">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.14em] font-semibold text-pine-200">
               <CalendarClock className="w-3.5 h-3.5" />
               <span>{currentMonthLabel} · {showLiquidCash ? 'Total Liquid Cash' : 'Available to spend'}</span>
             </div>
             <button
               type="button"
               onClick={toggleShowLiquidCash}
-              className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-pine-100 transition-colors cursor-pointer border border-white/20 flex items-center gap-1"
+              className="text-xs font-bold px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-pine-100 transition-colors cursor-pointer border border-white/20 flex items-center gap-1"
               title="Toggle between Available to spend and Total Liquid Cash"
             >
               <Wallet className="w-3 h-3 text-pine-200" />
@@ -444,7 +457,7 @@ export const DashboardView: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <div className="text-[10.5px] uppercase tracking-[0.14em] font-bold text-ink/45 flex items-center gap-1.5">
+              <div className="text-xs uppercase tracking-[0.14em] font-bold text-muted flex items-center gap-1.5">
                 {deltaNW >= 0 ? (
                   <TrendingUp className="w-3.5 h-3.5 text-pine-600" />
                 ) : (
@@ -454,14 +467,14 @@ export const DashboardView: React.FC = () => {
               </div>
 
               {/* Mode Switcher Pill */}
-              <div className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-moss border border-line text-[10.5px]">
+              <div className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-moss border border-line text-xs">
                 <button
                   type="button"
                   onClick={() => setNetWorthMode('total')}
                   className={`px-2 py-0.5 rounded-md font-bold transition-all cursor-pointer ${
                     netWorthMode === 'total'
                       ? 'bg-card text-pine-700 dark:text-pine-300 shadow-xs border border-line'
-                      : 'text-ink/55 hover:text-ink'
+                      : 'text-muted hover:text-ink'
                   }`}
                 >
                   Total
@@ -472,7 +485,7 @@ export const DashboardView: React.FC = () => {
                   className={`px-2 py-0.5 rounded-md font-bold transition-all cursor-pointer ${
                     netWorthMode === 'liquid'
                       ? 'bg-card text-pine-700 dark:text-pine-300 shadow-xs border border-line'
-                      : 'text-ink/55 hover:text-ink'
+                      : 'text-muted hover:text-ink'
                   }`}
                 >
                   Liquid Only
@@ -491,23 +504,23 @@ export const DashboardView: React.FC = () => {
 
             {netWorthMode === 'total' ? (
               <>
-                <div className={`text-[11.5px] font-bold num mt-0.5 ${deltaNW >= 0 ? 'text-pine-600' : 'text-flare-600'}`}>
+                <div className={`text-xs font-bold num mt-0.5 ${deltaNW >= 0 ? 'text-pine-600' : 'text-flare-600'}`}>
                   {deltaNW >= 0 ? '▲' : '▼'}{' '}
                   {formatCompactCurrency(Math.abs(deltaNW), baseCurrency, numberFormat, isPrivacyMode)} vs last month
                 </div>
 
                 {/* The exact PaisaBook formula breakdown */}
-                <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] num">
+                <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs num">
                   <span className="font-bold text-pine-700 dark:text-pine-400">
                     +{formatCompactCurrency(d.totalAssets, baseCurrency, numberFormat, isPrivacyMode)} assets
                   </span>
-                  <span className="text-ink/40">−</span>
+                  <span className="text-muted">−</span>
                   <span className="font-semibold text-flare-600">
                     {formatCompactCurrency(d.totalLiabilities, baseCurrency, numberFormat, isPrivacyMode)} owed
                   </span>
                   {d.reservedTotal > 0 && (
                     <>
-                      <span className="text-ink/40">−</span>
+                      <span className="text-muted">−</span>
                       <span className="font-semibold text-mari-600">
                         {formatCompactCurrency(d.reservedTotal, baseCurrency, numberFormat, isPrivacyMode)} others' money
                       </span>
@@ -515,7 +528,7 @@ export const DashboardView: React.FC = () => {
                   )}
                   {d.givenOutTotal > 0 && (
                     <>
-                      <span className="text-ink/40">+</span>
+                      <span className="text-muted">+</span>
                       <span className="font-semibold text-skyx-600 dark:text-skyx-400">
                         {formatCompactCurrency(d.givenOutTotal, baseCurrency, numberFormat, isPrivacyMode)} given out
                       </span>
@@ -524,7 +537,7 @@ export const DashboardView: React.FC = () => {
                 </div>
               </>
             ) : (
-              <div className="mt-1 text-[11.5px] text-ink/65 leading-snug">
+              <div className="mt-1 text-xs text-muted leading-snug">
                 Pure liquid cash in bank accounts & cash (excludes real estate, gold, and long-term loans).
               </div>
             )}
@@ -534,12 +547,12 @@ export const DashboardView: React.FC = () => {
             <button
               type="button"
               onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: '?' }))}
-              className="hidden sm:flex px-2.5 py-1 rounded-xl border border-line bg-moss/60 hover:bg-moss text-ink/70 hover:text-ink text-xs font-semibold items-center gap-1.5 cursor-pointer transition-all"
+              className="hidden sm:flex px-2.5 py-1 rounded-xl border border-line bg-moss/60 hover:bg-moss text-muted hover:text-ink text-xs font-semibold items-center gap-1.5 cursor-pointer transition-all"
               title="View Keyboard Shortcuts (?)"
             >
               <Keyboard className="w-3.5 h-3.5" />
               <span>Keys</span>
-              <kbd className="px-1 py-0.2 rounded bg-card border border-line text-[9.5px] font-mono text-ink/50">?</kbd>
+              <kbd className="px-1 py-0.2 rounded bg-card border border-line text-xs font-mono text-muted">?</kbd>
             </button>
             <Badge tone="pine" icon={<TrendingUp className="w-3 h-3" />}>
               {formatCompactCurrency(d.liquidBalance, baseCurrency, numberFormat, isPrivacyMode)} liquid
@@ -592,6 +605,9 @@ export const DashboardView: React.FC = () => {
                 stroke="var(--color-pine-600, #12855a)"
                 strokeWidth={2.4}
                 fill="url(#nwHomeGrad)"
+                isAnimationActive
+                animationDuration={1200}
+                animationEasing="ease-out"
               />
             </AreaChart>
           </ResponsiveContainer>
@@ -607,7 +623,7 @@ export const DashboardView: React.FC = () => {
           </h2>
           <button
             onClick={() => goTo('/accounts')}
-            className="text-[11.5px] font-semibold text-pine-700 dark:text-pine-400 hover:underline flex items-center gap-1 cursor-pointer"
+            className="text-xs font-semibold text-pine-700 dark:text-pine-400 hover:underline flex items-center gap-1 cursor-pointer"
           >
             all accounts →
           </button>
@@ -620,7 +636,7 @@ export const DashboardView: React.FC = () => {
             </div>
             <div>
               <h3 className="font-display font-bold text-sm text-ink">Set up your first account</h3>
-              <p className="text-xs text-ink/50 mt-1 max-w-md mx-auto">
+              <p className="text-sm text-muted mt-1 max-w-md mx-auto">
                 Add your bank, cash, or wallet to start tracking balances and cashflow.
               </p>
             </div>
@@ -651,7 +667,7 @@ export const DashboardView: React.FC = () => {
                     <span className="w-8 h-8 rounded-lg bg-pine-50 dark:bg-pine-950/40 border border-pine-200/60 dark:border-pine-800/40 grid place-items-center text-pine-600 shrink-0">
                       {getAccountTypeIcon(acc.type)}
                     </span>
-                    <span className="text-[12px] font-semibold text-ink/75 truncate">{acc.name}</span>
+                    <span className="text-[12px] font-semibold text-muted truncate">{acc.name}</span>
                     {acc.currency !== baseCurrency && <Badge tone="sky">{acc.currency}</Badge>}
                   </div>
 
@@ -668,7 +684,7 @@ export const DashboardView: React.FC = () => {
                     />
                   </div>
 
-                  <div className="text-[10.5px] text-ink/45 mt-0.5">
+                  <div className="text-xs text-muted mt-0.5">
                     {isCredit ? (
                       'outstanding debt'
                     ) : held > 0 ? (
@@ -739,7 +755,7 @@ export const DashboardView: React.FC = () => {
                       <span className="font-display font-bold text-[14.5px] text-ink">{f.contactName}</span>
                       <Badge tone={cfg.badge}>{cfg.label}</Badge>
                     </span>
-                    <span className="block text-[11.5px] text-ink/50 mt-0.5 truncate">
+                    <span className="block text-xs text-muted mt-0.5 truncate">
                       {f.notes || `Recorded on ${f.date}`}
                       {f.dueDate && <span className="font-semibold text-mari-600"> · Due {f.dueDate}</span>}
                     </span>
@@ -770,7 +786,7 @@ export const DashboardView: React.FC = () => {
             </h2>
             <button
               onClick={() => goTo('/budgets')}
-              className="text-[11.5px] font-semibold text-pine-700 dark:text-pine-400 hover:underline cursor-pointer"
+              className="text-xs font-semibold text-pine-700 dark:text-pine-400 hover:underline cursor-pointer"
             >
               manage goals →
             </button>
@@ -789,7 +805,7 @@ export const DashboardView: React.FC = () => {
                     <span className="font-display font-bold text-sm text-ink truncate">{g.name}</span>
                     <div className="flex items-center gap-1">
                       {g.deductFromAvailableToSpend && (
-                        <span className="text-[10px] bg-pine-500/10 text-pine-700 dark:text-pine-300 font-semibold px-1.5 py-0.5 rounded">
+                        <span className="text-xs bg-pine-500/10 text-pine-700 dark:text-pine-300 font-semibold px-1.5 py-0.5 rounded">
                           Deducted
                         </span>
                       )}
@@ -808,7 +824,7 @@ export const DashboardView: React.FC = () => {
                     <span className="font-bold text-ink">
                       {formatCurrency(g.currentAmount, baseCurrency, numberFormat, isPrivacyMode)}
                     </span>
-                    <span className="text-ink/45">
+                    <span className="text-muted">
                       target: {formatCurrency(g.targetAmount, baseCurrency, numberFormat, isPrivacyMode)}
                     </span>
                   </div>
@@ -828,7 +844,7 @@ export const DashboardView: React.FC = () => {
           </h2>
           <button
             onClick={() => goTo('/reports')}
-            className="text-[11.5px] font-semibold text-pine-700 dark:text-pine-400 hover:underline cursor-pointer"
+            className="text-xs font-semibold text-pine-700 dark:text-pine-400 hover:underline cursor-pointer"
           >
             full reports →
           </button>
@@ -866,7 +882,7 @@ export const DashboardView: React.FC = () => {
               className="rounded-2xl border border-line bg-card p-3.5 hover:border-pine-300 transition-colors anim-tick lift"
               style={{ animationDelay: `${i * 60}ms` }}
             >
-              <div className="text-[10.5px] uppercase tracking-wider font-semibold text-ink/45">{r.label}</div>
+              <div className="text-xs uppercase tracking-wider font-semibold text-muted">{r.label}</div>
               <div
                 className={`font-display font-extrabold text-[22px] num mt-0.5 ${
                   r.ok ? 'text-pine-700 dark:text-pine-400' : 'text-mari-600'
@@ -874,7 +890,7 @@ export const DashboardView: React.FC = () => {
               >
                 {r.val}
               </div>
-              <div className="text-[10.5px] text-ink/40 mt-0.5">{r.hint}</div>
+              <div className="text-xs text-muted mt-0.5">{r.hint}</div>
             </div>
           ))}
         </div>
@@ -889,7 +905,7 @@ export const DashboardView: React.FC = () => {
           </h2>
           <button
             onClick={() => goTo('/transactions')}
-            className="text-[11.5px] font-semibold text-pine-700 dark:text-pine-400 hover:underline cursor-pointer"
+            className="text-xs font-semibold text-pine-700 dark:text-pine-400 hover:underline cursor-pointer"
           >
             all entries →
           </button>
@@ -897,7 +913,7 @@ export const DashboardView: React.FC = () => {
 
         <Card className="px-4 py-0.5">
           {recentTransactions.length === 0 ? (
-            <div className="py-8 text-center text-xs text-ink/50 space-y-2">
+            <div className="py-8 text-center text-xs text-muted space-y-2">
               <p>No transactions recorded yet.</p>
               <button
                 onClick={() => {
@@ -923,7 +939,7 @@ export const DashboardView: React.FC = () => {
                       isIncome
                         ? 'bg-pine-50 dark:bg-pine-950/40 text-pine-600 border-pine-200/60 dark:border-pine-800/40'
                         : tx.type === 'transfer'
-                        ? 'bg-moss text-ink/50 border-line'
+                        ? 'bg-moss text-muted border-line'
                         : 'bg-moss text-pine-700 dark:text-pine-400 border-line'
                     }`}
                   >
@@ -940,7 +956,7 @@ export const DashboardView: React.FC = () => {
                     <span className="block text-[13.5px] font-semibold text-ink/90 truncate">
                       {tx.note || cat?.name || 'Transaction'}
                     </span>
-                    <span className="block text-[11px] text-ink/45 truncate">
+                    <span className="block text-xs text-muted truncate">
                       {acc?.name || 'Account'}
                       {tx.type === 'transfer' ? ` → ${toAcc?.name || 'Account'}` : ''} · {tx.date}
                     </span>
@@ -948,7 +964,7 @@ export const DashboardView: React.FC = () => {
 
                   <span
                     className={`num font-bold text-[14px] ${
-                      isIncome ? 'text-pine-600' : tx.type === 'transfer' ? 'text-ink/55' : 'text-ink'
+                      isIncome ? 'text-pine-600' : tx.type === 'transfer' ? 'text-muted' : 'text-ink'
                     }`}
                   >
                     {isIncome ? '+' : tx.type === 'transfer' ? '' : '−'}
@@ -971,7 +987,7 @@ export const DashboardView: React.FC = () => {
       >
         <div className="space-y-4">
           <div className="flex items-center justify-between p-3.5 rounded-2xl bg-moss/70 border border-line">
-            <span className="text-xs font-bold text-ink/65 uppercase tracking-wide">Total Outflow</span>
+            <span className="text-xs font-bold text-muted uppercase tracking-wide">Total Outflow</span>
             <span className="font-display font-extrabold text-xl num text-ink">
               {formatCurrency(d.thisMonthExpense, baseCurrency, numberFormat, isPrivacyMode)}
             </span>
@@ -979,7 +995,7 @@ export const DashboardView: React.FC = () => {
 
           <div className="space-y-2.5 max-h-72 overflow-y-auto custom-scrollbar pr-1">
             {categoryBreakdown.length === 0 ? (
-              <p className="text-center py-6 text-xs text-ink/45">No expenses recorded for this month yet.</p>
+              <p className="text-center py-6 text-sm text-muted">No expenses recorded for this month yet.</p>
             ) : (
               categoryBreakdown.map((item) => {
                 const percentage = d.thisMonthExpense > 0 ? (item.amount / d.thisMonthExpense) * 100 : 0;
@@ -994,7 +1010,7 @@ export const DashboardView: React.FC = () => {
                         <span className="font-mono font-bold text-ink">
                           {formatCurrency(item.amount, baseCurrency, numberFormat, isPrivacyMode)}
                         </span>
-                        <span className="text-[11px] text-ink/45 w-10 text-right">
+                        <span className="text-xs text-muted w-10 text-right">
                           {percentage.toFixed(0)}%
                         </span>
                       </div>

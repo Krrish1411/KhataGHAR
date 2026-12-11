@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme, type CuratedPalette } from '../../context/ThemeContext';
+import { TypewriterHeadline, AssembleBlock, ScrollProgressBar } from './AnimatedWelcomeEffects';
 import { createVault } from '../../services/storage';
 import { generateDemoDataset } from '../../services/demoData';
 import { encryptData, deriveKey } from '../../services/crypto';
@@ -52,8 +53,8 @@ import {
   Play,
   Pause,
 } from 'lucide-react';
-import { WelcomeP2PSyncModal } from '../sync/WelcomeP2PSyncModal';
 import { APP_VERSION } from '../../types';
+import { AnimatedNumber } from '../common/AnimatedNumber';
 
 interface WelcomeLandingViewProps {
   onBackToLock?: () => void;
@@ -65,12 +66,12 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
   canGoBackToLock = false,
 }) => {
   const { setSessionCredentials, refreshVaultList, allVaults } = useAuth();
-  const { effectiveTheme, setTheme } = useTheme();
+  const { effectiveTheme, setMode, palette, setPalette } = useTheme();
 
   const isDark = effectiveTheme === 'dark';
 
   const handleToggleTheme = () => {
-    setTheme(isDark ? 'pine' : 'night');
+    setMode(isDark ? 'light' : 'dark');
   };
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -97,7 +98,6 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
   // Modals state
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [isRestoreOpen, setIsRestoreOpen] = useState(false);
-  const [isSyncOpen, setIsSyncOpen] = useState(false);
   const [isLoadingDemo, setIsLoadingDemo] = useState(false);
   const [demoError, setDemoError] = useState('');
 
@@ -204,7 +204,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
   };
 
   const handleCopySha = () => {
-    const cmd = 'sha256sum KhataGHAR-1.0.0.apk';
+    const cmd = 'sha256sum GrowLedger-1.0.0.apk';
     if (navigator.clipboard) {
       navigator.clipboard
         .writeText(cmd)
@@ -373,7 +373,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
       title: 'Smart SIP Lot Merging',
       tag: 'Portfolio',
       color: '#12855a',
-      desc: 'Instead of messy separate lines for every ₹5,000 monthly SIP debit, KhataGHAR merges them into clean, consolidated mutual fund holding cards.',
+      desc: 'Instead of messy separate lines for every ₹5,000 monthly SIP debit, GrowLedger merges them into clean, consolidated mutual fund holding cards.',
       bullets: [
         'Automatic tranche unit aggregation',
         'Weighted average purchase cost tracking',
@@ -425,7 +425,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
       title: 'True Double-Entry Wealth Accounting',
       tag: 'Mathematical Truth',
       color: '#12855a',
-      desc: 'Other apps falsely treat buying ₹50,000 of gold or stocks as an "expense" that artificially decreases your net worth. KhataGHAR treats it as an equity transfer.',
+      desc: 'Other apps falsely treat buying ₹50,000 of gold or stocks as an "expense" that artificially decreases your net worth. GrowLedger treats it as an equity transfer.',
       bullets: [
         'Liquid bank balances decrease while Capital Asset equity increases',
         'Zero false drops in your calculated net worth',
@@ -460,16 +460,16 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
       ],
     },
     {
-      icon: ArrowLeftRight,
-      title: 'Zero-Cloud Encrypted P2P Sync*',
-      tag: 'Sovereign Network',
+      icon: ShieldCheck,
+      title: 'Portable .khataghar Encrypted Backups',
+      tag: 'Zero Cloud',
       color: '#06b6d4',
-      desc: 'Synchronize your laptop, mobile phone, and tablet directly over local Wi-Fi. Zero relay databases, zero third-party cloud accounts, 100% private.',
+      desc: 'Move your money book between your laptop, phone, and tablet using encrypted .khataghar backup files — zero cloud databases, zero third-party relays.',
       bullets: [
-        'Direct WebRTC / DTLS end-to-end encrypted tunnels',
-        'Zero cloud databases or corporate intermediary servers',
-        'Full state cloning to new devices in under 2 seconds',
-        'Client-side hardware encryption on each paired node',
+        'AES-256-GCM encrypted backup snapshots with per-record IVs',
+        'Zero external servers or relay infrastructure required',
+        'Essentials & Pro modes — simple by default, deep when needed',
+        'Unified Bills & EMI autopilot keeps balances and reminders in sync',
       ],
     },
   ];
@@ -517,7 +517,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
       size: '6.5 MB',
       href: '#apk-security',
       badge: '0/70 Clean Scan',
-      note: 'Encrypted IndexedDB with direct P2P sync across your devices',
+      note: 'Encrypted IndexedDB with portable .khataghar backup restore',
       action: 'toggle-android',
     },
     {
@@ -589,6 +589,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
         className="sticky top-0 z-50 w-full border-b border-line bg-card/95 backdrop-blur-xl select-none transition-colors shadow-xs"
         style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
       >
+        <ScrollProgressBar containerRef={containerRef} />
         <div className="w-full flex items-center justify-between px-3 sm:px-8 md:px-12 py-2 sm:py-3 gap-1.5 sm:gap-2">
           {/* Brand Logo & Version Badge */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
@@ -601,22 +602,22 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
 
             <div className="flex items-center gap-1.5 sm:gap-2">
               <span className="font-display text-base sm:text-2xl font-black tracking-tight text-ink whitespace-nowrap">
-                KhataGHAR
+                GrowLedger
               </span>
-              <span className="hidden sm:inline-flex rounded-full border border-line bg-moss px-2 py-0.5 text-[11px] font-mono font-bold tracking-wide text-pine-600 dark:text-pine-400 whitespace-nowrap">
+              <span className="hidden sm:inline-flex rounded-full border border-line bg-moss px-2 py-0.5 text-xs font-mono font-bold tracking-wide text-pine-600 dark:text-pine-400 whitespace-nowrap">
                 v{APP_VERSION} Sovereign
               </span>
               <a
                 href="https://github.com/Krrish1411/KhataGHAR"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden lg:inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 transition-colors whitespace-nowrap"
+                className="hidden lg:inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 transition-colors whitespace-nowrap"
                 title="100% Free & Open Source on GitHub (MIT License)"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span>Open Source</span>
               </a>
-              <span className="sm:hidden rounded-full border border-line bg-moss px-1.5 py-0.5 text-[9px] font-mono font-bold text-pine-600 dark:text-pine-400">
+              <span className="sm:hidden rounded-full border border-line bg-moss px-1.5 py-0.5 text-xs font-mono font-bold text-pine-600 dark:text-pine-400">
                 v{APP_VERSION}
               </span>
             </div>
@@ -627,28 +628,28 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
             <a
               href="#interactive-demo"
               onClick={(e) => scrollToSection(e, 'interactive-demo')}
-              className="text-xs font-bold text-ink/75 hover:text-pine-600 dark:hover:text-pine-400 transition-colors cursor-pointer whitespace-nowrap"
+              className="text-xs font-bold text-muted hover:text-pine-600 dark:hover:text-pine-400 transition-colors cursor-pointer whitespace-nowrap"
             >
               Live Sandbox
             </a>
             <a
               href="#pillars"
               onClick={(e) => scrollToSection(e, 'pillars')}
-              className="text-xs font-bold text-ink/75 hover:text-pine-600 dark:hover:text-pine-400 transition-colors cursor-pointer whitespace-nowrap"
+              className="text-xs font-bold text-muted hover:text-pine-600 dark:hover:text-pine-400 transition-colors cursor-pointer whitespace-nowrap"
             >
               Capabilities
             </a>
             <a
               href="#comparison"
               onClick={(e) => scrollToSection(e, 'comparison')}
-              className="text-xs font-bold text-ink/75 hover:text-pine-600 dark:hover:text-pine-400 transition-colors cursor-pointer whitespace-nowrap"
+              className="text-xs font-bold text-muted hover:text-pine-600 dark:hover:text-pine-400 transition-colors cursor-pointer whitespace-nowrap"
             >
-              Why KhataGHAR
+              Why GrowLedger
             </a>
             <a
               href="#downloads"
               onClick={(e) => scrollToSection(e, 'downloads')}
-              className="text-xs font-bold text-ink/75 hover:text-pine-600 dark:hover:text-pine-400 transition-colors cursor-pointer whitespace-nowrap"
+              className="text-xs font-bold text-muted hover:text-pine-600 dark:hover:text-pine-400 transition-colors cursor-pointer whitespace-nowrap"
             >
               Downloads
             </a>
@@ -656,7 +657,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
               href="https://github.com/Krrish1411/KhataGHAR"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-bold text-ink/75 hover:text-pine-600 dark:hover:text-pine-400 transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1 text-xs font-bold text-muted hover:text-pine-600 dark:hover:text-pine-400 transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>Source Code</span>
               <ExternalLink size={11} />
@@ -664,14 +665,37 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
             <a
               href="#philosophy"
               onClick={(e) => scrollToSection(e, 'philosophy')}
-              className="text-xs font-bold text-ink/75 hover:text-pine-600 dark:hover:text-pine-400 transition-colors cursor-pointer whitespace-nowrap"
+              className="text-xs font-bold text-muted hover:text-pine-600 dark:hover:text-pine-400 transition-colors cursor-pointer whitespace-nowrap"
             >
               Philosophy
             </a>
           </nav>
 
-          {/* Right Action Items: Dark Mode Toggle + GitHub + Buy Me a Coffee + Lock/Create */}
+          {/* Right Action Items: Palette Dots + Dark Mode Toggle + GitHub + Restore + Create */}
           <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+
+            {/* Calm Money v3 Palette Dots */}
+            <div className="hidden xl:flex items-center gap-1 px-1">
+              {(
+                [
+                  { id: 'pine', color: '#12855A', label: 'Pine' },
+                  { id: 'neel', color: '#4F46E5', label: 'Neel' },
+                  { id: 'gulal', color: '#A21D6B', label: 'Gulal' },
+                ] as Array<{ id: CuratedPalette; color: string; label: string }>
+              ).map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setPalette(p.id)}
+                  title={`${p.label} theme`}
+                  aria-label={`${p.label} theme`}
+                  className={`w-4 h-4 rounded-full border border-card cursor-pointer transition-transform ${
+                    palette === p.id ? 'ring-2 ring-ink scale-110' : 'ring-1 ring-line opacity-80 hover:opacity-100'
+                  }`}
+                  style={{ backgroundColor: p.color }}
+                />
+              ))}
+            </div>
             {/* Dark / Light Mode Toggle */}
             <button
               onClick={handleToggleTheme}
@@ -682,12 +706,12 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
               {isDark ? (
                 <>
                   <Sun size={14} className="text-amber-400 shrink-0" />
-                  <span className="hidden md:inline uppercase tracking-wider font-extrabold text-[10px]">Light</span>
+                  <span className="hidden md:inline uppercase tracking-wider font-extrabold text-xs">Light</span>
                 </>
               ) : (
                 <>
                   <Moon size={14} className="text-pine-600 shrink-0" />
-                  <span className="hidden md:inline uppercase tracking-wider font-extrabold text-[10px]">Dark</span>
+                  <span className="hidden md:inline uppercase tracking-wider font-extrabold text-xs">Dark</span>
                 </>
               )}
             </button>
@@ -742,7 +766,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                 <path d="M20 8h-1V6c0-1.1-.9-2-2-2H3c-1.1 0-2 .9-2 2v10c0 2.2 1.8 4 4 4h10c2.2 0 4-1.8 4-4v-2h1c1.7 0 3-1.3 3-3s-1.3-3-3-3zm-3 8c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2V6h14v10zm3-4h-1v-2h1c.6 0 1 .4 1 1s-.4 1-1 1z" fill="#000000"/>
                 <path d="M6 9h2v4H6zm4 0h2v4h-2zm4 0h2v4h-2z" fill="#ffffff"/>
               </svg>
-              <span className="hidden sm:inline font-bold tracking-tight text-[11px] sm:text-xs">Buy me a coffee</span>
+              <span className="hidden sm:inline font-bold tracking-tight text-xs sm:text-xs">Buy me a coffee</span>
             </a>
 
             {/* If user can go back to Lock Screen (clean single-line button) */}
@@ -774,32 +798,37 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
       {/* Main Content Container */}
       <main className="relative z-10 mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8 py-5 sm:py-12 space-y-10 sm:space-y-20">
         
-        {/* HERO SECTION: Perfectly Balanced Mobile & Desktop Grid */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center pt-1 sm:pt-2">
-          
+        {/* HERO SECTION: Live Typing + Assembling Cards */}
+        <section className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center pt-1 sm:pt-2">
+
           {/* Left Column: Authoritative Message & Psychological Hooks */}
-          <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-left">
-            
+          <AssembleBlock direction="left" className="lg:col-span-6 space-y-4 sm:space-y-5 text-left">
+
             {/* Trust Pill */}
             <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-line bg-card px-3 py-1 sm:px-3.5 sm:py-1.5 shadow-xs max-w-full">
               <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
               <ShieldCheck size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span className="sm:hidden text-[11px] font-bold tracking-tight text-ink truncate">
-                100% Free & Open Source · Offline AES-256
+              <span className="sm:hidden text-xs font-bold tracking-tight text-ink truncate">
+                100% Free &amp; Open Source · Offline AES-256
               </span>
               <span className="hidden sm:inline text-xs sm:text-sm font-bold tracking-wide text-ink">
-                100% Free & Open Source (MIT) · Zero Telemetry · Offline AES-256-GCM · Direct P2P Sync*
+                100% Free &amp; Open Source (MIT) · Zero Telemetry · Offline AES-256-GCM
               </span>
             </div>
 
-            {/* Main Headline */}
-            <h1 className="font-display text-2xl sm:text-4xl lg:text-[46px] font-black tracking-tight leading-[1.15] text-ink">
-              The Sovereign Wealth Operating System.
-            </h1>
+            {/* Live Typewriter Headline */}
+            <TypewriterHeadline
+              text="GrowLedger."
+              accentText="Count it. Grow it."
+              className="font-display text-2xl sm:text-4xl lg:text-[46px] font-black tracking-tight leading-[1.15] text-ink min-h-[2.4em] sm:min-h-[2.3em]"
+            />
 
             {/* Sub-headline */}
-            <p className="text-sm sm:text-lg text-ink/80 font-normal leading-relaxed max-w-xl">
-              Take back absolute control over your net worth, mutual fund SIPs, physical gold, real estate, debts, and cash flow. Encrypted entirely on-device with hardware-accelerated AES-256-GCM. <strong className="text-ink font-bold">100% Free & Open Source (MIT) — Zero subscriptions, zero vendor lock-in, and zero telemetry scraping.</strong>
+            <p className="text-sm sm:text-lg text-ink font-normal leading-relaxed max-w-xl">
+              The personal finance ledger that tracks every rupee and grows your wealth — accounts, investments, loans and udhar, all in one place.{' '}
+              <strong className="text-ink font-bold">
+                100% Free &amp; Open Source (MIT) — Encrypted on-device with zero subscriptions and zero telemetry.
+              </strong>
             </p>
 
             {/* Psychological Reassurance Banner (Overwhelm Mitigation) */}
@@ -809,11 +838,11 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                   <Sparkles size={18} className="sm:w-5 sm:h-5" />
                 </div>
                 <div>
-                  <h4 className="text-xs sm:text-base font-bold text-ink">
-                    Massive Financial Power, Zero Overwhelm
+                  <h4 className="text-sm sm:text-base font-bold text-ink">
+                    Full Financial Power, Zero Overwhelm
                   </h4>
-                  <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-sm text-ink/75 leading-relaxed font-normal">
-                    KhataGHAR includes institutional-grade wealth capabilities, but you don't have to master everything on day one. Start with just your daily bank balance or 1 SIP today. Add assets, liabilities, and decoy vaults only when you feel ready.
+                  <p className="mt-0.5 sm:mt-1 text-sm sm:text-sm text-muted leading-relaxed font-normal">
+                    Start in Essentials mode with just your bank balance or daily expenses. Switch to Pro whenever you want assets, loans, calculators, Ctrl+K search, and tax reports.
                   </p>
                 </div>
               </div>
@@ -856,21 +885,12 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
               </button>
 
               <button
-                onClick={() => setIsSyncOpen(true)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-card hover:bg-moss px-4 sm:px-5 py-3 text-sm sm:text-base font-bold text-ink shadow-xs transition-all hover:scale-[1.01] cursor-pointer text-center"
-                title="Direct P2P Sync from existing PC or Phone"
-              >
-                <ArrowLeftRight size={17} className="text-pine-600 dark:text-pine-400" />
-                <span>Sync Existing Device</span>
-              </button>
-
-              <button
                 onClick={handleExploreDemo}
                 disabled={isLoadingDemo}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-card hover:bg-moss px-4 sm:px-5 py-3 text-sm sm:text-base font-bold text-ink shadow-xs transition-all hover:scale-[1.01] cursor-pointer text-center"
               >
                 <Sparkles size={17} className="text-pine-600 dark:text-pine-400" />
-                <span>{isLoadingDemo ? 'Setting Up Demo…' : 'Explore 4-Month Demo'}</span>
+                <span>{isLoadingDemo ? 'Setting Up Demo…' : 'Explore 12-Month Demo'}</span>
               </button>
 
               <a
@@ -886,58 +906,59 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
             {/* 4 Core Value Pillars Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 pt-3 sm:pt-4 border-t border-line text-center sm:text-left">
               <div className="space-y-0.5">
-                <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-ink/50">Speed</div>
+                <div className="text-xs sm:text-xs font-bold uppercase tracking-wider text-muted">Speed</div>
                 <div className="text-xs sm:text-base font-extrabold text-ink">Sub-5ms Boot</div>
               </div>
               <div className="space-y-0.5">
-                <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-ink/50">Security</div>
+                <div className="text-xs sm:text-xs font-bold uppercase tracking-wider text-muted">Security</div>
                 <div className="text-xs sm:text-base font-extrabold text-ink">
                   <span className="sm:hidden">Hardware AES</span>
                   <span className="hidden sm:inline">Hardware AES-256</span>
                 </div>
               </div>
               <div className="space-y-0.5">
-                <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-ink/50">Pricing</div>
+                <div className="text-xs sm:text-xs font-bold uppercase tracking-wider text-muted">Pricing</div>
                 <div className="text-xs sm:text-base font-extrabold text-pine-600 dark:text-pine-400">
                   <span className="sm:hidden">$0 · Forever</span>
                   <span className="hidden sm:inline">$0 · No Paywalls</span>
                 </div>
               </div>
               <div className="space-y-0.5">
-                <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-ink/50">License</div>
+                <div className="text-xs sm:text-xs font-bold uppercase tracking-wider text-muted">License</div>
                 <div className="text-xs sm:text-base font-extrabold text-emerald-600 dark:text-emerald-400">
                   <span>MIT Open Source</span>
                 </div>
               </div>
             </div>
 
-          </div>
+          </AssembleBlock>
 
-          {/* Right Column: Interactive Live Sandbox Teaser */}
-          <div id="interactive-demo" className="lg:col-span-5 scroll-mt-24">
-            <div className="relative rounded-3xl border border-line bg-card p-4 sm:p-6 shadow-xl transition-all duration-300 hover:shadow-2xl hover:border-pine-500 group">
-              
-              {/* Simulator Top Header */}
+          {/* Right Column: Real App Interactive Preview (Calm Money First Impression) */}
+          <AssembleBlock direction="right" delayMs={140} className="lg:col-span-6 scroll-mt-24">
+          <div id="interactive-demo">
+            <div className="relative rounded-3xl border border-line bg-card p-5 sm:p-6 shadow-card transition-all duration-300 hover:border-pine group">
+
+              {/* Top Window Header */}
               <div className="flex items-center justify-between border-b border-line pb-3">
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <div className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-red-500/90" />
-                  <div className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-amber-500/90" />
-                  <div className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-emerald-500/90" />
-                  <span className="ml-1 sm:ml-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-ink">
-                    Interactive Sandbox
+                  <div className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-flare/85" />
+                  <div className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-mari/85" />
+                  <div className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-pine/85" />
+                  <span className="ml-1 sm:ml-2 text-xs sm:text-xs font-bold uppercase tracking-wider text-ink">
+                    Inside GrowLedger · Live App Preview
                   </span>
                 </div>
-                <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 sm:px-2.5 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider animate-pulse">
-                  Live Preview
+                <span className="rounded-full bg-pine-soft px-2.5 py-0.5 text-xs sm:text-xs font-extrabold text-pine-text uppercase tracking-wider">
+                  Interactive
                 </span>
               </div>
 
-              {/* Interactive Tabs */}
-              <div className="mt-3.5 flex rounded-xl border border-line bg-moss p-1 gap-0.5">
+              {/* Core App Feature Tabs */}
+              <div className="mt-3.5 flex rounded-xl border border-line bg-card2 p-1 gap-0.5">
                 {[
-                  { id: 'sip', label: 'SIP Compounding', short: 'SIP', icon: TrendingUp },
-                  { id: 'burn', label: 'Burn Radar', short: 'Burn', icon: PieChart },
-                  { id: 'decoy', label: 'Decoy PIN Vault', short: 'Decoy', icon: EyeOff },
+                  { id: 'sip', label: 'Daily Money', short: 'Money', icon: Wallet },
+                  { id: 'burn', label: 'Bills, EMI & Budgets', short: 'Bills', icon: TrendingUp },
+                  { id: 'decoy', label: 'Udhar & Privacy', short: 'Privacy', icon: EyeOff },
                 ].map((tab) => {
                   const Icon = tab.icon;
                   const isActive = simTab === tab.id;
@@ -945,13 +966,13 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                     <button
                       key={tab.id}
                       onClick={() => setSimTab(tab.id as any)}
-                      className={`flex flex-1 items-center justify-center gap-1 sm:gap-1.5 rounded-lg py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold transition-all cursor-pointer ${
+                      className={`flex flex-1 items-center justify-center gap-1 sm:gap-1.5 rounded-lg py-2 text-xs sm:text-xs font-bold transition-all cursor-pointer ${
                         isActive
                           ? 'bg-card text-ink shadow-xs border border-line'
-                          : 'text-ink/70 hover:text-ink'
+                          : 'text-muted hover:text-ink'
                       }`}
                     >
-                      <Icon size={13} className={isActive ? 'text-pine-600 dark:text-pine-400' : ''} />
+                      <Icon size={13} className={isActive ? 'text-pine-text' : ''} />
                       <span className="sm:hidden">{tab.short}</span>
                       <span className="hidden sm:inline">{tab.label}</span>
                     </button>
@@ -959,229 +980,257 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                 })}
               </div>
 
-              {/* Sandbox Interactive Body */}
-              <div className="mt-4 min-h-[280px] flex flex-col justify-between">
-                
-                {/* TAB 1: SIP Compounding Simulator */}
+              {/* Interactive Body */}
+              <div className="mt-4 min-h-[370px] flex flex-col justify-between">
+
+                {/* TAB 1: Real Home Hero + 1-Tap Expense Entry + Recent Entries */}
                 {simTab === 'sip' && (
-                  <div className="space-y-3.5 text-left">
-                    <div className="rounded-xl border border-line bg-moss/70 p-3 sm:p-4 space-y-2.5">
-                      <div className="flex items-center justify-between text-xs font-bold">
-                        <span className="text-ink">Monthly Mutual Fund SIP</span>
-                        <span className="font-mono text-sm text-pine-600 dark:text-pine-400 font-extrabold">
-                          {formatRupee(sipMonthly)}
+                  <div className="space-y-3.5 text-left anim-fade-up">
+                    <div className="hero-weave hero-sheen rounded-2xl p-4 sm:p-5 text-[#EAF5EE] space-y-3">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <div className="text-xs font-bold uppercase tracking-widest text-[#9DC3AC]">
+                            Liquid Cash Balance (Bank + Cash)
+                          </div>
+                          <div className="font-mono text-2xl sm:text-3xl font-bold mt-0.5 tabular-nums">
+                            <AnimatedNumber
+                              value={Math.max(0, 1500000 - (sipMonthly - 10000))}
+                              decimals={0}
+                              durationMs={320}
+                            />
+                          </div>
+                        </div>
+                        <span className="px-2.5 py-1 rounded-full bg-[#F3C76F]/20 text-[#F3C76F] text-xs font-bold shrink-0">
+                          Net Worth <AnimatedNumber value={100000000} isCompact decimals={1} durationMs={360} />
                         </span>
                       </div>
-                      <input
-                        type="range"
-                        min="2000"
-                        max="50000"
-                        step="1000"
-                        value={sipMonthly}
-                        onChange={(e) => setSipMonthly(Number(e.target.value))}
-                        className="w-full accent-pine-600 h-1.5 bg-line rounded-lg cursor-pointer"
-                      />
-
-                      <div className="grid grid-cols-2 gap-3 pt-1">
+                      <div className="grid grid-cols-4 gap-2 pt-2.5 border-t border-white/15 text-xs">
                         <div>
-                          <div className="flex items-center justify-between text-[11px] font-bold text-ink/70">
-                            <span>Expected CAGR</span>
-                            <span className="font-mono text-pine-600 dark:text-pine-400">{sipRate}%</span>
-                          </div>
-                          <input
-                            type="range"
-                            min="8"
-                            max="18"
-                            step="0.5"
-                            value={sipRate}
-                            onChange={(e) => setSipRate(Number(e.target.value))}
-                            className="w-full accent-pine-600 h-1.5 bg-line rounded-lg cursor-pointer"
-                          />
+                          <span className="text-[#9DC3AC] block text-xs uppercase">Spent Today</span>
+                          <span className="font-mono font-bold">
+                            <AnimatedNumber value={420 + (sipMonthly - 10000)} decimals={0} durationMs={260} />
+                          </span>
                         </div>
-
                         <div>
-                          <div className="flex items-center justify-between text-[11px] font-bold text-ink/70">
-                            <span>Horizon</span>
-                            <span className="font-mono text-pine-600 dark:text-pine-400">{sipYears} Yrs</span>
-                          </div>
-                          <input
-                            type="range"
-                            min="3"
-                            max="25"
-                            step="1"
-                            value={sipYears}
-                            onChange={(e) => setSipYears(Number(e.target.value))}
-                            className="w-full accent-pine-600 h-1.5 bg-line rounded-lg cursor-pointer"
-                          />
+                          <span className="text-[#9DC3AC] block text-xs uppercase">Bank</span>
+                          <span className="font-mono font-bold">
+                            <AnimatedNumber value={1460000} isCompact decimals={2} durationMs={300} />
+                          </span>
                         </div>
+                        <div>
+                          <span className="text-[#9DC3AC] block text-xs uppercase">Assets</span>
+                          <span className="font-mono font-bold">
+                            <AnimatedNumber value={110000000} isCompact decimals={1} durationMs={340} />
+                          </span>
+                        </div>
+                        <div>
+                          <span className="text-[#9DC3AC] block text-xs uppercase">Bills Due</span>
+                          <span className="font-mono font-bold">
+                            <AnimatedNumber value={38249} decimals={0} durationMs={280} />
+                          </span>
+                        </div>
+                      </div>
+                      {/* Animated Live Growth Curve */}
+                      <div className="pt-2">
+                        <svg viewBox="0 0 320 44" className="w-full h-11 overflow-visible" aria-hidden="true">
+                          <defs>
+                            <linearGradient id="welcomeCurveGrad" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0%" stopColor="#5CC79A" stopOpacity="0.35" />
+                              <stop offset="100%" stopColor="#5CC79A" stopOpacity="0" />
+                            </linearGradient>
+                          </defs>
+                          <path
+                            d="M 0 38 C 40 34, 65 28, 100 30 C 140 32, 175 18, 215 16 C 250 14, 285 6, 320 4 L 320 44 L 0 44 Z"
+                            fill="url(#welcomeCurveGrad)"
+                          />
+                          <path
+                            d="M 0 38 C 40 34, 65 28, 100 30 C 140 32, 175 18, 215 16 C 250 14, 285 6, 320 4"
+                            fill="none"
+                            stroke="#5CC79A"
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                            className="anim-draw-line"
+                          />
+                          <circle cx="320" cy="4" r="3.5" fill="#F3C76F" className="animate-pulse" />
+                        </svg>
                       </div>
                     </div>
 
-                    {/* Output Cards */}
-                    <div className="grid grid-cols-3 gap-2 text-center">
-                      <div className="p-2.5 rounded-xl border border-line bg-card">
-                        <div className="text-[10px] uppercase font-bold text-ink/50">Invested</div>
-                        <div className="text-xs font-mono font-bold text-ink truncate mt-0.5">
-                          {formatRupee(totalInvested)}
-                        </div>
+                    <div className="space-y-1.5">
+                      <div className="text-xs font-bold text-muted uppercase tracking-wider">
+                        Tap to log an entry in 1 second:
                       </div>
-                      <div className="p-2.5 rounded-xl border border-line bg-card">
-                        <div className="text-[10px] uppercase font-bold text-ink/50">Est. Gains</div>
-                        <div className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 truncate mt-0.5">
-                          +{formatRupee(wealthGain)}
-                        </div>
-                      </div>
-                      <div className="p-2.5 rounded-xl border border-pine-500/40 bg-pine-50/70 dark:bg-pine-950/40">
-                        <div className="text-[10px] uppercase font-bold text-pine-700 dark:text-pine-300">Total Value</div>
-                        <div className="text-xs font-mono font-extrabold text-pine-700 dark:text-pine-300 truncate mt-0.5">
-                          {formatRupee(futureValue)}
-                        </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {[
+                          { label: '☕ Chai ₹20', amt: 20 },
+                          { label: '🥛 Milk ₹32', amt: 32 },
+                          { label: '🚇 Metro ₹40', amt: 40 },
+                          { label: '🛒 Groceries ₹450', amt: 450 },
+                        ].map((chip) => (
+                          <button
+                            key={chip.label}
+                            type="button"
+                            onClick={() => setSipMonthly((prev) => prev + chip.amt)}
+                            className="px-2.5 py-1.5 rounded-full bg-card2 border border-line hover:border-pine text-xs font-bold text-ink transition-all active:scale-95 cursor-pointer"
+                          >
+                            + {chip.label}
+                          </button>
+                        ))}
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-center gap-1.5 text-center text-xs text-ink/70 font-semibold pt-1">
-                      <Sparkles size={13} className="text-pine-600" />
-                      <span>Smart SIP automatically revalues your holdings as NAV rises.</span>
+                    <div className="rounded-xl border border-line bg-card2/70 divide-y divide-line text-xs">
+                      <div className="flex items-center justify-between px-3 py-2">
+                        <div>
+                          <span className="font-bold text-ink block">BigBasket Groceries</span>
+                          <span className="text-sm text-muted">HDFC ••4821 · Household</span>
+                        </div>
+                        <span className="font-mono font-bold text-ink">−₹2,340</span>
+                      </div>
+                      <div className="flex items-center justify-between px-3 py-2">
+                        <div>
+                          <span className="font-bold text-ink block">Salary — TechCorp India</span>
+                          <span className="text-sm text-muted">HDFC ••4821 · Income</span>
+                        </div>
+                        <span className="font-mono font-bold text-pine-text">+₹1,35,000</span>
+                      </div>
                     </div>
                   </div>
                 )}
 
-                {/* TAB 2: Burn Radar Simulator */}
+                {/* TAB 2: Unified Bills, EMI Autopilot & Budget Progress */}
                 {simTab === 'burn' && (
-                  <div className="space-y-3.5 text-left">
-                    <div className="rounded-xl border border-line bg-moss/70 p-3 sm:p-4 space-y-2.5">
-                      <div className="flex items-center justify-between text-xs font-bold">
-                        <span className="text-ink">Monthly Household Burn</span>
-                        <span className="font-mono text-sm text-flare-600 font-extrabold">
-                          {formatRupee(monthlyBurn)}
-                        </span>
+                  <div className="space-y-3 text-left anim-fade-up">
+                    <div className="rounded-xl border border-line bg-card2 p-3.5 space-y-2.5">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <div className="text-sm font-bold text-ink">House Rent — December</div>
+                          <div className="text-xs text-muted">Due in 3 days · Auto-reminder</div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-sm font-bold text-ink">₹18,000</span>
+                          <button
+                            type="button"
+                            onClick={() => setMonthlyBurn((b) => (b === 45000 ? 45001 : 45000))}
+                            className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                              monthlyBurn === 45001
+                                ? 'bg-pine-soft text-pine-text'
+                                : 'bg-mari-soft text-mari-text hover:bg-mari hover:text-black'
+                            }`}
+                          >
+                            {monthlyBurn === 45001 ? 'Paid ✓' : 'Pay'}
+                          </button>
+                        </div>
                       </div>
-                      <input
-                        type="range"
-                        min="20000"
-                        max="150000"
-                        step="5000"
-                        value={monthlyBurn}
-                        onChange={(e) => setMonthlyBurn(Number(e.target.value))}
-                        className="w-full accent-flare-600 h-1.5 bg-line rounded-lg cursor-pointer"
-                      />
 
-                      <div className="flex items-center justify-between text-xs font-bold pt-1">
-                        <span className="text-ink">Liquid Cash & FD Reserves</span>
-                        <span className="font-mono text-sm text-pine-600 dark:text-pine-400 font-extrabold">
-                          {formatRupee(liquidReserves)}
-                        </span>
+                      <div className="border-t border-line pt-2.5 flex items-center justify-between">
+                        <div>
+                          <div className="text-sm font-bold text-ink">Home Loan EMI</div>
+                          <div className="text-xs text-muted">Auto-reduces loan principal</div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-sm font-bold text-ink">₹24,500</span>
+                          <button
+                            type="button"
+                            onClick={() => setLiquidReserves((r) => (r === 360000 ? 360001 : 360000))}
+                            className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                              liquidReserves === 360001
+                                ? 'bg-pine-soft text-pine-text'
+                                : 'bg-mari-soft text-mari-text hover:bg-mari hover:text-black'
+                            }`}
+                          >
+                            {liquidReserves === 360001 ? 'Paid ✓' : 'Pay'}
+                          </button>
+                        </div>
                       </div>
-                      <input
-                        type="range"
-                        min="50000"
-                        max="1200000"
-                        step="25000"
-                        value={liquidReserves}
-                        onChange={(e) => setLiquidReserves(Number(e.target.value))}
-                        className="w-full accent-pine-600 h-1.5 bg-line rounded-lg cursor-pointer"
-                      />
+
+                      <div className="border-t border-line pt-2.5 flex items-center justify-between">
+                        <div>
+                          <div className="text-sm font-bold text-ink">Nifty 50 Index SIP</div>
+                          <div className="text-xs text-muted">Adds mutual fund units automatically</div>
+                        </div>
+                        <span className="font-mono text-xs font-bold text-pine-text">₹15,000/mo</span>
+                      </div>
                     </div>
 
-                    {/* Runway Verdict */}
-                    <div className="rounded-xl border border-line bg-card p-3 text-center space-y-1">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-ink/50">
-                        Household Emergency Survival Runway
+                    <div className="rounded-xl border border-line bg-card p-3 space-y-1.5">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-bold text-ink">Groceries Budget (December)</span>
+                        <span className="font-mono text-xs font-bold text-pine-text">68% used</span>
                       </div>
-                      <div className="text-2xl sm:text-3xl font-mono font-black text-pine-600 dark:text-pine-400">
-                        {runwayMonths} Months
+                      <div className="h-2 rounded-full bg-card2 overflow-hidden">
+                        <div className="h-full w-[68%] bg-pine rounded-full" />
                       </div>
-                      <p className="text-[11px] font-semibold text-ink/70">
-                        {Number(runwayMonths) >= 6
-                          ? '🛡️ Sovereign Fortress: Your household can survive 6+ months with 0 income!'
-                          : '⚠️ Caution: Liquid runway is below 6 months. Consider bolstering liquid cash.'}
-                      </p>
+                      <div className="text-xs text-muted">
+                        ₹6,800 spent of ₹10,000 · ₹2,100 upcoming bills factored in
+                      </div>
                     </div>
                   </div>
                 )}
 
-                {/* TAB 3: Decoy PIN Vault Simulator */}
+                {/* TAB 3: People Udhar & Privacy Blur */}
                 {simTab === 'decoy' && (
-                  <div className="space-y-3 text-left">
-                    <div className="rounded-xl border border-line bg-moss/70 p-3 sm:p-4 space-y-3">
+                  <div className="space-y-3 text-left anim-fade-up">
+                    <div className="rounded-xl border border-line bg-card2 p-3.5 space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-ink">Simulated Unlock State:</span>
+                        <span className="text-sm font-bold text-ink">Instant Privacy Blur:</span>
                         <button
+                          type="button"
                           onClick={() => setIsDecoyActive(!isDecoyActive)}
-                          className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer shadow-xs ${
+                          className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
                             isDecoyActive
-                              ? 'bg-amber-500 text-black border border-amber-600'
-                              : 'bg-pine-700 text-white'
+                              ? 'bg-mari text-black'
+                              : 'bg-pine text-white'
                           }`}
                         >
-                          {isDecoyActive ? '🎭 Decoy Mode (PIN: 0000)' : '🔒 Master Vault (PIN: 9842)'}
+                          {isDecoyActive ? '🙈 Amounts Hidden' : '👁️ Hide Amounts'}
                         </button>
                       </div>
 
-                      <div className="rounded-xl border border-line bg-card p-3 space-y-2">
+                      <div className="rounded-xl border border-line bg-card p-3 space-y-2.5">
                         <div className="flex items-center justify-between border-b border-line pb-2">
-                          <span className="text-xs font-bold text-ink">Displayed Net Worth:</span>
-                          <span className="font-mono text-sm font-black text-ink">
-                            {isDecoyActive ? '₹2,450' : '₹54,80,000'}
+                          <div>
+                            <span className="text-sm font-bold text-ink block">Rahul owes you (Udhar)</span>
+                            <span className="text-sm text-muted">Dinner &amp; movie split · Due 15 Dec</span>
+                          </div>
+                          <span className={`font-mono text-sm font-bold text-pine-text transition-all ${isDecoyActive ? 'blur-sm select-none' : ''}`}>
+                            +₹5,000
                           </span>
                         </div>
-
-                        <div className="space-y-1 text-[11px] text-ink/75">
-                          {isDecoyActive ? (
-                            <>
-                              <div className="flex justify-between">
-                                <span>Pocket Cash & UPI:</span>
-                                <span className="font-mono font-semibold">₹2,450</span>
-                              </div>
-                              <div className="flex justify-between">
-                                <span>Recent Grocery & Chai Spend:</span>
-                                <span className="font-mono font-semibold">₹340</span>
-                              </div>
-                              <div className="flex justify-between text-emerald-600 font-bold pt-1 border-t border-line">
-                                <span>Real Estate & Stocks:</span>
-                                <span>HIDDEN (Zero Trace)</span>
-                              </div>
-                            </>
-                          ) : (
-                            <>
-                              <div className="flex justify-between">
-                                <span>2BHK Property Equity:</span>
-                                <span className="font-mono font-semibold">₹42,00,000</span>
-                              </div>
-                              <div className="flex justify-between">
-                                <span>Mutual Funds & Nifty 50:</span>
-                                <span className="font-mono font-semibold">₹8,50,000</span>
-                              </div>
-                              <div className="flex justify-between">
-                                <span>24K Physical Gold (50g):</span>
-                                <span className="font-mono font-semibold">₹3,50,000</span>
-                              </div>
-                              <div className="flex justify-between">
-                                <span>Bank Liquid Balance:</span>
-                                <span className="font-mono font-semibold">₹80,000</span>
-                              </div>
-                            </>
-                          )}
+                        <div className="flex items-center justify-between border-b border-line pb-2">
+                          <div>
+                            <span className="text-sm font-bold text-ink block">Family Custody (Held)</span>
+                            <span className="text-sm text-muted">Excluded from Available to Spend</span>
+                          </div>
+                          <span className={`font-mono text-sm font-bold text-skyx-text transition-all ${isDecoyActive ? 'blur-sm select-none' : ''}`}>
+                            ₹10,000
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-muted font-semibold">Total Net Worth</span>
+                          <span className={`font-mono font-bold text-ink transition-all ${isDecoyActive ? 'blur-sm select-none' : ''}`}>
+                            ₹12,40,000
+                          </span>
                         </div>
                       </div>
                     </div>
 
-                    <p className="text-center text-xs text-ink/70 font-semibold">
-                      👆 Toggle the mode above to see how anti-coercion shields your wealth in physical danger!
+                    <p className="text-center text-sm text-muted font-semibold">
+                      Hide numbers in public with 1 click, or set a secret Decoy PIN in Settings.
                     </p>
                   </div>
                 )}
 
                 {/* Bottom Interactive CTA */}
                 <div className="pt-3 border-t border-line flex items-center justify-between">
-                  <span className="text-[11px] sm:text-xs font-semibold text-ink/70">
-                    Ready to protect your financial sovereignty?
+                  <span className="text-xs sm:text-sm font-semibold text-muted">
+                    Ready to start your own money book?
                   </span>
                   <button
                     onClick={() => setIsCreateOpen(true)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-pine-600 dark:text-pine-400 hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-pine-text hover:underline cursor-pointer"
                   >
-                    <span>Launch Enclave</span>
+                    <span>Start Vault</span>
                     <ArrowRight size={13} />
                   </button>
                 </div>
@@ -1189,19 +1238,21 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
               </div>
             </div>
           </div>
+          </AssembleBlock>
 
         </section>
 
-        {/* SECTION 2: Why KhataGHAR vs Commercial Cloud Finance Apps */}
+        {/* SECTION 2: Why GrowLedger vs Commercial Cloud Finance Apps */}
+        <AssembleBlock direction="up" delayMs={80}>
         <section id="comparison" className="space-y-5 sm:space-y-6 pt-2 sm:pt-4 scroll-mt-24">
           <div className="text-center space-y-1.5 sm:space-y-2">
-            <span className="rounded-full bg-pine-50 dark:bg-pine-950/60 border border-pine-200 dark:border-pine-800 px-3 py-0.5 sm:px-3.5 sm:py-1 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-pine-700 dark:text-pine-400">
+            <span className="rounded-full bg-pine-50 dark:bg-pine-950/60 border border-pine-200 dark:border-pine-800 px-3 py-0.5 sm:px-3.5 sm:py-1 text-xs sm:text-xs font-extrabold uppercase tracking-wider text-pine-700 dark:text-pine-400">
               Financial Sovereignty
             </span>
             <h2 className="font-display text-xl sm:text-3xl lg:text-4xl font-black tracking-tight text-ink">
-              KhataGHAR vs. Commercial Cloud Finance SaaS
+              GrowLedger vs. Commercial Cloud Finance SaaS
             </h2>
-            <p className="mx-auto max-w-2xl text-xs sm:text-base text-ink/75 leading-relaxed font-normal">
+            <p className="mx-auto max-w-2xl text-sm sm:text-base text-muted leading-relaxed font-normal">
               Why settle for apps that scrape your private bank SMS, store your family net worth on external servers, and sell your data to loan telemarketers?
             </p>
           </div>
@@ -1239,18 +1290,18 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
               </ul>
             </div>
 
-            {/* The Sovereign Way: KhataGHAR */}
+            {/* The Sovereign Way: GrowLedger */}
             <div className="rounded-2xl border border-emerald-500/35 bg-card p-4 sm:p-7 shadow-sm space-y-3.5 sm:space-y-4 transition-all duration-300 hover:shadow-lg hover:border-emerald-500/60">
               <div className="flex items-center justify-between">
                 <span className="text-xs sm:text-base font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                  KhataGHAR Sovereign Financial Enclave
+                  GrowLedger Sovereign Financial Enclave
                 </span>
                 <span className="text-lg sm:text-xl">🛡️</span>
               </div>
               <ul className="space-y-2.5 sm:space-y-3 text-xs sm:text-sm text-ink/80">
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 size={16} className="text-emerald-500 shrink-0 mt-0.5" />
-                  <span><strong>Zero SMS Permissions:</strong> KhataGHAR never asks for SMS, Contacts, or Location access. Your private messages remain unread.</span>
+                  <span><strong>Zero SMS Permissions:</strong> GrowLedger never asks for SMS, Contacts, or Location access. Your private messages remain unread.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 size={16} className="text-emerald-500 shrink-0 mt-0.5" />
@@ -1272,17 +1323,18 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
             </div>
           </div>
         </section>
+        </AssembleBlock>
 
         {/* SECTION 3: 8 Core Capabilities */}
         <section id="pillars" className="space-y-5 sm:space-y-6 pt-2 sm:pt-4 scroll-mt-24">
           <div className="text-center space-y-1.5 sm:space-y-2">
-            <span className="rounded-full bg-pine-50 dark:bg-pine-950/60 border border-pine-200 dark:border-pine-800 px-3 py-0.5 sm:px-3.5 sm:py-1 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-pine-700 dark:text-pine-400">
+            <span className="rounded-full bg-pine-50 dark:bg-pine-950/60 border border-pine-200 dark:border-pine-800 px-3 py-0.5 sm:px-3.5 sm:py-1 text-xs sm:text-xs font-extrabold uppercase tracking-wider text-pine-700 dark:text-pine-400">
               Institutional Engineering
             </span>
             <h2 className="font-display text-xl sm:text-3xl lg:text-4xl font-black tracking-tight text-ink">
               Master Every Dimension of Your Wealth
             </h2>
-            <p className="mx-auto max-w-2xl text-xs sm:text-base text-ink/75 leading-relaxed font-normal">
+            <p className="mx-auto max-w-2xl text-sm sm:text-base text-muted leading-relaxed font-normal">
               Built from first principles for Indian families, solo builders, and long-term sovereign investors.
             </p>
           </div>
@@ -1290,17 +1342,18 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
             {pillars.map((p, idx) => {
               const Icon = p.icon;
+              const dirs = ['left', 'up', 'down', 'right'] as const;
               return (
+                <AssembleBlock key={idx} direction={dirs[idx % dirs.length]} delayMs={(idx % 4) * 80}>
                 <div
-                  key={idx}
-                  className="rounded-2xl border border-line bg-card p-4 sm:p-5 shadow-xs transition-all duration-300 hover:shadow-md hover:border-pine-500 flex flex-col justify-between group"
+                  className="h-full rounded-2xl border border-line bg-card p-4 sm:p-5 shadow-xs transition-all duration-300 hover:shadow-md hover:border-pine-500 flex flex-col justify-between group"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="p-2 sm:p-2.5 rounded-xl bg-moss border border-line text-pine-600 dark:text-pine-400 group-hover:bg-pine-700 group-hover:text-white transition-colors">
                         <Icon size={18} />
                       </div>
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-moss text-ink/70">
+                      <span className="text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-moss text-muted">
                         {p.tag}
                       </span>
                     </div>
@@ -1309,7 +1362,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                       <h3 className="font-display text-sm sm:text-base font-bold text-ink">
                         {p.title}
                       </h3>
-                      <p className="text-xs text-ink/75 font-normal leading-relaxed mt-1.5">
+                      <p className="text-sm text-muted font-normal leading-relaxed mt-1.5">
                         {p.desc}
                       </p>
                     </div>
@@ -1317,13 +1370,14 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
 
                   <div className="mt-4 pt-3 border-t border-line space-y-1.5">
                     {p.bullets.map((b, bIdx) => (
-                      <div key={bIdx} className="flex items-start gap-1.5 text-[11px] text-ink/70">
+                      <div key={bIdx} className="flex items-start gap-1.5 text-xs text-muted">
                         <Check size={12} className="text-pine-600 dark:text-pine-400 shrink-0 mt-0.5" />
                         <span>{b}</span>
                       </div>
                     ))}
                   </div>
                 </div>
+                </AssembleBlock>
               );
             })}
           </div>
@@ -1332,13 +1386,13 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
         {/* SECTION 4: Cross-Platform Ecosystem & Downloads Hub */}
         <section id="downloads" className="space-y-5 sm:space-y-6 pt-2 sm:pt-4 scroll-mt-24">
           <div className="text-center space-y-1.5 sm:space-y-2">
-            <span className="rounded-full bg-pine-50 dark:bg-pine-950/60 border border-pine-200 dark:border-pine-800 px-3 py-0.5 sm:px-3.5 sm:py-1 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-pine-700 dark:text-pine-400">
+            <span className="rounded-full bg-pine-50 dark:bg-pine-950/60 border border-pine-200 dark:border-pine-800 px-3 py-0.5 sm:px-3.5 sm:py-1 text-xs sm:text-xs font-extrabold uppercase tracking-wider text-pine-700 dark:text-pine-400">
               Cross-Platform Ecosystem
             </span>
             <h2 className="font-display text-xl sm:text-3xl lg:text-4xl font-black tracking-tight text-ink">
-              Download KhataGHAR for Your Devices
+              Download GrowLedger for Your Devices
             </h2>
-            <p className="mx-auto max-w-2xl text-xs sm:text-base text-ink/75 leading-relaxed font-normal">
+            <p className="mx-auto max-w-2xl text-sm sm:text-base text-muted leading-relaxed font-normal">
               Pre-built native binaries with verified SHA-256 checksums, direct arm64 Android APKs, and zero-install PWA support for iOS and Web.
             </p>
           </div>
@@ -1366,9 +1420,10 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                 }
               };
 
+              const dirs = ['left', 'scale', 'right'] as const;
               return (
+                <AssembleBlock key={idx} direction={dirs[idx % dirs.length]} delayMs={(idx % 3) * 85}>
                 <a
-                  key={idx}
                   href={isIos ? '#ios-guide' : isAndroid ? '#apk-security' : pl.href}
                   onClick={handleClick}
                   target={isIos || isAndroid || isWeb ? undefined : '_blank'}
@@ -1391,7 +1446,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                         <Icon size={20} className="sm:w-[22px] sm:h-[22px]" />
                       </div>
                       <span
-                        className={`rounded-full border px-2 py-0.5 text-[11px] font-mono font-bold transition-colors ${
+                        className={`rounded-full border px-2 py-0.5 text-xs font-mono font-bold transition-colors ${
                           isOpen
                             ? 'border-pine-500 bg-pine-100 dark:bg-pine-950 text-pine-700 dark:text-pine-300'
                             : 'border-line bg-moss text-ink'
@@ -1404,7 +1459,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                     <div>
                       <div className="font-display text-base sm:text-lg font-bold text-ink">{pl.os}</div>
                       <div className="text-xs sm:text-sm font-semibold text-ink/80 mt-0.5">{pl.type}</div>
-                      <div className="text-xs text-ink/65 mt-1.5 font-medium">{pl.note}</div>
+                      <div className="text-xs text-muted mt-1.5 font-medium">{pl.note}</div>
                     </div>
                   </div>
 
@@ -1436,6 +1491,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                     )}
                   </div>
                 </a>
+                </AssembleBlock>
               );
             })}
           </div>
@@ -1456,12 +1512,12 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                       <h3 className="font-display text-lg sm:text-2xl font-black tracking-tight text-ink">
                         iOS & iPadOS Installation Guide
                       </h3>
-                      <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 sm:px-2.5 py-0.5 text-[10px] sm:text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                      <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 sm:px-2.5 py-0.5 text-xs sm:text-xs font-bold text-emerald-600 dark:text-emerald-400">
                         Zero App Store Fees
                       </span>
                     </div>
-                    <p className="text-xs sm:text-sm font-medium text-ink/75 mt-0.5">
-                      Apple restricts independent APK sideloading, but KhataGHAR runs as a first-class native Progressive Web App on iPhone and iPad with zero App Store fees.
+                    <p className="text-sm sm:text-sm font-medium text-muted mt-0.5">
+                      Apple restricts independent APK sideloading, but GrowLedger runs as a first-class native Progressive Web App on iPhone and iPad with zero App Store fees.
                     </p>
                   </div>
                 </div>
@@ -1475,7 +1531,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                   </button>
                   <button
                     onClick={() => setActiveDownloadDetail(null)}
-                    className="p-2 sm:p-2.5 rounded-xl border border-line bg-moss text-ink/70 hover:text-ink hover:bg-line transition-all cursor-pointer"
+                    className="p-2 sm:p-2.5 rounded-xl border border-line bg-moss text-muted hover:text-ink hover:bg-line transition-all cursor-pointer"
                     title="Close Guide"
                   >
                     <X size={16} className="sm:w-[18px] sm:h-[18px]" />
@@ -1487,21 +1543,21 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                 <div className="rounded-2xl border border-line bg-moss/60 p-4 sm:p-5 space-y-2.5 sm:space-y-3 relative overflow-hidden">
                   <div className="flex items-center justify-between">
                     <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-pine-700 text-white font-mono text-xs font-black flex items-center justify-center">1</span>
-                    <span className="text-[11px] sm:text-xs font-mono font-bold text-ink/60">Step One</span>
+                    <span className="text-xs sm:text-sm font-mono font-bold text-muted">Step One</span>
                   </div>
                   <div className="font-display text-sm sm:text-base font-bold text-ink">Open in Safari</div>
-                  <p className="text-xs text-ink/75 leading-relaxed">
-                    Open KhataGHAR inside Apple Safari on your iPhone or iPad.
+                  <p className="text-sm text-muted leading-relaxed">
+                    Open GrowLedger inside Apple Safari on your iPhone or iPad.
                   </p>
                 </div>
 
                 <div className="rounded-2xl border border-line bg-moss/60 p-4 sm:p-5 space-y-2.5 sm:space-y-3 relative overflow-hidden">
                   <div className="flex items-center justify-between">
                     <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-pine-700 text-white font-mono text-xs font-black flex items-center justify-center">2</span>
-                    <span className="text-[11px] sm:text-xs font-mono font-bold text-ink/60">Step Two</span>
+                    <span className="text-xs sm:text-sm font-mono font-bold text-muted">Step Two</span>
                   </div>
                   <div className="font-display text-sm sm:text-base font-bold text-ink">Tap the Share Icon</div>
-                  <p className="text-xs text-ink/75 leading-relaxed">
+                  <p className="text-sm text-muted leading-relaxed">
                     Tap the <strong>Share</strong> button at the bottom of Safari (the square icon with an upward arrow <span className="font-bold text-pine-600">📤</span>).
                   </p>
                 </div>
@@ -1509,10 +1565,10 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                 <div className="rounded-2xl border border-line bg-moss/60 p-4 sm:p-5 space-y-2.5 sm:space-y-3 relative overflow-hidden">
                   <div className="flex items-center justify-between">
                     <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-pine-700 text-white font-mono text-xs font-black flex items-center justify-center">3</span>
-                    <span className="text-[11px] sm:text-xs font-mono font-bold text-ink/60">Step Three</span>
+                    <span className="text-xs sm:text-sm font-mono font-bold text-muted">Step Three</span>
                   </div>
                   <div className="font-display text-sm sm:text-base font-bold text-ink">Tap "Add to Home Screen"</div>
-                  <p className="text-xs text-ink/75 leading-relaxed">
+                  <p className="text-sm text-muted leading-relaxed">
                     Scroll down the share sheet, tap <strong>"Add to Home Screen"</strong> (➕), and tap <strong>"Add"</strong> in the top-right corner.
                   </p>
                 </div>
@@ -1545,11 +1601,11 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                       <h3 className="font-display text-lg sm:text-2xl font-black tracking-tight text-ink">
                         Android APK Safety Center
                       </h3>
-                      <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 sm:px-3 py-0.5 text-[10px] sm:text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                      <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 sm:px-3 py-0.5 text-xs sm:text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
                         0/70 Clean Scan
                       </span>
                     </div>
-                    <p className="text-xs sm:text-sm font-medium text-ink/75 mt-1 max-w-3xl leading-relaxed">
+                    <p className="text-sm sm:text-sm font-medium text-muted mt-1 max-w-3xl leading-relaxed">
                       Android displays a generic warning (<em>"File might be harmful"</em>) because this APK is compiled directly outside Google Play. Here is undeniable cryptographic, virus-scan, and zero-telemetry proof:
                     </p>
                   </div>
@@ -1566,7 +1622,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                   </a>
                   <button
                     onClick={() => setActiveDownloadDetail(null)}
-                    className="p-2 sm:p-2.5 rounded-xl border border-line bg-moss text-ink/70 hover:text-ink hover:bg-line transition-all cursor-pointer"
+                    className="p-2 sm:p-2.5 rounded-xl border border-line bg-moss text-muted hover:text-ink hover:bg-line transition-all cursor-pointer"
                     title="Close Proof"
                   >
                     <X size={16} className="sm:w-[18px] sm:h-[18px]" />
@@ -1579,18 +1635,18 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                 {/* Proof 1: VirusTotal */}
                 <div className="rounded-2xl border border-line bg-moss/60 p-4 sm:p-5 space-y-2.5 sm:space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                    <span className="text-xs sm:text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                       <CheckCircle2 size={14} />
                       Antivirus Audit
                     </span>
-                    <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] sm:text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                    <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-xs sm:text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
                       0/70 Clean
                     </span>
                   </div>
                   <div className="font-display text-sm sm:text-base font-bold text-ink">
                     VirusTotal 70+ Security Vendor Verification
                   </div>
-                  <p className="text-xs text-ink/75 leading-relaxed">
+                  <p className="text-sm text-muted leading-relaxed">
                     Every released APK is audited against 70+ industry-leading security engines including <strong>Kaspersky, Bitdefender, Microsoft Defender, Google, Avast, and ESET</strong>. Zero malware, zero adware, zero tracking backdoors.
                   </p>
                   <a
@@ -1607,22 +1663,22 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                 {/* Proof 2: Cryptographic SHA-256 Checksum */}
                 <div className="rounded-2xl border border-line bg-moss/60 p-4 sm:p-5 space-y-2.5 sm:space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-pine-600 dark:text-pine-400 flex items-center gap-1.5">
+                    <span className="text-xs sm:text-xs font-mono font-bold uppercase tracking-wider text-pine-600 dark:text-pine-400 flex items-center gap-1.5">
                       <Fingerprint size={14} />
                       Cryptographic Integrity
                     </span>
-                    <span className="rounded bg-pine-100 dark:bg-pine-950 px-2 py-0.5 text-[10px] sm:text-[11px] font-mono font-bold text-pine-700 dark:text-pine-300">
+                    <span className="rounded bg-pine-100 dark:bg-pine-950 px-2 py-0.5 text-xs sm:text-xs font-mono font-bold text-pine-700 dark:text-pine-300">
                       SHA-256
                     </span>
                   </div>
                   <div className="font-display text-sm sm:text-base font-bold text-ink">
                     Immutable Hash Verification
                   </div>
-                  <p className="text-xs text-ink/75 leading-relaxed">
+                  <p className="text-sm text-muted leading-relaxed">
                     Verify that the APK you downloaded is bit-for-bit identical to the compiled source and has not been intercepted, tampered with, or modified:
                   </p>
-                  <div className="flex items-center justify-between rounded-xl border border-line bg-ground px-2.5 py-1.5 font-mono text-[10px] sm:text-[11px] text-ink/90 overflow-hidden">
-                    <code className="truncate mr-2">sha256sum KhataGHAR-1.0.0.apk</code>
+                  <div className="flex items-center justify-between rounded-xl border border-line bg-ground px-2.5 py-1.5 font-mono text-xs sm:text-xs text-ink/90 overflow-hidden">
+                    <code className="truncate mr-2">sha256sum GrowLedger-1.0.0.apk</code>
                     <button
                       onClick={handleCopySha}
                       className="shrink-0 p-1 text-pine-600 hover:opacity-80 cursor-pointer"
@@ -1636,18 +1692,18 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                 {/* Proof 3: Zero Invasive Permissions */}
                 <div className="rounded-2xl border border-line bg-moss/60 p-4 sm:p-5 space-y-2.5 sm:space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-blue-500 flex items-center gap-1.5">
+                    <span className="text-xs sm:text-xs font-mono font-bold uppercase tracking-wider text-blue-500 flex items-center gap-1.5">
                       <Lock size={14} />
                       Zero Invasive Permissions
                     </span>
-                    <span className="rounded bg-blue-500/15 px-2 py-0.5 text-[10px] sm:text-[11px] font-mono font-bold text-blue-500">
+                    <span className="rounded bg-blue-500/15 px-2 py-0.5 text-xs sm:text-xs font-mono font-bold text-blue-500">
                       Strict Sandbox
                     </span>
                   </div>
                   <div className="font-display text-sm sm:text-base font-bold text-ink">
                     Transparent Android Manifest Audit
                   </div>
-                  <div className="space-y-1.5 text-xs text-ink/75">
+                  <div className="space-y-1.5 text-xs text-muted">
                     <div className="flex items-center gap-2">
                       <span className="text-red-500 font-bold">✕</span>
                       <span><strong>No Camera</strong> or Video inspection</span>
@@ -1666,7 +1722,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                     </div>
                     <div className="flex items-center gap-2 text-emerald-600 font-semibold pt-1 border-t border-line">
                       <CheckCircle2 size={13} />
-                      <span>Only Local Encrypted Storage & Local P2P Wi-Fi Sync</span>
+                      <span>Only Local Encrypted Storage (Zero Cloud)</span>
                     </div>
                   </div>
                 </div>
@@ -1674,19 +1730,19 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                 {/* Proof 4: Zero Outbound Telemetry */}
                 <div className="rounded-2xl border border-line bg-moss/60 p-4 sm:p-5 space-y-2.5 sm:space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-amber-500 flex items-center gap-1.5">
+                    <span className="text-xs sm:text-xs font-mono font-bold uppercase tracking-wider text-amber-500 flex items-center gap-1.5">
                       <Radio size={14} />
                       Zero Telemetry
                     </span>
-                    <span className="rounded bg-amber-500/15 px-2 py-0.5 text-[10px] sm:text-[11px] font-mono font-bold text-amber-600">
+                    <span className="rounded bg-amber-500/15 px-2 py-0.5 text-xs sm:text-xs font-mono font-bold text-amber-600">
                       Network Verified
                     </span>
                   </div>
                   <div className="font-display text-sm sm:text-base font-bold text-ink">
                     Zero Spyware & Zero Tracking Network Proof
                   </div>
-                  <p className="text-xs text-ink/75 leading-relaxed">
-                    KhataGHAR contains zero tracking SDKs, zero advertising networks, and zero analytics pixels. You can verify this independently by monitoring device traffic with Wireshark, Proxyman, or Little Snitch: <strong>zero outbound packets on startup</strong>.
+                  <p className="text-sm text-muted leading-relaxed">
+                    GrowLedger contains zero tracking SDKs, zero advertising networks, and zero analytics pixels. You can verify this independently by monitoring device traffic with Wireshark, Proxyman, or Little Snitch: <strong>zero outbound packets on startup</strong>.
                   </p>
                   <a
                     href="https://github.com/Krrish1411/KhataGHAR"
@@ -1710,7 +1766,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                     </span>
                   </div>
                   <p className="text-xs sm:text-sm text-ink/80 leading-relaxed">
-                    If you prefer not to sideload an APK, you don't have to! You can run KhataGHAR directly inside Chrome, Brave, or Firefox. It runs inside the browser's hardware-isolated sandbox with zero device file access, yet gives you the exact same offline IndexedDB database, sub-5ms boot, and full-screen experience.
+                    If you prefer not to sideload an APK, you don't have to! You can run GrowLedger directly inside Chrome, Brave, or Firefox. It runs inside the browser's hardware-isolated sandbox with zero device file access, yet gives you the exact same offline IndexedDB database, sub-5ms boot, and full-screen experience.
                   </p>
                 </div>
                 <div className="flex items-center gap-2.5 shrink-0 w-full sm:w-auto">
@@ -1740,12 +1796,12 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                     <h3 className="font-display text-base sm:text-lg font-black text-ink">
                       100% Free & Open Source Codebase
                     </h3>
-                    <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                    <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
                       MIT License
                     </span>
                   </div>
                   <p className="text-xs sm:text-sm text-ink/80 leading-relaxed max-w-2xl">
-                    Every line of KhataGHAR is open source and freely verifiable. No hidden telemetry, no tracking analytics, no proprietary telemetry backdoors. You can audit every file, contribute improvements, or fork and self-host.
+                    Every line of GrowLedger is open source and freely verifiable. No hidden telemetry, no tracking analytics, no proprietary telemetry backdoors. You can audit every file, contribute improvements, or fork and self-host.
                   </p>
                 </div>
               </div>
@@ -1764,7 +1820,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                 </a>
               </div>
             </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-ink/70 pt-1 border-t border-emerald-500/20">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-muted pt-1 border-t border-emerald-500/20">
               <span>Source Repository: <a href="https://github.com/Krrish1411/KhataGHAR" target="_blank" rel="noopener noreferrer" className="text-pine-600 dark:text-pine-400 underline font-bold">github.com/Krrish1411/KhataGHAR</a></span>
               <span>·</span>
               <span>Releases & Binaries: <a href="https://github.com/Krrish1411/KhataGHAR/releases" target="_blank" rel="noopener noreferrer" className="text-pine-600 dark:text-pine-400 underline font-bold">github.com/Krrish1411/KhataGHAR/releases</a></span>
@@ -1773,6 +1829,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
         </section>
 
         {/* SECTION 5: The Sovereign Covenant & Independent Funding */}
+        <AssembleBlock direction="up" delayMs={60}>
         <section className="pt-2 sm:pt-4">
           <div className="rounded-3xl border border-line bg-card p-4 sm:p-8 shadow-sm space-y-4 sm:space-y-5">
             <div className="flex items-center gap-2.5 sm:gap-3">
@@ -1783,8 +1840,8 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                 <h3 className="text-lg sm:text-2xl font-black tracking-tight text-ink">
                   The Sovereign Covenant & Independent Funding
                 </h3>
-                <p className="text-xs sm:text-sm font-medium text-ink/70">
-                  How KhataGHAR stays 100% independent without corporate VC funding or selling your financial data
+                <p className="text-sm sm:text-sm font-medium text-muted">
+                  How GrowLedger stays 100% independent without corporate VC funding or selling your financial data
                 </p>
               </div>
             </div>
@@ -1811,29 +1868,22 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
               </div>
             </div>
 
-            {/* P2P Sync Relay & Community Donation Notice */}
-            <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 sm:p-5 text-xs text-ink/80 leading-relaxed space-y-2">
-              <div className="flex items-center gap-2 font-bold text-amber-600 dark:text-amber-400 text-xs sm:text-sm">
-                <span className="text-base font-black leading-none">*</span>
-                <span>P2P Sync Infrastructure & Community Donation Notice</span>
+            {/* Offline & Device Transfer Notice */}
+            <div className="rounded-2xl border border-pine-500/30 bg-pine-soft/40 p-4 sm:p-5 text-xs text-ink/80 leading-relaxed space-y-2">
+              <div className="flex items-center gap-2 font-bold text-pine-text text-xs sm:text-sm">
+                <ShieldCheck size={16} />
+                <span>100% Offline Vaults &amp; Encrypted Backups</span>
               </div>
               <p>
-                Direct device pairing relies on encrypted WebRTC signaling relays. Operating these high-availability signaling relays incurs continuous monthly server hosting costs. We gratefully accept voluntary community donations via{' '}
-                <a
-                  href="https://buymeacoffee.com/Krrish1411"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-amber-600 dark:text-amber-400 font-bold underline hover:opacity-80 transition-opacity"
-                >
-                  Buy Me a Coffee
-                </a>{' '}
-                to keep zero-cloud P2P relays free for all users. If ongoing server and bandwidth costs outpace community donations, automated P2P relay signaling may become an optional Pro tier feature, while manual encrypted vault backups (.khataghar), file export/import, and the core offline engine will remain forever free.
+                GrowLedger stores all data locally with zero external cloud servers. Transferring between devices uses encrypted <code className="font-mono font-bold">.khataghar</code> backup files — keeping your keys strictly on your own devices.
               </p>
             </div>
           </div>
         </section>
+        </AssembleBlock>
 
         {/* SECTION 6: Creator Philosophy & Manifesto */}
+        <AssembleBlock direction="scale" delayMs={80}>
         <section id="philosophy" className="pt-2 sm:pt-4 scroll-mt-24">
           <div className="rounded-3xl border border-line bg-card p-5 sm:p-10 shadow-sm space-y-5 sm:space-y-6 transition-all duration-300 hover:border-pine-500">
             <div className="flex items-center gap-3 sm:gap-4">
@@ -1842,9 +1892,9 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
               </div>
               <div>
                 <h3 className="text-lg sm:text-2xl font-black tracking-tight text-ink font-display">
-                  Why I Built KhataGHAR
+                  Why I Built GrowLedger
                 </h3>
-                <p className="text-xs sm:text-sm font-semibold text-ink/50">
+                <p className="text-sm sm:text-sm font-semibold text-muted">
                   By Krish Patel · Founder & Solo Architect
                 </p>
               </div>
@@ -1855,13 +1905,13 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                 Modern personal finance apps have betrayed their users. What should be simple, private bookkeeping has been transformed into corporate tracking surveillance engines designed to scrape confidential bank SMS, harvest your transaction histories, and sell you high-interest personal loans.
               </p>
               <p>
-                KhataGHAR was born out of an uncompromising conviction: <strong className="text-ink font-bold">your money, your debts, your gold, and your family wealth belong to you alone.</strong>
+                GrowLedger was born out of an uncompromising conviction: <strong className="text-ink font-bold">your money, your debts, your gold, and your family wealth belong to you alone.</strong>
               </p>
               <p>
-                There are no cloud databases. There are no tracking pixels or advertising algorithms. KhataGHAR is 100% open source under the permissive MIT License. Full source code is completely public on GitHub for anyone to audit, fork, or improve. KhataGHAR writes directly to local encrypted storage on your machine. When you synchronize multiple devices, they communicate directly via encrypted peer-to-peer WebRTC sockets over your own local network.
+                There are no cloud databases. There are no tracking pixels or advertising algorithms. GrowLedger is 100% open source under the permissive MIT License. Full source code is completely public on GitHub for anyone to audit, fork, or improve. GrowLedger writes directly to local encrypted storage on your machine, and portable <code className="font-mono font-bold">.khataghar</code> backups let you move safely between your own devices anytime.
               </p>
               <p className="pt-2 text-xs sm:text-base italic text-ink font-semibold border-l-4 border-pine-600 pl-3 sm:pl-4">
-                "KhataGHAR is designed to run for decades without requiring a single remote server to stay online. Thank you for choosing sovereign personal computing."
+                "GrowLedger is designed to run for decades without requiring a single remote server to stay online. Thank you for choosing sovereign personal computing."
               </p>
             </div>
 
@@ -1911,27 +1961,28 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                 onClick={() => setIsCreateOpen(true)}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-pine-700 hover:bg-pine-600 px-6 py-3 sm:py-2.5 text-xs sm:text-sm font-bold text-white shadow-md shadow-pine-900/20 transition-all hover:scale-[1.02] cursor-pointer"
               >
-                <span>Launch KhataGHAR Now</span>
+                <span>Launch GrowLedger Now</span>
                 <ArrowRight size={15} />
               </button>
             </div>
 
           </div>
         </section>
+        </AssembleBlock>
 
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-line bg-card py-6 sm:py-8 text-center text-xs sm:text-sm font-semibold text-ink/70">
+      <footer className="relative z-10 border-t border-line bg-card py-6 sm:py-8 text-center text-xs sm:text-sm font-semibold text-muted">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
-            <span className="font-bold text-ink">KhataGHAR v{APP_VERSION}</span>
+            <span className="font-bold text-ink">GrowLedger v{APP_VERSION}</span>
             <span>·</span>
             <span>Created by <strong className="text-pine-600 dark:text-pine-400 font-bold">Krish Patel</strong></span>
             <span>·</span>
-            <span className="rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 text-[11px] font-bold">100% Open Source (MIT)</span>
+            <span className="rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 text-xs font-bold">100% Open Source (MIT)</span>
           </div>
-          <div className="flex items-center gap-3 text-[11px] sm:text-xs flex-wrap justify-center sm:justify-end">
+          <div className="flex items-center gap-3 text-xs sm:text-xs flex-wrap justify-center sm:justify-end">
             <a href="https://github.com/Krrish1411/KhataGHAR" target="_blank" rel="noopener noreferrer" className="hover:text-pine-600 transition-colors underline font-medium">Source Code (GitHub)</a>
             <span>·</span>
             <a href="https://github.com/Krrish1411/KhataGHAR/releases" target="_blank" rel="noopener noreferrer" className="hover:text-pine-600 transition-colors underline font-medium">Releases</a>
@@ -1974,7 +2025,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                 onClick={() => {
                   if (!isRestoring) setIsRestoreOpen(false);
                 }}
-                className="p-1 rounded-lg text-ink/40 hover:text-ink hover:bg-moss cursor-pointer"
+                className="p-1 rounded-lg text-muted hover:text-ink hover:bg-moss cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2002,11 +2053,11 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                   type="file"
                   accept=".khataghar,.json"
                   onChange={handleRestoreFileSelected}
-                  className="block w-full text-xs text-ink/60 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-moss file:text-ink hover:file:bg-pine-50 cursor-pointer"
+                  className="block w-full text-xs text-muted file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-moss file:text-ink hover:file:bg-pine-50 cursor-pointer"
                   required
                 />
                 {backupFileName && (
-                  <p className="mt-1 text-[11px] text-pine-600 font-semibold flex items-center gap-1">
+                  <p className="mt-1 text-xs text-pine-600 font-semibold flex items-center gap-1">
                     <CheckCircle2 size={12} />
                     <span>Loaded: {backupFileName}</span>
                   </p>
@@ -2022,7 +2073,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                         <div className="space-y-0.5">
                           <div className="font-bold">Unencrypted Snapshot Detected</div>
                           <p className="text-ink/80 leading-relaxed">
-                            KhataGHAR strictly encrypts all financial data at rest with AES-256. Choose a master password to encrypt and protect this restored vault on this device.
+                            GrowLedger strictly encrypts all financial data at rest with AES-256. Choose a master password to encrypt and protect this restored vault on this device.
                           </p>
                         </div>
                       </div>
@@ -2043,7 +2094,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                         <button
                           type="button"
                           onClick={() => setShowRestoreSecret(!showRestoreSecret)}
-                          className="absolute right-3 top-7 text-ink/40 hover:text-ink cursor-pointer"
+                          className="absolute right-3 top-7 text-muted hover:text-ink cursor-pointer"
                           title={showRestoreSecret ? "Hide password" : "Show password"}
                         >
                           {showRestoreSecret ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -2063,7 +2114,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                           required
                         />
                         {confirmBackupSecret && (
-                          <div className="mt-1 text-[11px] flex items-center gap-1">
+                          <div className="mt-1 text-xs flex items-center gap-1">
                             {backupSecret === confirmBackupSecret ? (
                               <span className="text-pine-600 flex items-center gap-1 font-semibold">
                                 <CheckCircle2 className="w-3 h-3" /> Passwords match
@@ -2105,7 +2156,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                         <button
                           type="button"
                           onClick={() => setShowRestoreSecret(!showRestoreSecret)}
-                          className="absolute right-3 top-7 text-ink/40 hover:text-ink cursor-pointer"
+                          className="absolute right-3 top-7 text-muted hover:text-ink cursor-pointer"
                           title={showRestoreSecret ? "Hide password" : "Show password"}
                         >
                           {showRestoreSecret ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -2121,7 +2172,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                   type="button"
                   onClick={() => setIsRestoreOpen(false)}
                   disabled={isRestoring}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold text-ink/60 hover:text-ink hover:bg-moss cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-muted hover:text-ink hover:bg-moss cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -2142,14 +2193,6 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
             </form>
           </div>
         </div>
-      )}
-
-      {/* Direct P2P Device Sync Modal */}
-      {isSyncOpen && (
-        <WelcomeP2PSyncModal
-          isOpen={isSyncOpen}
-          onClose={() => setIsSyncOpen(false)}
-        />
       )}
     </div>
   );

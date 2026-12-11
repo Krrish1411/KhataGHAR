@@ -74,12 +74,12 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         </div>
 
         {error && (
-          <p className="text-[11px] text-rose-500 dark:text-rose-400 font-medium" role="alert" aria-live="polite">
+          <p className="text-xs text-rose-500 dark:text-rose-400 font-medium" role="alert" aria-live="polite">
             {error}
           </p>
         )}
         {helperText && !error && (
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">{helperText}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{helperText}</p>
         )}
       </div>
     );

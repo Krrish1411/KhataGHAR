@@ -37,7 +37,7 @@ function inline(text: string, keyBase: string): ReactNode[] {
         </mark>
       );
     } else if (tok.startsWith('~~')) {
-      out.push(<s key={key} className="line-through text-ink/50">{inline(tok.slice(2, -2), key)}</s>);
+      out.push(<s key={key} className="line-through text-muted">{inline(tok.slice(2, -2), key)}</s>);
     } else if (tok.startsWith('*')) {
       out.push(<em key={key} className="italic text-ink/90">{inline(tok.slice(1, -1), key)}</em>);
     } else if (tok.startsWith('[[') && tok.endsWith(']]')) {
@@ -189,7 +189,7 @@ export function renderMarkdown(src: string): ReactNode {
           items.push(
             <li key={`${k}-${ii++}`} className="flex items-start gap-2.5 text-xs sm:text-sm list-none my-0.5">
               <span
-                className={`inline-flex items-center justify-center w-4 h-4 rounded mt-0.5 shrink-0 border text-[10px] font-bold ${
+                className={`inline-flex items-center justify-center w-4 h-4 rounded mt-0.5 shrink-0 border text-xs font-bold ${
                   isDone
                     ? 'bg-pine-600 border-pine-600 text-white'
                     : 'border-line bg-card text-transparent'
@@ -197,7 +197,7 @@ export function renderMarkdown(src: string): ReactNode {
               >
                 ✓
               </span>
-              <span className={`break-words ${isDone ? 'line-through text-ink/40' : 'text-ink'}`}>
+              <span className={`break-words ${isDone ? 'line-through text-muted' : 'text-ink'}`}>
                 {inline(c[2], `${k}-${ii}`)}
               </span>
             </li>

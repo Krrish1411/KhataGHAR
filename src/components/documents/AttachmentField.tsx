@@ -112,23 +112,23 @@ export const AttachmentField: React.FC<AttachmentFieldProps> = ({
             <Paperclip className="w-3.5 h-3.5 text-pine-600" />
             <span>{label}</span>
             {attachments.length > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full bg-pine-100 dark:bg-pine-900/60 text-pine-700 dark:text-pine-300 font-mono text-[10px] font-bold">
+              <span className="px-1.5 py-0.2 rounded-full bg-pine-100 dark:bg-pine-900/60 text-pine-700 dark:text-pine-300 font-mono text-xs font-bold">
                 {attachments.length}
               </span>
             )}
           </label>
-          {description && <p className="text-[11px] text-ink/45 mt-0.5">{description}</p>}
+          {description && <p className="text-sm text-muted mt-0.5">{description}</p>}
         </div>
 
         {/* Compression Quality Selector Pill */}
-        <div className="flex items-center gap-1.5 self-start sm:self-auto bg-moss p-0.5 rounded-xl border border-line text-[11px]">
+        <div className="flex items-center gap-1.5 self-start sm:self-auto bg-moss p-0.5 rounded-xl border border-line text-xs">
           <button
             type="button"
             onClick={() => setIsUncompressed(false)}
             className={`px-2 py-1 rounded-lg font-semibold flex items-center gap-1 cursor-pointer transition-all ${
               !isUncompressed
                 ? 'bg-card text-pine-700 dark:text-pine-300 shadow-2xs font-bold'
-                : 'text-ink/60 hover:text-ink'
+                : 'text-muted hover:text-ink'
             }`}
             title="Auto-optimizes images to sharp 1080p WebP for fast vault loading"
           >
@@ -141,7 +141,7 @@ export const AttachmentField: React.FC<AttachmentFieldProps> = ({
             className={`px-2 py-1 rounded-lg font-semibold flex items-center gap-1 cursor-pointer transition-all ${
               isUncompressed
                 ? 'bg-card text-amber-700 dark:text-amber-400 shadow-2xs font-bold'
-                : 'text-ink/60 hover:text-ink'
+                : 'text-muted hover:text-ink'
             }`}
             title="Preserves 100% untouched original raw bytes with zero compression"
           >
@@ -206,7 +206,7 @@ export const AttachmentField: React.FC<AttachmentFieldProps> = ({
           </button>
         </div>
 
-        <p className="text-[11px] text-ink/40 mt-1.5">
+        <p className="text-sm text-muted mt-1.5">
           Attach multiple bills, photos, or PDFs • Encrypted at rest in local SQLite / IndexedDB
         </p>
       </div>
@@ -234,21 +234,21 @@ export const AttachmentField: React.FC<AttachmentFieldProps> = ({
                     ) : isImage ? (
                       <ImageIcon className="w-4 h-4 text-pine-600" />
                     ) : (
-                      <FileText className="w-4 h-4 text-ink/50" />
+                      <FileText className="w-4 h-4 text-muted" />
                     )}
                   </div>
 
                   <div className="min-w-0">
                     <p className="text-xs font-semibold text-ink truncate">{item.name}</p>
-                    <div className="flex items-center gap-1.5 text-[10px] text-ink/45 mt-0.5">
+                    <div className="flex items-center gap-1.5 text-xs text-muted mt-0.5">
                       <span>{formatFileSize(item.fileSize)}</span>
                       {item.isExistingHubDoc && (
-                        <span className="px-1 rounded bg-pine-100 dark:bg-pine-900/60 text-pine-700 dark:text-pine-300 font-semibold text-[9px]">
+                        <span className="px-1 rounded bg-pine-100 dark:bg-pine-900/60 text-pine-700 dark:text-pine-300 font-semibold text-xs">
                           From Hub
                         </span>
                       )}
                       {item.isUncompressed && (
-                        <span className="px-1 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 font-mono text-[9px] uppercase font-bold">
+                        <span className="px-1 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 font-mono text-xs uppercase font-bold">
                           RAW
                         </span>
                       )}
@@ -259,7 +259,7 @@ export const AttachmentField: React.FC<AttachmentFieldProps> = ({
                 <button
                   type="button"
                   onClick={() => handleRemove(idx)}
-                  className="p-1 text-ink/40 hover:text-flare-600 rounded-lg cursor-pointer transition-colors shrink-0 ml-1"
+                  className="p-1 text-muted hover:text-flare-600 rounded-lg cursor-pointer transition-colors shrink-0 ml-1"
                   title="Remove attachment"
                 >
                   <X className="w-3.5 h-3.5" />

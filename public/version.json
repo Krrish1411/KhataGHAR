@@ -1,27 +1,26 @@
 {
-  "version": "1.0.0",
-  "tagName": "v1.0.0",
-  "releaseDate": "2026-09-30",
+  "version": "2.0.0",
+  "tagName": "v2.0.0",
+  "releaseDate": "2026-12-11",
   "minRequiredVersion": "1.0.0",
-  "htmlUrl": "https://github.com/Krrish1411/KhataGHAR/releases/tag/v1.0.0",
+  "htmlUrl": "https://github.com/Krrish1411/KhataGHAR/releases/tag/v2.0.0",
   "changelog": [
-    "Official v1.0.0 Production Release: Institutional-grade sovereign wealth operating system.",
-    "Native Google Drive & Explorer Parity: Rubber-band marquee drag selection, keyboard navigation (Arrow keys, Enter, Backspace), and multi-item clipboard engine (Ctrl+X / Ctrl+C / Ctrl+V).",
-    "Persistent Selection & Floating Clipboard Bar: Full-width contextual action bar that never clips on mobile and floating bottom paste pill.",
-    "Linux AppImage & Desktop External Links Fix: External web links and download triggers now open directly in the user's default desktop browser via Electron shell.",
-    "In-App Irreversible Vault Deletion: Safe modal confirmation replacing browser prompt, ensuring reliable vault deletion on desktop AppImage, Android, and web.",
-    "Universal Multi-Attachment Hub: Sovereign AES-256 encrypted documents with split-payload lazy loading, folder organization, and direct entity linkages.",
-    "Double-Entry Ledger Integrity: 1-paisa real-time balance reactivity, custodial asset separation, and automated reconciliation."
+    "GrowLedger v2.0.0 — Count it. Grow it. Complete Calm Money v2/v3 UI overhaul with Pine, Neel, and Gulal palettes in Light & Dark modes.",
+    "Global Floating Quick-Add & Ctrl+K Command Palette: Instant transaction entry, account/ledger search, and one-click route jumping.",
+    "Built-In Standard Basic Calculator + Persistent Financial Calculators: Your amounts and calculation tape stay saved across navigation.",
+    "Auto-Backup on App & Tab Close: Desktop & Android save local snapshots automatically on exit; Browser auto-downloads a .growledger backup before closing the tab.",
+    "High-Contrast Bare-Eye Readability: Tuned dark/light muted typography across Settings, People (Udhar), Welcome, and all views.",
+    "Original Rupee (₹) Icon & Essentials/Pro Lens: Clean brand identity with zero clutter and 100% offline AES-256-GCM encryption."
   ],
   "downloads": {
-    "windows": "https://github.com/Krrish1411/KhataGHAR/releases/download/v1.0.0/KhataGHAR-Windows-Setup-1.0.0.exe",
-    "windowsPortable": "https://github.com/Krrish1411/KhataGHAR/releases/download/v1.0.0/KhataGHAR-Windows-Portable-1.0.0.exe",
-    "linux": "https://github.com/Krrish1411/KhataGHAR/releases/download/v1.0.0/KhataGHAR-Linux-1.0.0-x64.AppImage",
-    "linuxDeb": "https://github.com/Krrish1411/KhataGHAR/releases/download/v1.0.0/KhataGHAR-Linux-1.0.0-x64.deb",
-    "linuxTar": "https://github.com/Krrish1411/KhataGHAR/releases/download/v1.0.0/KhataGHAR-Linux-1.0.0-x64.tar.gz",
-    "mac": "https://github.com/Krrish1411/KhataGHAR/releases/download/v1.0.0/KhataGHAR-macOS-1.0.0-x64.dmg",
-    "macZip": "https://github.com/Krrish1411/KhataGHAR/releases/download/v1.0.0/KhataGHAR-macOS-1.0.0-x64.zip",
-    "android": "https://github.com/Krrish1411/KhataGHAR/releases/download/v1.0.0/KhataGHAR-Android-v1.0.0.apk",
-    "webZip": "https://github.com/Krrish1411/KhataGHAR/releases/download/v1.0.0/khata-ghar-v1.0.0.zip"
+    "windows": "https://github.com/Krrish1411/KhataGHAR/releases/download/v2.0.0/GrowLedger-Windows-Setup-2.0.0.exe",
+    "windowsPortable": "https://github.com/Krrish1411/KhataGHAR/releases/download/v2.0.0/GrowLedger-Windows-Portable-2.0.0.exe",
+    "linux": "https://github.com/Krrish1411/KhataGHAR/releases/download/v2.0.0/GrowLedger-Linux-2.0.0-x64.AppImage",
+    "linuxDeb": "https://github.com/Krrish1411/KhataGHAR/releases/download/v2.0.0/GrowLedger-Linux-2.0.0-x64.deb",
+    "linuxTar": "https://github.com/Krrish1411/KhataGHAR/releases/download/v2.0.0/GrowLedger-Linux-2.0.0-x64.tar.gz",
+    "mac": "https://github.com/Krrish1411/KhataGHAR/releases/download/v2.0.0/GrowLedger-macOS-2.0.0-x64.dmg",
+    "macZip": "https://github.com/Krrish1411/KhataGHAR/releases/download/v2.0.0/GrowLedger-macOS-2.0.0-x64.zip",
+    "android": "https://github.com/Krrish1411/KhataGHAR/releases/download/v2.0.0/GrowLedger-Android-v2.0.0.apk",
+    "webZip": "https://github.com/Krrish1411/KhataGHAR/releases/download/v2.0.0/growledger-v2.0.0.zip"
   }
 }

@@ -264,6 +264,13 @@ export async function fetchRemoteVersionInfo(): Promise<AppVersionInfo> {
  */
 export async function checkDailyUpdate(currentVersion: string = APP_VERSION): Promise<AppVersionInfo | null> {
   try {
+    // Opt-in only: do not make automatic network requests unless user enables background update checks
+    const isOptedIn =
+      typeof window !== 'undefined' && localStorage.getItem('khataghar_auto_update_check') === 'true';
+    if (!isOptedIn) {
+      return null;
+    }
+
     const lastCheckStr = typeof window !== 'undefined' ? localStorage.getItem(LAST_CHECK_KEY) : null;
     const lastCheck = lastCheckStr ? parseInt(lastCheckStr, 10) : 0;
     const now = Date.now();

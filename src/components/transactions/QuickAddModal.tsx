@@ -31,10 +31,16 @@ import {
   Share2,
   Palette,
   CheckCircle2,
+  ChevronDown,
+  Paperclip,
+  StickyNote,
 } from 'lucide-react';
 import { IconRenderer, getCategoryEmoji, suggestCategoryIcon } from '../common/IconRenderer';
 import { CategoryModal } from '../categories/CategoryModal';
 import { AttachmentField, type AttachmentItem } from '../documents/AttachmentField';
+import { StyledDatePicker } from '../common/StyledDatePicker';
+import { StyledSelect } from '../common/StyledSelect';
+import { evaluateBasicMath } from '../../utils/mathEval';
 
 export type TransactionEntryMode = 'expense' | 'income' | 'transfer' | 'invest' | 'redeem' | 'debt_payment' | 'people';
 
@@ -52,6 +58,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
   const {
     activeVault,
     accounts,
+    transactions,
     categories,
     assets,
     liabilities,
@@ -103,6 +110,13 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
   // Paid by Contact State (Someone else paid for my expense directly)
   const [isPaidByContact, setIsPaidByContact] = useState(false);
   const [paidByContactName, setPaidByContactName] = useState('');
+
+  // Progressive disclosure toggles (keeps QuickAdd compact and simple on open)
+  const [showNoteTag, setShowNoteTag] = useState(false);
+  const [showAttachment, setShowAttachment] = useState(false);
+  const [showRecurring, setShowRecurring] = useState(false);
+  const [showPaidByOther, setShowPaidByOther] = useState(false);
+  const [showCategoryDropdown, setShowCategoryDropdown] = useState(false);
 
   // Group Split State (Trip Splitter)
   const [isGroupSplitMode, setIsGroupSplitMode] = useState(false);
@@ -158,14 +172,25 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
     setSaleUnits('');
     setSalePricePerUnit('');
     setDebtSubMode('emi');
+    setShowNoteTag(false);
+    setShowAttachment(false);
+    setShowRecurring(false);
+    setShowPaidByOther(false);
+    setShowCategoryDropdown(false);
 
     if (accounts.length > 0) {
-      setAccountId(accounts[0].id);
-      if (accounts.length > 1) {
-        setToAccountId(accounts[1].id);
-      } else {
-        setToAccountId('');
+      let preferredAccId = accounts[0].id;
+      try {
+        const lastUsed = localStorage.getItem('growledger_last_account_id');
+        if (lastUsed && accounts.some((a) => a.id === lastUsed)) {
+          preferredAccId = lastUsed;
+        }
+      } catch {
+        // ignore
       }
+      setAccountId(preferredAccId);
+      const otherAcc = accounts.find((a) => a.id !== preferredAccId);
+      setToAccountId(otherAcc ? otherAcc.id : '');
     }
     if (assets.length > 0) {
       setSelectedAssetId(assets[0].id);
@@ -186,6 +211,23 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
     if (!q) return cats;
     return cats.filter((c) => c.name.toLowerCase().includes(q));
   }, [cats, categorySearch]);
+
+  // Top 4 most frequently used categories for clean non-overwhelming quick chips
+  const frequentCats = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const tx of transactions) {
+      if (tx.categoryId) {
+        counts.set(tx.categoryId, (counts.get(tx.categoryId) || 0) + 1);
+      }
+    }
+    const sorted = [...cats].sort((a, b) => (counts.get(b.id) || 0) - (counts.get(a.id) || 0));
+    const top4 = sorted.slice(0, 4);
+    if (categoryId && !top4.some((c) => c.id === categoryId)) {
+      const selected = cats.find((c) => c.id === categoryId);
+      if (selected) return [selected, ...top4.slice(0, 3)];
+    }
+    return top4;
+  }, [cats, transactions, categoryId]);
 
   const handleCreateCategory = async (name: string) => {
     const trimmed = name.trim();
@@ -230,6 +272,10 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
     if (clean.endsWith('k')) {
       const num = parseFloat(clean.replace('k', '').trim());
       return isNaN(num) ? NaN : num * 1000;
+    }
+    if (/[+\-*/×÷%()]/.test(clean)) {
+      const mathRes = evaluateBasicMath(clean);
+      if (mathRes !== null && Number.isFinite(mathRes)) return mathRes;
     }
     return parseFloat(clean);
   };
@@ -284,7 +330,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
 
   const handleRemoveSplitRow = (id: string) => {
     if (splits.length <= 2) {
-      alert('A split transaction requires at least 2 portions.');
+      setError('A split transaction requires at least 2 portions.');
       return;
     }
     setSplits((prev) => prev.filter((s) => s.id !== id));
@@ -650,6 +696,13 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
         }
       }
 
+      if (accountId) {
+        try {
+          localStorage.setItem('growledger_last_account_id', accountId);
+        } catch {
+          // ignore
+        }
+      }
       setAttachments([]);
       onClose();
     } catch (err: any) {
@@ -759,14 +812,15 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
             <h3 className="font-display font-bold text-base text-ink leading-tight">
               {modeDetails.title}
             </h3>
-            <p className="text-[11.5px] text-ink/50 font-normal mt-0.5">
+            <p className="text-sm text-muted font-normal mt-0.5">
               {modeDetails.desc}
             </p>
           </div>
         </div>
       }
     >
-      <form onSubmit={handleSubmit} className="space-y-4 max-h-[75vh] overflow-y-auto pr-1 no-scrollbar">
+      <form onSubmit={handleSubmit} className="flex flex-col max-h-[78vh]">
+        <div className="flex-1 min-h-0 overflow-y-auto pr-1 space-y-4 no-scrollbar">
         {error && (
           <div className="p-3 rounded-xl bg-flare-100/70 dark:bg-flare-950/40 border border-flare-500/30 text-flare-700 dark:text-flare-300 text-xs font-semibold">
             {error}
@@ -793,7 +847,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                 className={`flex items-center justify-center gap-1.5 py-2 px-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   isActive
                     ? `${modeDetails.activeTab} ring-2 ring-offset-1 ring-offset-card scale-[1.02] shadow-sm`
-                    : 'text-ink/60 hover:text-ink hover:bg-card/50'
+                    : 'text-muted hover:text-ink hover:bg-card/50'
                 }`}
               >
                 {tab.icon}
@@ -805,9 +859,9 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
 
         {/* 2. Amount Input Hero Box */}
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-ink/50 font-bold uppercase tracking-wider">
+          <div className="flex items-center justify-between text-xs text-muted font-bold uppercase tracking-wider">
             <span>Amount</span>
-            <span className="text-[11px] font-medium text-pine-600 dark:text-pine-400 lowercase">
+            <span className="text-xs font-medium text-pine-600 dark:text-pine-400 lowercase">
               smart format: e.g. 500, 10k, 2.5L
             </span>
           </div>
@@ -845,7 +899,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                 key={chip.label}
                 type="button"
                 onClick={() => handleQuickAddAmount(chip.val)}
-                className="px-2.5 py-1 rounded-lg border border-line bg-moss hover:bg-card text-[11px] font-mono font-bold text-ink/75 hover:text-ink transition-all cursor-pointer active:scale-95"
+                className="px-2.5 py-1 rounded-lg border border-line bg-moss hover:bg-card text-xs font-mono font-bold text-muted hover:text-ink transition-all cursor-pointer active:scale-95"
               >
                 {chip.label}
               </button>
@@ -859,7 +913,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
           <div className="p-3.5 rounded-2xl bg-moss border border-line space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-muted mb-1">
                   <label>From Account</label>
                   <button
                     type="button"
@@ -873,30 +927,30 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                     <span>+ new account</span>
                   </button>
                 </div>
-                <select
+                <StyledSelect
                   value={accountId}
-                  onChange={(e) => {
-                    if (e.target.value === '__new_account__') {
+                  onChange={(val) => {
+                    if (val === '__new_account__') {
                       setAccountModalTarget('from');
                       setIsAccountModalOpen(true);
                     } else {
-                      setAccountId(e.target.value);
+                      setAccountId(val);
                     }
                   }}
-                  className="w-full rounded-xl border border-line bg-card px-3 py-2 text-xs font-semibold text-ink outline-none focus:border-pine-500 cursor-pointer"
-                  required
-                >
-                  {accounts.map((a) => (
-                    <option key={a.id} value={a.id}>
-                      {a.name} ({a.currency} {a.balance.toFixed(2)})
-                    </option>
-                  ))}
-                  <option value="__new_account__">+ Add New Account…</option>
-                </select>
+                  options={[
+                    ...accounts.map((a) => ({
+                      value: a.id,
+                      label: a.name,
+                      sublabel: `${a.currency} ${a.balance.toLocaleString('en-IN')}`,
+                    })),
+                    { value: '__new_account__', label: '+ Add New Account…', isAction: true },
+                  ]}
+                  placeholder="Select source account…"
+                />
               </div>
 
               <div>
-                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-muted mb-1">
                   <label>To Destination Account</label>
                   <button
                     type="button"
@@ -910,29 +964,28 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                     <span>+ new account</span>
                   </button>
                 </div>
-                <select
+                <StyledSelect
                   value={toAccountId}
-                  onChange={(e) => {
-                    if (e.target.value === '__new_account__') {
+                  onChange={(val) => {
+                    if (val === '__new_account__') {
                       setAccountModalTarget('to');
                       setIsAccountModalOpen(true);
                     } else {
-                      setToAccountId(e.target.value);
+                      setToAccountId(val);
                     }
                   }}
-                  className="w-full rounded-xl border border-line bg-card px-3 py-2 text-xs font-semibold text-ink outline-none focus:border-pine-500 cursor-pointer"
-                  required
-                >
-                  <option value="">Select destination…</option>
-                  {accounts
-                    .filter((a) => a.id !== accountId)
-                    .map((a) => (
-                      <option key={a.id} value={a.id}>
-                        {a.name} ({a.currency} {a.balance.toFixed(2)})
-                      </option>
-                    ))}
-                  <option value="__new_account__">+ Add New Account…</option>
-                </select>
+                  options={[
+                    ...accounts
+                      .filter((a) => a.id !== accountId)
+                      .map((a) => ({
+                        value: a.id,
+                        label: a.name,
+                        sublabel: `${a.currency} ${a.balance.toLocaleString('en-IN')}`,
+                      })),
+                    { value: '__new_account__', label: '+ Add New Account…', isAction: true },
+                  ]}
+                  placeholder="Select destination…"
+                />
               </div>
             </div>
           </div>
@@ -953,7 +1006,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                     className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer text-center ${
                       investSubMode === m.id
                         ? `${m.color} ring-2 ring-emerald-400 ring-offset-1 ring-offset-card shadow-sm scale-[1.02]`
-                        : 'text-ink/60 hover:text-ink hover:bg-moss'
+                        : 'text-muted hover:text-ink hover:bg-moss'
                     }`}
                   >
                     {m.label}
@@ -964,7 +1017,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
 
             {/* Asset Selector */}
             <div>
-              <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider mb-1">
+              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider mb-1">
                 <label className={entryMode === 'redeem' || investSubMode === 'sell' ? 'text-flare-700 dark:text-flare-300' : 'text-emerald-800 dark:text-emerald-300'}>
                   {entryMode === 'redeem' || investSubMode === 'sell' ? 'Asset to Redeem / Sell' : 'Target Asset / Mutual Fund / Gold'}
                 </label>
@@ -984,32 +1037,32 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsAssetModalOpen(true)}
-                    className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition-all cursor-pointer shrink-0"
+                    className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all cursor-pointer shrink-0"
                   >
                     <Plus className="w-3 h-3" />
                     Add Asset
                   </button>
                 </div>
               ) : (
-                <select
+                <StyledSelect
                   value={selectedAssetId}
-                  onChange={(e) => {
-                    if (e.target.value === '__new_asset__') {
+                  onChange={(val) => {
+                    if (val === '__new_asset__') {
                       setIsAssetModalOpen(true);
                     } else {
-                      setSelectedAssetId(e.target.value);
+                      setSelectedAssetId(val);
                     }
                   }}
-                  className="w-full rounded-xl border border-line bg-card px-3 py-2 text-xs font-semibold text-ink outline-none focus:border-emerald-500 cursor-pointer"
-                  required
-                >
-                  {assets.map((a) => (
-                    <option key={a.id} value={a.id}>
-                      {a.name} ({a.type.replace('_', ' ')}) — Val: ₹{a.currentValue.toLocaleString('en-IN')}
-                    </option>
-                  ))}
-                  <option value="__new_asset__">+ Add New Asset…</option>
-                </select>
+                  options={[
+                    ...assets.map((a) => ({
+                      value: a.id,
+                      label: a.name,
+                      sublabel: `${a.type.replace(/_/g, ' ')} · Val: ₹${a.currentValue.toLocaleString('en-IN')}`,
+                    })),
+                    { value: '__new_asset__', label: '+ Add New Asset…', isAction: true },
+                  ]}
+                  placeholder="Select asset…"
+                />
               )}
             </div>
 
@@ -1017,7 +1070,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
             {assets.length > 0 && (
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-[10.5px] font-bold uppercase text-ink/50 mb-1">
+                  <label className="block text-xs font-bold uppercase text-muted mb-1">
                     {entryMode === 'redeem' || investSubMode === 'sell' ? 'Units Sold / Redeemed (Optional)' : 'Units / Shares (Optional)'}
                   </label>
                   <input
@@ -1030,7 +1083,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-[10.5px] font-bold uppercase text-ink/50 mb-1">
+                  <label className="block text-xs font-bold uppercase text-muted mb-1">
                     {entryMode === 'redeem' || investSubMode === 'sell' ? 'Sale Price / NAV (Optional)' : 'NAV / Unit Price (Optional)'}
                   </label>
                   <input
@@ -1046,7 +1099,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
             )}
 
             {(entryMode === 'redeem' || investSubMode === 'sell') && (
-              <p className="text-[11px] text-flare-700 dark:text-flare-300 font-semibold">
+              <p className="text-xs text-flare-700 dark:text-flare-300 font-semibold">
                 ⚠️ Total proceeds will be credited to your account. Asset holdings, valuation, and capital gains are auto-updated.
               </p>
             )}
@@ -1068,7 +1121,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                   className={`flex-1 py-1.5 px-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-center ${
                     debtSubMode === m.id
                       ? 'bg-amber-600 text-white ring-2 ring-amber-400 ring-offset-1 ring-offset-card shadow-sm scale-[1.02]'
-                      : 'text-ink/60 hover:text-ink hover:bg-moss'
+                      : 'text-muted hover:text-ink hover:bg-moss'
                   }`}
                 >
                   {m.label}
@@ -1076,7 +1129,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
               ))}
             </div>
 
-            <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
+            <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
               <label>
                 {debtSubMode === 'received'
                   ? 'Loan / Liability Record'
@@ -1100,7 +1153,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsLiabilityModalOpen(true)}
-                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold transition-all cursor-pointer shrink-0"
+                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition-all cursor-pointer shrink-0"
                 >
                   <Plus className="w-3 h-3" />
                   Add Loan
@@ -1108,36 +1161,36 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
               </div>
             ) : (
               <div className="space-y-2">
-                <select
+                <StyledSelect
                   value={selectedLiabilityId}
-                  onChange={(e) => {
-                    if (e.target.value === '__new_liability__') {
+                  onChange={(val) => {
+                    if (val === '__new_liability__') {
                       setIsLiabilityModalOpen(true);
                     } else {
-                      setSelectedLiabilityId(e.target.value);
+                      setSelectedLiabilityId(val);
                     }
                   }}
-                  className="w-full rounded-xl border border-line bg-card px-3 py-2 text-xs font-semibold text-ink outline-none focus:border-amber-500 cursor-pointer"
-                  required
-                >
-                  {liabilities.map((l) => (
-                    <option key={l.id} value={l.id}>
-                      {l.name} ({l.lender}) — Outstanding: ₹{l.outstandingBalance.toLocaleString('en-IN')}{l.emiAmount ? ` [EMI: ₹${l.emiAmount.toLocaleString('en-IN')}]` : ''}
-                    </option>
-                  ))}
-                  <option value="__new_liability__">+ Add New Loan…</option>
-                </select>
+                  options={[
+                    ...liabilities.map((l) => ({
+                      value: l.id,
+                      label: l.name,
+                      sublabel: `${l.lender} · Bal: ₹${l.outstandingBalance.toLocaleString('en-IN')}${l.emiAmount ? ` · EMI: ₹${l.emiAmount.toLocaleString('en-IN')}` : ''}`,
+                    })),
+                    { value: '__new_liability__', label: '+ Add New Loan…', isAction: true },
+                  ]}
+                  placeholder="Select loan / liability…"
+                />
 
                 {selectedLiability && debtSubMode === 'repayment' && (
                   <div className="flex items-center justify-between p-2.5 rounded-xl bg-card border border-line text-xs">
                     <div>
-                      <span className="text-ink/60">Outstanding: </span>
+                      <span className="text-muted">Outstanding: </span>
                       <span className="font-bold text-ink num">₹{selectedLiability.outstandingBalance.toLocaleString('en-IN')}</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => setAmount(String(selectedLiability.outstandingBalance))}
-                      className="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold cursor-pointer transition active:scale-95"
+                      className="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer transition active:scale-95"
                     >
                       Pay Full Balance
                     </button>
@@ -1147,13 +1200,13 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                 {selectedLiability && debtSubMode === 'emi' && selectedLiability.emiAmount && selectedLiability.emiAmount > 0 && (
                   <div className="flex items-center justify-between p-2.5 rounded-xl bg-card border border-line text-xs">
                     <div>
-                      <span className="text-ink/60">Monthly EMI Due: </span>
+                      <span className="text-muted">Monthly EMI Due: </span>
                       <span className="font-bold text-ink num">₹{selectedLiability.emiAmount.toLocaleString('en-IN')}</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => setAmount(String(selectedLiability.emiAmount))}
-                      className="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold cursor-pointer transition active:scale-95"
+                      className="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer transition active:scale-95"
                     >
                       Fill EMI Amount
                     </button>
@@ -1170,12 +1223,12 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
             )}
 
             {debtSubMode === 'received' && (
-              <p className="text-[11px] text-amber-700 dark:text-amber-300 font-semibold">
+              <p className="text-xs text-amber-700 dark:text-amber-300 font-semibold">
                 🏦 This will CREDIT your selected account and INCREASE the loan outstanding balance.
               </p>
             )}
             {debtSubMode === 'repayment' && (
-              <p className="text-[11px] text-amber-700 dark:text-amber-300 font-semibold">
+              <p className="text-xs text-amber-700 dark:text-amber-300 font-semibold">
                 💸 This will DEBIT your selected account and REDUCE the outstanding loan principal immediately.
               </p>
             )}
@@ -1185,7 +1238,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
           <div className="p-3.5 rounded-2xl bg-violet-50/40 dark:bg-violet-950/20 border border-violet-200/60 dark:border-violet-800/50 space-y-3">
             {/* People Type Selector */}
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-violet-800 dark:text-violet-300 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-wider text-violet-800 dark:text-violet-300 mb-1.5">
                 People Record Type
               </label>
               <div className="grid grid-cols-3 gap-1.5 p-1 bg-card rounded-xl border border-line">
@@ -1206,7 +1259,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                       className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer text-center ${
                         isSel
                           ? 'bg-violet-600 text-white shadow-sm ring-2 ring-violet-400 ring-offset-1 ring-offset-card scale-[1.02]'
-                          : 'text-ink/60 hover:text-ink hover:bg-moss'
+                          : 'text-muted hover:text-ink hover:bg-moss'
                       }`}
                     >
                       <div>{pt.label}</div>
@@ -1228,23 +1281,19 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
             </div>
 
             {/* Due Date (Optional) */}
-            <div>
-              <label className="block text-[10.5px] font-bold uppercase tracking-wider text-ink/50 mb-1">
-                Expected Due / Return Date (Optional)
-              </label>
-              <input
-                type="date"
-                value={dueDate}
-                onChange={(e) => setDueDate(e.target.value)}
-                className="w-full rounded-xl border border-line bg-card px-3 py-1.5 text-xs text-ink outline-none focus:border-violet-500"
-              />
-            </div>
+            <StyledDatePicker
+              label="Expected Return Date (Optional)"
+              value={dueDate}
+              onChange={setDueDate}
+              allowClear
+              placeholder="No due date"
+            />
           </div>
         ) : (
           /* Category / Split Selector */
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50">
+              <label className="block text-xs font-bold uppercase tracking-wider text-muted">
                 {isGroupSplitMode ? 'Group / Trip Split (Who Owes What)' : isSplitMode ? 'Category Split Allocations' : 'Category'}
               </label>
 
@@ -1264,10 +1313,10 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                         setGroupMembers([{ id: 'gm_1', contactName: '', amount: String(Math.round((totalNum - half) * 100) / 100) }]);
                       }
                     }}
-                    className={`text-[11.5px] font-semibold flex items-center gap-1.5 px-2.5 py-1 rounded-xl border transition-all cursor-pointer ${
+                    className={`text-xs font-semibold flex items-center gap-1.5 px-2.5 py-1 rounded-xl border transition-all cursor-pointer ${
                       isGroupSplitMode
                         ? 'bg-mari-100 dark:bg-mari-950/60 border-mari-300 dark:border-mari-800 text-mari-800 dark:text-mari-300 shadow-xs'
-                        : 'bg-card border-line text-ink/60 hover:text-ink hover:bg-moss'
+                        : 'bg-card border-line text-muted hover:text-ink hover:bg-moss'
                     }`}
                   >
                     <Users className="w-3.5 h-3.5 text-mari-600" />
@@ -1281,10 +1330,10 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                     handleToggleSplit();
                     if (!isSplitMode) setIsGroupSplitMode(false);
                   }}
-                  className={`text-[11.5px] font-semibold flex items-center gap-1.5 px-2.5 py-1 rounded-xl border transition-all cursor-pointer ${
+                  className={`text-xs font-semibold flex items-center gap-1.5 px-2.5 py-1 rounded-xl border transition-all cursor-pointer ${
                     isSplitMode
                       ? 'bg-pine-100 dark:bg-pine-950/60 border-pine-300 dark:border-pine-800 text-pine-800 dark:text-pine-300 shadow-xs'
-                      : 'bg-card border-line text-ink/60 hover:text-ink hover:bg-moss'
+                      : 'bg-card border-line text-muted hover:text-ink hover:bg-moss'
                   }`}
                 >
                   <Split className="w-3.5 h-3.5 text-pine-600" />
@@ -1297,7 +1346,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
               /* Group / Trip Split Builder */
               <div className="p-3.5 rounded-2xl bg-mari-50/50 dark:bg-mari-950/30 border border-mari-300/40 space-y-3">
                 <div className="flex items-center justify-between text-xs pb-2 border-b border-mari-200/50 dark:border-mari-800/40">
-                  <span className="font-semibold text-ink/70">
+                  <span className="font-semibold text-muted">
                     Total Bill: <b className="text-ink">₹{parseSmartAmount(amount) || 0}</b>
                   </span>
                   {(() => {
@@ -1321,7 +1370,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                     </div>
                     <div>
                       <span className="text-xs font-bold text-ink block">My Personal Share</span>
-                      <span className="text-[10px] text-ink/45">Debited under category</span>
+                      <span className="text-xs text-muted">Debited under category</span>
                     </div>
                   </div>
                   <div className="w-full sm:w-36">
@@ -1370,7 +1419,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                         <button
                           type="button"
                           onClick={() => setGroupMembers((prev) => prev.filter((m) => m.id !== member.id))}
-                          className="p-1.5 text-ink/40 hover:text-flare-600 rounded-lg transition-colors cursor-pointer shrink-0"
+                          className="p-1.5 text-muted hover:text-flare-600 rounded-lg transition-colors cursor-pointer shrink-0"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1418,7 +1467,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
               /* Split Rows Builder */
               <div className="p-3.5 rounded-2xl bg-moss/60 border border-line space-y-3">
                 <div className="flex items-center justify-between text-xs pb-1 border-b border-line">
-                  <span className="font-semibold text-ink/70">
+                  <span className="font-semibold text-muted">
                     Total: <b className="text-ink">₹{parseSmartAmount(amount) || 0}</b>
                   </span>
                   {(() => {
@@ -1476,7 +1525,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                         <button
                           type="button"
                           onClick={() => handleRemoveSplitRow(s.id)}
-                          className="p-1 rounded-lg text-ink/40 hover:text-flare-600 hover:bg-flare-50 transition-colors shrink-0 cursor-pointer"
+                          className="p-1 rounded-lg text-muted hover:text-flare-600 hover:bg-flare-50 transition-colors shrink-0 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1512,7 +1561,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                               );
                             });
                           }}
-                          className="text-[11px] font-semibold text-ink/60 hover:text-pine-600 underline cursor-pointer"
+                          className="text-xs font-semibold text-muted hover:text-pine-600 underline cursor-pointer"
                         >
                           Auto-fill remaining (₹{diff})
                         </button>
@@ -1523,66 +1572,21 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                 </div>
               </div>
             ) : (
-              /* Regular Category Selector with Search & Inline Add */
-              <div className="space-y-2.5">
-                {/* Search / Type to Create input */}
-                <div className="flex items-center gap-2">
-                  <div className="relative flex-1">
-                    <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
-                    <input
-                      type="text"
-                      placeholder="Search or type new category..."
-                      value={categorySearch}
-                      onChange={(e) => setCategorySearch(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' && categorySearch.trim()) {
-                          e.preventDefault();
-                          const existing = cats.find((c) => c.name.toLowerCase() === categorySearch.trim().toLowerCase());
-                          if (existing) {
-                            setCategoryId(existing.id);
-                            setCategorySearch('');
-                          } else {
-                            handleCreateCategory(categorySearch);
-                          }
-                        }
-                      }}
-                      className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-line bg-card text-xs text-ink placeholder:text-ink/35 outline-none focus:border-pine-500"
-                    />
-                  </div>
-
-                  {categorySearch.trim() && !cats.some((c) => c.name.toLowerCase() === categorySearch.trim().toLowerCase()) && (
-                    <button
-                      type="button"
-                      onClick={() => handleCreateCategory(categorySearch)}
-                      className="px-3 py-1.5 rounded-xl bg-pine-700 hover:bg-pine-600 text-white text-xs font-bold flex items-center gap-1 shrink-0 cursor-pointer shadow-xs transition-all active:scale-95"
-                    >
-                      <Plus className="w-3.5 h-3.5" />
-                      <span>Add &quot;{categorySearch.trim()}&quot;</span>
-                    </button>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={() => setIsCategoryModalOpen(true)}
-                    className="p-1.5 px-2.5 rounded-xl border border-line bg-card hover:bg-moss text-pine-700 dark:text-pine-300 flex items-center gap-1 text-xs font-bold shrink-0 cursor-pointer transition-all shadow-2xs"
-                    title="Design custom category with rich icon pack & colors"
-                  >
-                    <Palette className="w-3.5 h-3.5 text-pine-600" />
-                    <span className="hidden sm:inline">+ Custom</span>
-                  </button>
-                </div>
-
-                {/* Category Pills */}
-                <div className="flex flex-wrap gap-2 py-1 max-h-44 overflow-y-auto custom-scrollbar">
-                  {visibleCats.map((c) => (
+              /* Clean 4 Frequent Categories + Searchable Dropdown */
+              <div className="space-y-2 relative">
+                <div className="flex flex-wrap items-center gap-2">
+                  {frequentCats.map((c) => (
                     <button
                       key={c.id}
                       type="button"
-                      onClick={() => setCategoryId(categoryId === c.id ? '' : c.id)}
+                      onClick={() => {
+                        setCategoryId(categoryId === c.id ? '' : c.id);
+                        setShowCategoryDropdown(false);
+                      }}
                       className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all active:scale-95 cursor-pointer ${
                         categoryId === c.id
-                          ? 'bg-pine-700 border-pine-700 text-white font-bold shadow-md ring-2 ring-pine-500 ring-offset-2 ring-offset-card scale-[1.03]'
-                          : 'bg-card border-line text-ink/70 hover:border-pine-300 hover:text-ink hover:bg-moss'
+                          ? 'bg-pine-700 border-pine-700 text-white font-bold shadow-sm'
+                          : 'bg-card border-line text-ink hover:border-pine-300 hover:bg-moss'
                       }`}
                     >
                       <IconRenderer name={c.icon} className="w-3.5 h-3.5 shrink-0" />
@@ -1590,20 +1594,111 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                       {categoryId === c.id && <Check className="w-3 h-3 ml-0.5" />}
                     </button>
                   ))}
-                  {visibleCats.length === 0 && (
-                    <div className="text-xs text-ink/40 py-2">
-                      No category matches &quot;{categorySearch}&quot;. Press &quot;Add&quot; or hit Enter to create it.
-                    </div>
-                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => setShowCategoryDropdown((prev) => !prev)}
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                      showCategoryDropdown
+                        ? 'border-pine-500 bg-pine-soft text-pine-text'
+                        : 'border-line bg-card2 text-muted hover:text-ink'
+                    }`}
+                  >
+                    <span>More ({cats.length})</span>
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showCategoryDropdown ? 'rotate-180' : ''}`} />
+                  </button>
                 </div>
+
+                {showCategoryDropdown && (
+                  <div className="p-3 rounded-2xl border border-line bg-card shadow-lg space-y-2.5 anim-pop">
+                    <div className="flex items-center gap-2">
+                      <div className="relative flex-1">
+                        <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+                        <input
+                          type="text"
+                          autoFocus
+                          placeholder="Search or type new category..."
+                          value={categorySearch}
+                          onChange={(e) => setCategorySearch(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' && categorySearch.trim()) {
+                              e.preventDefault();
+                              const existing = cats.find((c) => c.name.toLowerCase() === categorySearch.trim().toLowerCase());
+                              if (existing) {
+                                setCategoryId(existing.id);
+                                setCategorySearch('');
+                                setShowCategoryDropdown(false);
+                              } else {
+                                handleCreateCategory(categorySearch);
+                                setShowCategoryDropdown(false);
+                              }
+                            }
+                          }}
+                          className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-line bg-card2 text-xs text-ink placeholder:text-muted outline-none focus:border-pine-500"
+                        />
+                      </div>
+
+                      {categorySearch.trim() && !cats.some((c) => c.name.toLowerCase() === categorySearch.trim().toLowerCase()) && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            handleCreateCategory(categorySearch);
+                            setShowCategoryDropdown(false);
+                          }}
+                          className="px-3 py-1.5 rounded-xl bg-pine-700 hover:bg-pine-600 text-white text-xs font-bold flex items-center gap-1 shrink-0 cursor-pointer"
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                          <span>Add</span>
+                        </button>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => setIsCategoryModalOpen(true)}
+                        className="p-1.5 px-2.5 rounded-xl border border-line bg-card2 hover:bg-moss text-pine-text flex items-center gap-1 text-xs font-bold shrink-0 cursor-pointer"
+                        title="Design custom category"
+                      >
+                        <Palette className="w-3.5 h-3.5" />
+                        <span>Custom</span>
+                      </button>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto custom-scrollbar">
+                      {visibleCats.map((c) => (
+                        <button
+                          key={c.id}
+                          type="button"
+                          onClick={() => {
+                            setCategoryId(c.id);
+                            setShowCategoryDropdown(false);
+                            setCategorySearch('');
+                          }}
+                          className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold cursor-pointer ${
+                            categoryId === c.id
+                              ? 'bg-pine-700 border-pine-700 text-white font-bold'
+                              : 'bg-card2 border-line text-ink hover:border-pine/50'
+                          }`}
+                        >
+                          <IconRenderer name={c.icon} className="w-3.5 h-3.5 shrink-0" />
+                          <span>{c.name}</span>
+                        </button>
+                      ))}
+                      {visibleCats.length === 0 && (
+                        <div className="text-xs text-muted py-1.5">
+                          No match. Press Add or Enter to create &quot;{categorySearch}&quot;.
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </div>
         )}
 
-        {/* 4. Directly Paid by Someone Else Toggle (Available in Expense mode when not in group split) */}
-        {entryMode === 'expense' && !isGroupSplitMode && (
-          <div className="p-3.5 rounded-2xl bg-moss/50 border border-line space-y-2.5">
+        {/* 4. Directly Paid by Someone Else (Progressive Expand) */}
+        {entryMode === 'expense' && !isGroupSplitMode && (showPaidByOther || isPaidByContact) && (
+          <div className="p-3.5 rounded-2xl bg-moss/50 border border-line space-y-2.5 anim-pop">
             <div className="flex items-center justify-between">
               <label className="flex items-center gap-2 cursor-pointer select-none">
                 <input
@@ -1618,7 +1713,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                 </span>
               </label>
               {isPaidByContact && (
-                <span className="text-[10px] font-bold uppercase tracking-wider text-mari-700 dark:text-mari-300 bg-mari-100 dark:bg-mari-950/70 px-2 py-0.5 rounded-md">
+                <span className="text-xs font-bold uppercase tracking-wider text-mari-700 dark:text-mari-300 bg-mari-100 dark:bg-mari-950/70 px-2 py-0.5 rounded-md">
                   Zero Bank Debit
                 </span>
               )}
@@ -1633,18 +1728,18 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                   placeholder="Pick or type friend / contact..."
                   required
                 />
-                <p className="text-[11px] text-ink/60 leading-snug">
-                  💡 This logs the expense under your category, but <b>does not debit your bank account</b>. A borrowed payable of this amount will be automatically recorded in your People Ledger for {paidByContactName || 'this contact'}.
+                <p className="text-sm text-muted leading-snug">
+                  💡 Logs the expense without debiting your bank, and records a payable in People Ledger for {paidByContactName || 'this contact'}.
                 </p>
               </div>
             )}
           </div>
         )}
 
-        {/* 5. Account & Date Row */}
+        {/* 5. Account & Styled Date Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+            <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-muted mb-1">
               <label className="flex items-center gap-1">
                 <Wallet className="w-3 h-3 text-pine-600" />
                 <span>
@@ -1667,103 +1762,151 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                 <span>+ new account</span>
               </button>
             </div>
-            <select
+            <StyledSelect
               value={accountId}
-              onChange={(e) => {
-                if (e.target.value === '__new_account__') {
+              onChange={(val) => {
+                if (val === '__new_account__') {
                   setAccountModalTarget('from');
                   setIsAccountModalOpen(true);
                 } else {
-                  setAccountId(e.target.value);
+                  setAccountId(val);
                 }
               }}
-              className="w-full rounded-xl border border-line bg-card px-3 py-2 text-xs font-semibold text-ink outline-none focus:border-pine-500 cursor-pointer"
-              required
-            >
-              {accounts.map((a) => (
-                <option key={a.id} value={a.id}>
-                  {a.name} ({a.currency} {a.balance.toFixed(2)})
-                </option>
-              ))}
-              <option value="__new_account__">+ Add New Account…</option>
-            </select>
-          </div>
-
-          <div>
-            <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
-              <span className="flex items-center gap-1">
-                <Calendar className="w-3 h-3 text-pine-600" /> Date
-              </span>
-              <button
-                type="button"
-                onClick={() => setDate(formatDateISO(new Date()))}
-                className="text-[10px] font-semibold text-pine-600 hover:underline cursor-pointer lowercase"
-              >
-                today
-              </button>
-            </div>
-            <input
-              type="date"
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-              className="w-full rounded-xl border border-line bg-card px-3 py-2 text-xs font-mono font-semibold text-ink outline-none focus:border-pine-500 cursor-pointer"
-              required
-            />
-          </div>
-        </div>
-
-        {/* 5. Note & Tags Row - Balanced on PC */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
-              Note (Optional)
-            </label>
-            <input
-              type="text"
-              placeholder={
-                entryMode === 'invest'
-                  ? 'e.g. Monthly SIP installment, Stock purchase…'
-                  : entryMode === 'debt_payment'
-                  ? 'e.g. Monthly Home Loan EMI, Principal prepayment…'
-                  : entryMode === 'expense'
-                  ? 'e.g. Swiggy dinner, Metro recharge, Groceries…'
-                  : entryMode === 'income'
-                  ? 'e.g. TCS Salary, Freelance project…'
-                  : 'e.g. Wallet top-up via UPI…'
-              }
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              className="w-full rounded-xl border border-line bg-card px-3.5 py-2 text-xs text-ink placeholder:text-ink/30 outline-none focus:border-pine-500 focus:ring-2 focus:ring-pine-500/20"
+              options={[
+                ...accounts.map((a) => ({
+                  value: a.id,
+                  label: a.name,
+                  sublabel: `${a.currency} ${a.balance.toLocaleString('en-IN')}`,
+                })),
+                { value: '__new_account__', label: '+ Add New Account…', isAction: true },
+              ]}
+              placeholder="Select account…"
             />
           </div>
 
-          <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1 flex items-center gap-1">
-              <Tag className="w-3 h-3 text-pine-600" />
-              <span>Tags (optional)</span>
-            </label>
-            <input
-              type="text"
-              placeholder="#personal, #tax, #travel, #work…"
-              value={tagInput}
-              onChange={(e) => setTagInput(e.target.value)}
-              className="w-full rounded-xl border border-line bg-card px-3.5 py-2 text-xs text-ink placeholder:text-ink/30 outline-none focus:border-pine-500 focus:ring-2 focus:ring-pine-500/20"
-            />
-          </div>
-        </div>
-
-        {/* Receipts & Document Attachments */}
-        <div className="pt-2 border-t border-line/60">
-          <AttachmentField
-            attachments={attachments}
-            onChange={setAttachments}
-            entityType="transaction"
+          <StyledDatePicker
+            label="Date"
+            value={date}
+            onChange={setDate}
           />
         </div>
 
-        {/* 6. Recurring Options */}
-        <div className="pt-2 border-t border-line">
-          <div className="flex items-center justify-between p-2.5 rounded-xl bg-moss border border-line">
+        {/* Progressive Optional Toggle Pills (keeps QuickAdd simple & uncluttered) */}
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <button
+            type="button"
+            onClick={() => setShowNoteTag((v) => !v)}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+              showNoteTag || note || tagInput
+                ? 'border-pine/50 bg-pine-soft text-pine-text'
+                : 'border-line bg-card2 text-muted hover:text-ink'
+            }`}
+          >
+            <StickyNote className="w-3.5 h-3.5" />
+            <span>{showNoteTag ? 'Hide Note & Tag' : '+ Note / Tag'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowAttachment((v) => !v)}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+              showAttachment || attachments.length > 0
+                ? 'border-pine/50 bg-pine-soft text-pine-text'
+                : 'border-line bg-card2 text-muted hover:text-ink'
+            }`}
+          >
+            <Paperclip className="w-3.5 h-3.5" />
+            <span>{attachments.length > 0 ? `Receipts (${attachments.length})` : '+ Attachment'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowRecurring((v) => !v)}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+              showRecurring || isRecurring
+                ? 'border-pine/50 bg-pine-soft text-pine-text'
+                : 'border-line bg-card2 text-muted hover:text-ink'
+            }`}
+          >
+            <Repeat className="w-3.5 h-3.5" />
+            <span>{isRecurring ? 'Recurring On' : '+ Repeat'}</span>
+          </button>
+
+          {entryMode === 'expense' && !isGroupSplitMode && (
+            <button
+              type="button"
+              onClick={() => {
+                setShowPaidByOther((v) => !v);
+                if (!showPaidByOther && !isPaidByContact) setIsPaidByContact(true);
+              }}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                showPaidByOther || isPaidByContact
+                  ? 'border-mari/50 bg-mari-soft text-mari-text'
+                  : 'border-line bg-card2 text-muted hover:text-ink'
+              }`}
+            >
+              <Users className="w-3.5 h-3.5" />
+              <span>+ Paid by someone else</span>
+            </button>
+          )}
+        </div>
+
+        {/* Collapsible Note & Tags Row */}
+        {(showNoteTag || note || tagInput) && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-2xl bg-card2/60 border border-line anim-pop">
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
+                Note (Optional)
+              </label>
+              <input
+                type="text"
+                placeholder={
+                  entryMode === 'invest'
+                    ? 'e.g. Monthly SIP installment, Stock purchase…'
+                    : entryMode === 'debt_payment'
+                    ? 'e.g. Monthly Home Loan EMI, Principal prepayment…'
+                    : entryMode === 'expense'
+                    ? 'e.g. Swiggy dinner, Metro recharge, Groceries…'
+                    : entryMode === 'income'
+                    ? 'e.g. Salary, Freelance project…'
+                    : 'e.g. Wallet top-up via UPI…'
+                }
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                className="w-full rounded-xl border border-line bg-card px-3.5 py-2 text-xs text-ink placeholder:text-muted outline-none focus:border-pine-500"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-1 flex items-center gap-1">
+                <Tag className="w-3 h-3 text-pine-600" />
+                <span>Tags (optional)</span>
+              </label>
+              <input
+                type="text"
+                placeholder="#personal, #tax, #travel…"
+                value={tagInput}
+                onChange={(e) => setTagInput(e.target.value)}
+                className="w-full rounded-xl border border-line bg-card px-3.5 py-2 text-xs text-ink placeholder:text-muted outline-none focus:border-pine-500"
+              />
+            </div>
+          </div>
+        )}
+
+        {/* Collapsible Receipts & Document Attachments */}
+        {(showAttachment || attachments.length > 0) && (
+          <div className="p-3 rounded-2xl bg-card2/60 border border-line anim-pop">
+            <AttachmentField
+              attachments={attachments}
+              onChange={setAttachments}
+              entityType="transaction"
+            />
+          </div>
+        )}
+
+        {/* Collapsible Recurring Options */}
+        {(showRecurring || isRecurring) && (
+          <div className="flex items-center justify-between p-3 rounded-2xl bg-card2/60 border border-line anim-pop">
             <label className="flex items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
@@ -1789,10 +1932,12 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
               </select>
             )}
           </div>
+        )}
+
         </div>
 
-        {/* Footer Actions */}
-        <div className="pt-3 border-t border-line flex items-center justify-end gap-2.5">
+        {/* Sticky Footer Actions (Always Visible) */}
+        <div className="shrink-0 pt-3 mt-3 border-t border-line bg-card flex items-center justify-end gap-2.5">
           <button
             type="button"
             onClick={onClose}

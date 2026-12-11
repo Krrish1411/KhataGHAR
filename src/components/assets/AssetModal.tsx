@@ -6,8 +6,9 @@ import { Button } from '../common/Button';
 import { useVault } from '../../context/VaultContext';
 import { formatDateISO } from '../../utils/dates';
 import type { Asset, AssetType, CurrencyCode } from '../../types';
-import { Landmark, Coins, RefreshCw } from 'lucide-react';
+import { Landmark, Coins, RefreshCw, Paperclip, StickyNote } from 'lucide-react';
 import { AttachmentField, type AttachmentItem } from '../documents/AttachmentField';
+import { StyledDatePicker } from '../common/StyledDatePicker';
 
 interface AssetModalProps {
   isOpen: boolean;
@@ -67,6 +68,8 @@ export const AssetModal: React.FC<AssetModalProps> = ({
   const [premiumAmount, setPremiumAmount] = useState(assetToEdit?.premiumAmount ? String(assetToEdit.premiumAmount) : '');
   const [maturityDate, setMaturityDate] = useState(assetToEdit?.maturityDate || '');
   const [notes, setNotes] = useState(assetToEdit?.notes || '');
+  const [showNotes, setShowNotes] = useState(Boolean(assetToEdit?.notes));
+  const [showAttachments, setShowAttachments] = useState(false);
   const [linkToBank, setLinkToBank] = useState(false);
   const [bankAccountId, setBankAccountId] = useState(accounts[0]?.id || '');
   const [attachments, setAttachments] = useState<AttachmentItem[]>(() => {
@@ -352,7 +355,8 @@ export const AssetModal: React.FC<AssetModalProps> = ({
       description="Track stocks, mutual funds, gold, SIPs, properties, EPF/PPF, and insurance with unit economics"
       maxWidth="md"
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="flex flex-col max-h-[80vh]">
+        <div className="flex-1 min-h-0 overflow-y-auto pr-1 space-y-4 no-scrollbar">
         {error && (
           <div className="p-3 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs rounded-xl">
             {error}
@@ -411,7 +415,7 @@ export const AssetModal: React.FC<AssetModalProps> = ({
               </span>
               {gainLossPreview && (
                 <span
-                  className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-md ${
+                  className={`text-xs font-mono font-bold px-2 py-0.5 rounded-md ${
                     gainLossPreview.gain >= 0
                       ? 'text-pine-700 dark:text-pine-300 bg-pine-500/10 border border-pine-500/20'
                       : 'text-flare-600 dark:text-flare-400 bg-flare-500/10 border border-flare-500/20'
@@ -482,19 +486,19 @@ export const AssetModal: React.FC<AssetModalProps> = ({
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <Input
-            type="date"
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <StyledDatePicker
             label="Purchase / Acquisition Date"
             value={purchaseDate}
-            onChange={(e) => setPurchaseDate(e.target.value)}
+            onChange={setPurchaseDate}
           />
 
-          <Input
-            type="date"
+          <StyledDatePicker
             label="Maturity Date (Optional)"
             value={maturityDate}
-            onChange={(e) => setMaturityDate(e.target.value)}
+            onChange={setMaturityDate}
+            allowClear
+            placeholder="No maturity date"
           />
         </div>
 
@@ -507,7 +511,7 @@ export const AssetModal: React.FC<AssetModalProps> = ({
                   <RefreshCw className="w-3.5 h-3.5 text-pine-600" />
                   <span>Recurring SIP Mandate</span>
                 </span>
-                <span className="block text-[11px] text-ink/50 mt-0.5">
+                <span className="block text-xs text-muted mt-0.5">
                   Track recurring monthly SIP deductions for mutual funds or stocks
                 </span>
               </div>
@@ -556,12 +560,13 @@ export const AssetModal: React.FC<AssetModalProps> = ({
 
         {/* Insurance-specific fields */}
         {type === 'insurance' && (
-          <div className="grid grid-cols-2 gap-3 p-3 bg-slate-50 dark:bg-navy-800 rounded-xl border border-slate-200 dark:border-navy-700">
-            <Input
-              type="date"
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-card2 rounded-xl border border-line">
+            <StyledDatePicker
               label="Next Premium Due Date"
               value={premiumDueDate}
-              onChange={(e) => setPremiumDueDate(e.target.value)}
+              onChange={setPremiumDueDate}
+              allowClear
+              placeholder="Select due date"
             />
             <Input
               type="number"
@@ -575,12 +580,45 @@ export const AssetModal: React.FC<AssetModalProps> = ({
           </div>
         )}
 
-        <Input
-          label="Notes / Folio / Demat / Details"
-          placeholder="e.g. Folio 12345678, Zerodha Demat, Plot 42"
-          value={notes}
-          onChange={(e) => setNotes(e.target.value)}
-        />
+        {/* Progressive Optional Pills (Notes & Documents) */}
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <button
+            type="button"
+            onClick={() => setShowNotes((v) => !v)}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+              showNotes || notes
+                ? 'border-pine/50 bg-pine-soft text-pine-text'
+                : 'border-line bg-card2 text-muted hover:text-ink'
+            }`}
+          >
+            <StickyNote className="w-3.5 h-3.5" />
+            <span>{showNotes ? 'Hide Notes' : '+ Add Notes / Folio'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowAttachments((v) => !v)}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+              showAttachments || attachments.length > 0
+                ? 'border-pine/50 bg-pine-soft text-pine-text'
+                : 'border-line bg-card2 text-muted hover:text-ink'
+            }`}
+          >
+            <Paperclip className="w-3.5 h-3.5" />
+            <span>{attachments.length > 0 ? `Documents (${attachments.length})` : '+ Attach Deed / Invoice'}</span>
+          </button>
+        </div>
+
+        {(showNotes || notes) && (
+          <div className="anim-pop">
+            <Input
+              label="Notes / Folio / Demat / Details"
+              placeholder="e.g. Folio 12345678, Zerodha Demat, Plot 42"
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+            />
+          </div>
+        )}
 
         {/* Bank Deduction Toggle for New Assets */}
         {!assetToEdit && (
@@ -590,7 +628,7 @@ export const AssetModal: React.FC<AssetModalProps> = ({
                 <span className="block text-xs font-bold text-ink">
                   Bank Account Deduction
                 </span>
-                <span className="block text-[11px] text-ink/50 mt-0.5">
+                <span className="block text-xs text-muted mt-0.5">
                   {linkToBank
                     ? 'Deducts purchase price from your bank account ledger'
                     : 'Pre-existing holding — does not affect bank balance (Recommended for past assets)'}
@@ -628,18 +666,21 @@ export const AssetModal: React.FC<AssetModalProps> = ({
           </div>
         )}
 
-        {/* Deeds, Valuations & Warranty Documents */}
-        <div className="pt-2 border-t border-line/60">
-          <AttachmentField
-            label="Deeds, Valuations & Documents"
-            description="Attach purchase invoices, gold certificates, vehicle RC, or policy bonds"
-            attachments={attachments}
-            onChange={setAttachments}
-            entityType="asset"
-          />
+        {/* Deeds, Valuations & Warranty Documents (Collapsible) */}
+        {(showAttachments || attachments.length > 0) && (
+          <div className="pt-2 border-t border-line/60 anim-pop">
+            <AttachmentField
+              label="Deeds, Valuations & Documents"
+              description="Attach purchase invoices, gold certificates, vehicle RC, or policy bonds"
+              attachments={attachments}
+              onChange={setAttachments}
+              entityType="asset"
+            />
+          </div>
+        )}
         </div>
 
-        <div className="flex items-center justify-end gap-2 pt-2">
+        <div className="shrink-0 flex items-center justify-end gap-2 pt-3 mt-3 border-t border-line bg-card">
           <Button type="button" variant="ghost" onClick={onClose}>
             Cancel
           </Button>

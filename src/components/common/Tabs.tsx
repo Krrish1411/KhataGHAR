@@ -36,7 +36,7 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, activeTab, onChange, className
             {tab.count !== undefined && (
               <span
                 className={cn(
-                  'text-[10px] px-1.5 py-0.2 rounded-full',
+                  'text-xs px-1.5 py-0.2 rounded-full',
                   isActive
                     ? 'bg-brand-100 dark:bg-brand-950/80 text-brand-700 dark:text-brand-300'
                     : 'bg-slate-200 dark:bg-navy-800 text-slate-600 dark:text-slate-400'

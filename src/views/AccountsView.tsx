@@ -244,7 +244,7 @@ export const AccountsView: React.FC = () => {
       {/* Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <Surface className="p-4 sm:p-5">
-          <span className="text-xs font-semibold text-ink/50 uppercase tracking-wider block">
+          <span className="text-xs font-semibold text-muted uppercase tracking-wider block">
             Gross Liquid Balance
           </span>
           <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink mt-1 tabular-nums font-mono">
@@ -255,7 +255,7 @@ export const AccountsView: React.FC = () => {
               isPrivacyMode={isPrivacyMode}
             />
           </div>
-          <span className="text-[11px] text-ink/40 mt-1 block">
+          <span className="text-xs text-muted mt-1 block">
             {accounts.length} active enclaves registered
           </span>
         </Surface>
@@ -272,7 +272,7 @@ export const AccountsView: React.FC = () => {
               isPrivacyMode={isPrivacyMode}
             />
           </div>
-          <span className="text-[11px] text-skyx-600/70 dark:text-skyx-400/70 mt-1 block">
+          <span className="text-xs text-skyx-600/70 dark:text-skyx-400/70 mt-1 block">
             Custodial funds in your accounts
           </span>
         </Surface>
@@ -289,7 +289,7 @@ export const AccountsView: React.FC = () => {
               isPrivacyMode={isPrivacyMode}
             />
           </div>
-          <span className="text-[11px] text-pine-700/60 dark:text-pine-400/60 mt-1 block">
+          <span className="text-xs text-pine-700/60 dark:text-pine-400/60 mt-1 block">
             Your true spendable liquidity
           </span>
         </Surface>
@@ -311,7 +311,7 @@ export const AccountsView: React.FC = () => {
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 selectedTypeFilter === tab.id
                   ? 'bg-card text-ink font-bold shadow-xs border border-line'
-                  : 'text-ink/60 hover:text-ink'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               {tab.label}
@@ -331,7 +331,7 @@ export const AccountsView: React.FC = () => {
               className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 selectedTagFilter === tagTab.id
                   ? 'bg-card text-ink font-bold shadow-xs border border-line'
-                  : 'text-ink/60 hover:text-ink'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               {tagTab.label}
@@ -342,11 +342,11 @@ export const AccountsView: React.FC = () => {
 
       {/* Accounts Grid */}
       {filteredAccounts.length === 0 ? (
-        <Card className="text-center py-12 text-ink/50 text-xs space-y-3">
+        <Card className="text-center py-12 text-muted text-xs space-y-3">
           <Wallet className="w-10 h-10 mx-auto text-pine-600/40" />
           <div>
             <p className="font-bold text-ink text-sm">No accounts found</p>
-            <p className="text-[11px] text-ink/50 mt-0.5">Create your first bank account, cash reserve, or credit card to get started.</p>
+            <p className="text-sm text-muted mt-0.5">Create your first bank account, cash reserve, or credit card to get started.</p>
           </div>
           <div className="flex items-center justify-center gap-2 pt-2">
             <Button
@@ -387,7 +387,7 @@ export const AccountsView: React.FC = () => {
                         <h2 className="text-sm font-bold font-display text-ink truncate">
                           {account.name}
                         </h2>
-                        <div className="flex items-center gap-1.5 text-[11px] text-ink/50">
+                        <div className="flex items-center gap-1.5 text-xs text-muted">
                           {account.institutionName && <span className="truncate">{account.institutionName}</span>}
                           {account.accountNumberLast4 && (
                             <span>• **{account.accountNumberLast4}</span>
@@ -405,7 +405,7 @@ export const AccountsView: React.FC = () => {
                         title={account.isVisibleOnDashboard ? 'Visible on dashboard' : 'Hidden on dashboard'}
                         className={`p-1.5 rounded-lg cursor-pointer transition-colors ${
                           account.isVisibleOnDashboard
-                            ? 'text-ink/40 hover:text-ink'
+                            ? 'text-muted hover:text-ink'
                             : 'text-mari-600 bg-mari-100/50'
                         }`}
                         aria-label="Toggle Dashboard Visibility"
@@ -421,7 +421,7 @@ export const AccountsView: React.FC = () => {
                           e.stopPropagation();
                           handleEdit(account);
                         }}
-                        className="p-1.5 rounded-lg text-ink/40 hover:text-ink transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg text-muted hover:text-ink transition-colors cursor-pointer"
                         title="Edit Account"
                         aria-label="Edit Account"
                       >
@@ -432,7 +432,7 @@ export const AccountsView: React.FC = () => {
                           e.stopPropagation();
                           handleDelete(account.id, account.name);
                         }}
-                        className="p-1.5 rounded-lg text-ink/40 hover:text-flare-600 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg text-muted hover:text-flare-600 transition-colors cursor-pointer"
                         title="Delete Account"
                         aria-label="Delete Account"
                       >
@@ -444,7 +444,7 @@ export const AccountsView: React.FC = () => {
                   {/* Balance Display + Micro-Sparkline */}
                   <div className="pt-2 flex items-end justify-between gap-3">
                     <div>
-                      <span className="text-[10px] text-ink/45 font-bold uppercase tracking-wider block">
+                      <span className="text-xs text-muted font-bold uppercase tracking-wider block">
                         Total Balance
                       </span>
                       <div
@@ -459,13 +459,13 @@ export const AccountsView: React.FC = () => {
                           isPrivacyMode={isPrivacyMode}
                         />
                       </div>
-                      <div className="flex items-center gap-1.5 text-[10.5px] text-ink/45 mt-1">
+                      <div className="flex items-center gap-1.5 text-xs text-muted mt-1">
                         <span>Opening:</span>
-                        <span className="font-mono font-semibold text-ink/70">
+                        <span className="font-mono font-semibold text-muted">
                           {formatCurrency(account.initialBalance ?? 0, account.currency, numberFormat, isPrivacyMode)}
                         </span>
                         {account.balanceAsOfDate && (
-                          <span className="text-[10px] text-ink/40">
+                          <span className="text-xs text-muted">
                             • as of {formatReadableDate(account.balanceAsOfDate)}
                           </span>
                         )}
@@ -486,7 +486,7 @@ export const AccountsView: React.FC = () => {
                   {/* Custodial Holding Pill if holding money for someone */}
                   {heldAmount > 0 && (
                     <div className="mt-2.5 p-2.5 rounded-xl bg-mari-100/70 dark:bg-mari-950/40 border border-mari-400/35 text-xs space-y-2">
-                      <div className="flex items-center justify-between font-semibold text-mari-700 dark:text-mari-300 text-[11px]">
+                      <div className="flex items-center justify-between font-semibold text-mari-700 dark:text-mari-300 text-xs">
                         <span className="flex items-center gap-1">
                           <ShieldAlert className="w-3 h-3" />
                           Holding for Others:
@@ -500,7 +500,7 @@ export const AccountsView: React.FC = () => {
                           />
                         </span>
                       </div>
-                      <div className="flex items-center justify-between text-[10px] text-ink/50 pt-1 border-t border-mari-400/20">
+                      <div className="flex items-center justify-between text-xs text-muted pt-1 border-t border-mari-400/20">
                         <span>Your Unencumbered Portion:</span>
                         <span className={`font-mono font-bold tabular-nums num ${ownFunds < 0 ? 'text-flare-600' : 'text-ink'}`}>
                           <AnimatedNumber
@@ -518,7 +518,7 @@ export const AccountsView: React.FC = () => {
                           e.stopPropagation();
                           setRelocateSourceAccount(account);
                         }}
-                        className="w-full py-1 px-2 rounded-lg bg-white/70 dark:bg-navy-900/70 hover:bg-white dark:hover:bg-navy-900 text-[10.5px] font-bold text-mari-700 dark:text-mari-300 border border-mari-300/40 dark:border-mari-700/40 flex items-center justify-center gap-1 cursor-pointer transition-all shadow-2xs"
+                        className="w-full py-1 px-2 rounded-lg bg-white/70 dark:bg-navy-900/70 hover:bg-white dark:hover:bg-navy-900 text-xs font-bold text-mari-700 dark:text-mari-300 border border-mari-300/40 dark:border-mari-700/40 flex items-center justify-center gap-1 cursor-pointer transition-all shadow-2xs"
                       >
                         <ArrowRightLeft className="w-3 h-3" />
                         <span>Move Holding to Another Account / Asset</span>
@@ -532,7 +532,7 @@ export const AccountsView: React.FC = () => {
                   <Badge tone={account.tag === 'household' ? 'sky' : 'gray'} size="xs">
                     {account.tag === 'household' ? 'Household' : 'Personal'}
                   </Badge>
-                  <span className="text-[11px] text-ink/50 font-medium capitalize">
+                  <span className="text-xs text-muted font-medium capitalize">
                     {account.type.replace('_', ' ')}
                   </span>
                 </div>

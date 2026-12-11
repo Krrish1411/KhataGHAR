@@ -826,7 +826,7 @@ export const ImportView: React.FC = () => {
           <h1 className="font-display font-extrabold text-[22px] sm:text-[24px] tracking-tight text-ink">
             Import Bank Statements & SMS
           </h1>
-          <p className="text-xs text-ink/50 mt-0.5">
+          <p className="text-sm text-muted mt-0.5">
             Ingest raw bank statement CSVs and pasted Indian UPI transactional SMS alerts in 100% offline memory
           </p>
         </div>
@@ -853,7 +853,7 @@ export const ImportView: React.FC = () => {
                   {lastImportBatch.count} entries
                 </Badge>
               </div>
-              <p className="text-[11px] text-ink/60 mt-0.5">
+              <p className="text-sm text-muted mt-0.5">
                 Imported for <span className="font-semibold text-ink">{lastImportBatch.accountName}</span> on{' '}
                 {new Date(lastImportBatch.timestamp).toLocaleDateString()} at{' '}
                 {new Date(lastImportBatch.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.
@@ -882,7 +882,7 @@ export const ImportView: React.FC = () => {
           className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
             activeTab === 'statement'
               ? 'bg-card text-ink font-bold shadow-xs border border-line'
-              : 'text-ink/60 hover:text-ink'
+              : 'text-muted hover:text-ink'
           }`}
         >
           Bank CSV Statement
@@ -893,7 +893,7 @@ export const ImportView: React.FC = () => {
           className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
             activeTab === 'sms'
               ? 'bg-card text-ink font-bold shadow-xs border border-line'
-              : 'text-ink/60 hover:text-ink'
+              : 'text-muted hover:text-ink'
           }`}
         >
           UPI SMS Parser
@@ -912,7 +912,7 @@ export const ImportView: React.FC = () => {
                   <span className="font-display font-bold text-sm text-ink">
                     Select Bank Statement CSV
                   </span>
-                  <span className="text-xs text-ink/50 mt-1">
+                  <span className="text-xs text-muted mt-1">
                     Drag and drop or click to browse CSV from your device
                   </span>
                   <input
@@ -922,20 +922,20 @@ export const ImportView: React.FC = () => {
                     className="hidden"
                   />
                   <div className="mt-3">
-                    <span className="text-[11px] text-ink/45">
+                    <span className="text-xs text-muted">
                       Supports SBI, HDFC, ICICI, Axis, Kotak, Navnirman Co-op & any bank CSV
                     </span>
                   </div>
                 </label>
               </div>
 
-              <div className="text-left bg-moss/70 p-4 rounded-2xl text-xs text-ink/65 space-y-1 max-w-xl mx-auto border border-line">
+              <div className="text-left bg-moss/70 p-4 rounded-2xl text-xs text-muted space-y-1 max-w-xl mx-auto border border-line">
                 <div className="flex items-center gap-1.5 font-bold text-ink">
                   <ShieldCheck className="w-4 h-4 text-pine-600" />
                   <span>Zero-Cloud Processing Guarantee</span>
                 </div>
                 <p className="leading-relaxed">
-                  Khata Ghar processes and maps your CSV rows purely in your browser's local memory. No data ever leaves your device.
+                  GrowLedger processes and maps your CSV rows purely in your browser's local memory. No data ever leaves your device.
                 </p>
               </div>
             </div>
@@ -949,7 +949,7 @@ export const ImportView: React.FC = () => {
                   <h3 className="font-display font-bold text-sm text-ink">
                     Map Columns: {csvFileName}
                   </h3>
-                  <p className="text-xs text-ink/50 mt-0.5">
+                  <p className="text-sm text-muted mt-0.5">
                     Confirm header row and columns matching Date, Particulars, Debit, and Credit.
                   </p>
                 </div>
@@ -976,7 +976,7 @@ export const ImportView: React.FC = () => {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-ink/60 font-medium whitespace-nowrap">Header Row:</span>
+                  <span className="text-muted font-medium whitespace-nowrap">Header Row:</span>
                   <select
                     value={headerRowIndex}
                     onChange={(e) => {
@@ -1067,7 +1067,7 @@ export const ImportView: React.FC = () => {
                   }))}
                 />
                 {selectedAccount && (
-                  <p className="text-[11px] text-ink/60 mt-2 flex items-center gap-1.5">
+                  <p className="text-sm text-muted mt-2 flex items-center gap-1.5">
                     <ShieldCheck className="w-3.5 h-3.5 text-pine-600 shrink-0" />
                     <span>
                       Fixed Opening Balance: <strong className="text-ink">{formatCurrency(selectedAccount.initialBalance ?? 0, selectedAccount.currency, numberFormat)}</strong> as of <strong className="text-ink">{selectedAccount.balanceAsOfDate ? formatReadableDate(selectedAccount.balanceAsOfDate) : 'Creation'}</strong>. Transactions on or before this date will not alter this baseline balance.
@@ -1107,7 +1107,7 @@ export const ImportView: React.FC = () => {
                       </Badge>
                     )}
                   </div>
-                  <p className="text-[11px] text-ink/50 mt-0.5">
+                  <p className="text-sm text-muted mt-0.5">
                     Assign categories, change types (Transfer, Loan EMI, Asset Buy/Sell, Loan Received, People Ledger), or split multi-item expenses.
                   </p>
                 </div>
@@ -1178,7 +1178,7 @@ export const ImportView: React.FC = () => {
                   <div className="flex items-center gap-2 flex-wrap">
                     {/* Batch Category with Search */}
                     <div className="flex items-center gap-1.5 min-w-[200px]">
-                      <span className="text-[11px] text-ink/60 font-semibold shrink-0">Set Category:</span>
+                      <span className="text-xs text-muted font-semibold shrink-0">Set Category:</span>
                       <SearchableTargetPicker
                         type="expense"
                         rawFlow="outflow"
@@ -1198,7 +1198,7 @@ export const ImportView: React.FC = () => {
 
                     {/* Batch Type */}
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[11px] text-ink/60 font-semibold">Set Type:</span>
+                      <span className="text-xs text-muted font-semibold">Set Type:</span>
                       <select
                         onChange={(e) => {
                           if (e.target.value) {
@@ -1245,7 +1245,7 @@ export const ImportView: React.FC = () => {
               <div className="overflow-x-auto max-h-[60vh] custom-scrollbar">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="bg-moss/70 border-b border-line text-ink/50 font-bold uppercase tracking-wider text-[10px] sticky top-0 z-10 backdrop-blur-sm">
+                    <tr className="bg-moss/70 border-b border-line text-muted font-bold uppercase tracking-wider text-xs sticky top-0 z-10 backdrop-blur-sm">
                       <th className="py-2.5 px-3 w-10 text-center">Include</th>
                       <th className="py-2.5 px-3 whitespace-nowrap">Date</th>
                       <th className="py-2.5 px-3">Description / Narration</th>
@@ -1271,7 +1271,7 @@ export const ImportView: React.FC = () => {
                             className="rounded text-pine-600 focus:ring-pine-500 w-4 h-4 cursor-pointer"
                           />
                         </td>
-                        <td className="py-2.5 px-3 font-mono whitespace-nowrap text-ink/60">
+                        <td className="py-2.5 px-3 font-mono whitespace-nowrap text-muted">
                           {formatReadableDate(t.date)}
                         </td>
                         <td className="py-2.5 px-3 font-semibold text-ink truncate max-w-xs" title={t.description}>
@@ -1285,7 +1285,7 @@ export const ImportView: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => toggleStagedFlow(t.id)}
-                              className={`text-[9px] px-1.5 py-0.5 rounded font-bold uppercase transition-all cursor-pointer ${
+                              className={`text-xs px-1.5 py-0.5 rounded font-bold uppercase transition-all cursor-pointer ${
                                 t.rawFlow === 'inflow'
                                   ? 'bg-pine-50 dark:bg-pine-950/60 text-pine-600 hover:bg-pine-100 dark:hover:bg-pine-900 border border-pine-200/60 dark:border-pine-800'
                                   : 'bg-flare-50 dark:bg-flare-950/60 text-flare-600 hover:bg-flare-100 dark:hover:bg-flare-900 border border-flare-200/60 dark:border-flare-800'
@@ -1335,7 +1335,7 @@ export const ImportView: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => setIsImportAssetModalOpen(true)}
-                                className="flex items-center gap-0.5 px-1.5 py-1 rounded-md bg-amber-600 hover:bg-amber-500 text-white text-[10px] font-bold cursor-pointer shrink-0"
+                                className="flex items-center gap-0.5 px-1.5 py-1 rounded-md bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer shrink-0"
                               >
                                 <Plus className="w-2.5 h-2.5" /> Add
                               </button>
@@ -1347,7 +1347,7 @@ export const ImportView: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => setIsImportLiabilityModalOpen(true)}
-                                className="flex items-center gap-0.5 px-1.5 py-1 rounded-md bg-amber-600 hover:bg-amber-500 text-white text-[10px] font-bold cursor-pointer shrink-0"
+                                className="flex items-center gap-0.5 px-1.5 py-1 rounded-md bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer shrink-0"
                               >
                                 <Plus className="w-2.5 h-2.5" /> Add
                               </button>
@@ -1400,7 +1400,7 @@ export const ImportView: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => handleOpenSplitModal(t)}
-                              className="p-1 rounded-lg border border-line bg-card hover:bg-moss text-ink/60 hover:text-pine-600 transition-colors cursor-pointer"
+                              className="p-1 rounded-lg border border-line bg-card hover:bg-moss text-muted hover:text-pine-600 transition-colors cursor-pointer"
                               title="Split transaction into two categories/allocations"
                             >
                               <Split className="w-3.5 h-3.5" />
@@ -1434,7 +1434,7 @@ export const ImportView: React.FC = () => {
                 <div className="p-3 bg-moss/70 rounded-xl border border-line text-xs flex justify-between items-center">
                   <div>
                     <span className="font-semibold text-ink block">{splitTargetTx.description}</span>
-                    <span className="text-ink/50">{splitTargetTx.date}</span>
+                    <span className="text-muted">{splitTargetTx.date}</span>
                   </div>
                   <span className="font-mono font-bold text-sm text-ink">
                     {formatCurrency(splitTargetTx.amount, baseCurrency, numberFormat, isPrivacyMode)}
@@ -1443,10 +1443,10 @@ export const ImportView: React.FC = () => {
 
                 {/* Part 1 */}
                 <div className="p-3 bg-card rounded-xl border border-line space-y-3">
-                  <span className="text-xs font-bold text-ink/70 uppercase tracking-wider block">Part 1</span>
+                  <span className="text-xs font-bold text-muted uppercase tracking-wider block">Part 1</span>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="text-[11px] font-bold text-ink/60 uppercase block mb-1">Amount</label>
+                      <label className="text-xs font-bold text-muted uppercase block mb-1">Amount</label>
                       <input
                         type="number"
                         step="any"
@@ -1457,7 +1457,7 @@ export const ImportView: React.FC = () => {
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] font-bold text-ink/60 uppercase block mb-1">Type</label>
+                      <label className="text-xs font-bold text-muted uppercase block mb-1">Type</label>
                       <select
                         value={splitPart1Type}
                         onChange={(e) => setSplitPart1Type(e.target.value as StagedEntryType)}
@@ -1471,7 +1471,7 @@ export const ImportView: React.FC = () => {
                     </div>
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-ink/60 uppercase block mb-1">Category</label>
+                    <label className="text-xs font-bold text-muted uppercase block mb-1">Category</label>
                     <select
                       value={splitPart1CatId}
                       onChange={(e) => setSplitPart1CatId(e.target.value)}
@@ -1490,7 +1490,7 @@ export const ImportView: React.FC = () => {
                 {/* Part 2 (Auto-calculated remainder) */}
                 <div className="p-3 bg-card rounded-xl border border-line space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-xs font-bold text-ink/70 uppercase tracking-wider block">Part 2 (Remainder)</span>
+                    <span className="text-xs font-bold text-muted uppercase tracking-wider block">Part 2 (Remainder)</span>
                     <span className="font-mono font-bold text-xs text-pine-600">
                       {formatCurrency(
                         Math.max(0, Math.round((splitTargetTx.amount - (parseFloat(splitPart1Amount) || 0)) * 100) / 100),
@@ -1501,7 +1501,7 @@ export const ImportView: React.FC = () => {
                     </span>
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-ink/60 uppercase block mb-1">Type</label>
+                    <label className="text-xs font-bold text-muted uppercase block mb-1">Type</label>
                     <select
                       value={splitPart2Type}
                       onChange={(e) => setSplitPart2Type(e.target.value as StagedEntryType)}
@@ -1514,7 +1514,7 @@ export const ImportView: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-ink/60 uppercase block mb-1">Category</label>
+                    <label className="text-xs font-bold text-muted uppercase block mb-1">Category</label>
                     <select
                       value={splitPart2CatId}
                       onChange={(e) => setSplitPart2CatId(e.target.value)}
@@ -1553,7 +1553,7 @@ export const ImportView: React.FC = () => {
                 <MessageSquare className="w-4 h-4 text-pine-600" />
                 <span>Paste SMS Notification Texts</span>
               </h3>
-              <p className="text-xs text-ink/50">
+              <p className="text-sm text-muted">
                 Paste Indian bank UPI SMS alerts (e.g. Navnirman Co-op, SBI, HDFC, ICICI, Google Pay, PhonePe, Paytm). The parser will automatically extract amounts, merchants, UPI refs, and dates.
               </p>
             </div>
@@ -1599,7 +1599,7 @@ Sent Rs.450.00 from HDFC Bank AC **1234 to Swiggy on 02-09-26 Ref 4245678912`}
                   <h3 className="font-display font-bold text-xs uppercase tracking-wider text-ink">
                     Parsed Transactions ({selectedSMSIndices.size} of {parsedSMSList.length} selected)
                   </h3>
-                  <p className="text-[11px] text-ink/50 mt-0.5">
+                  <p className="text-sm text-muted mt-0.5">
                     Select transactions to commit to your encrypted ledger.
                   </p>
                 </div>
@@ -1647,17 +1647,17 @@ Sent Rs.450.00 from HDFC Bank AC **1234 to Swiggy on 02-09-26 Ref 4245678912`}
                             </Badge>
                             <span className="font-bold text-xs text-ink">{sms.merchant}</span>
                             {sms.bankName && (
-                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-moss border border-line text-ink/60 font-semibold">
+                              <span className="text-xs px-1.5 py-0.5 rounded bg-moss border border-line text-muted font-semibold">
                                 {sms.bankName}
                               </span>
                             )}
                             {sms.accountEnding && (
-                              <span className="text-[10px] text-ink/40 font-mono">
+                              <span className="text-xs text-muted font-mono">
                                 A/C *{sms.accountEnding}
                               </span>
                             )}
                           </div>
-                          <p className="text-[11px] text-ink/50 font-mono">
+                          <p className="text-sm text-muted font-mono">
                             Date: {formatReadableDate(sms.date)} • Ref: {sms.refNumber || 'N/A'}
                           </p>
                         </div>
@@ -1692,7 +1692,7 @@ Sent Rs.450.00 from HDFC Bank AC **1234 to Swiggy on 02-09-26 Ref 4245678912`}
                 <div className="p-3 bg-moss/70 rounded-xl border border-line text-xs flex justify-between items-center">
                   <div>
                     <span className="font-semibold text-ink block">{splitTargetTx.description}</span>
-                    <span className="text-ink/50">{splitTargetTx.date}</span>
+                    <span className="text-muted">{splitTargetTx.date}</span>
                   </div>
                   <span className="font-mono font-bold text-sm text-ink">
                     {formatCurrency(splitTargetTx.amount, baseCurrency, numberFormat, isPrivacyMode)}
@@ -1701,10 +1701,10 @@ Sent Rs.450.00 from HDFC Bank AC **1234 to Swiggy on 02-09-26 Ref 4245678912`}
 
                 {/* Part 1 */}
                 <div className="p-3 bg-card rounded-xl border border-line space-y-3">
-                  <span className="text-xs font-bold text-ink/70 uppercase tracking-wider block">Part 1</span>
+                  <span className="text-xs font-bold text-muted uppercase tracking-wider block">Part 1</span>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="text-[11px] font-bold text-ink/60 uppercase block mb-1">Amount</label>
+                      <label className="text-xs font-bold text-muted uppercase block mb-1">Amount</label>
                       <input
                         type="number"
                         step="any"
@@ -1715,7 +1715,7 @@ Sent Rs.450.00 from HDFC Bank AC **1234 to Swiggy on 02-09-26 Ref 4245678912`}
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] font-bold text-ink/60 uppercase block mb-1">Type</label>
+                      <label className="text-xs font-bold text-muted uppercase block mb-1">Type</label>
                       <select
                         value={splitPart1Type}
                         onChange={(e) => setSplitPart1Type(e.target.value as StagedEntryType)}
@@ -1729,7 +1729,7 @@ Sent Rs.450.00 from HDFC Bank AC **1234 to Swiggy on 02-09-26 Ref 4245678912`}
                     </div>
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-ink/60 uppercase block mb-1">Category</label>
+                    <label className="text-xs font-bold text-muted uppercase block mb-1">Category</label>
                     <select
                       value={splitPart1CatId}
                       onChange={(e) => setSplitPart1CatId(e.target.value)}
@@ -1748,7 +1748,7 @@ Sent Rs.450.00 from HDFC Bank AC **1234 to Swiggy on 02-09-26 Ref 4245678912`}
                 {/* Part 2 (Auto-calculated remainder) */}
                 <div className="p-3 bg-card rounded-xl border border-line space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-xs font-bold text-ink/70 uppercase tracking-wider block">Part 2 (Remainder)</span>
+                    <span className="text-xs font-bold text-muted uppercase tracking-wider block">Part 2 (Remainder)</span>
                     <span className="font-mono font-bold text-xs text-pine-600">
                       {formatCurrency(
                         Math.max(0, Math.round((splitTargetTx.amount - (parseFloat(splitPart1Amount) || 0)) * 100) / 100),
@@ -1759,7 +1759,7 @@ Sent Rs.450.00 from HDFC Bank AC **1234 to Swiggy on 02-09-26 Ref 4245678912`}
                     </span>
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-ink/60 uppercase block mb-1">Type</label>
+                    <label className="text-xs font-bold text-muted uppercase block mb-1">Type</label>
                     <select
                       value={splitPart2Type}
                       onChange={(e) => setSplitPart2Type(e.target.value as StagedEntryType)}
@@ -1772,7 +1772,7 @@ Sent Rs.450.00 from HDFC Bank AC **1234 to Swiggy on 02-09-26 Ref 4245678912`}
                     </select>
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-ink/60 uppercase block mb-1">Category</label>
+                    <label className="text-xs font-bold text-muted uppercase block mb-1">Category</label>
                     <select
                       value={splitPart2CatId}
                       onChange={(e) => setSplitPart2CatId(e.target.value)}

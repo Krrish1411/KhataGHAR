@@ -139,9 +139,9 @@ export const DriveDatabaseUsageMeter: React.FC<DriveDatabaseUsageMeterProps> = (
       >
         <Database className="w-3.5 h-3.5 text-pine-600 shrink-0" />
         <div className="flex flex-col min-w-0">
-          <div className="flex items-center gap-1.5 font-bold text-[11px] text-ink truncate">
+          <div className="flex items-center gap-1.5 font-bold text-xs text-ink truncate">
             <span>{formatFileSize(totalDbBytes)} DB</span>
-            <span className="text-ink/40 font-normal">({documents.length} files)</span>
+            <span className="text-muted font-normal">({documents.length} files)</span>
           </div>
           {/* Mini segmented bar */}
           <div className="w-20 sm:w-24 h-1 rounded-full bg-surface overflow-hidden flex mt-0.5">
@@ -168,11 +168,11 @@ export const DriveDatabaseUsageMeter: React.FC<DriveDatabaseUsageMeterProps> = (
           <div>
             <h4 className="text-xs font-bold text-ink flex items-center gap-1.5">
               <span>Encrypted SQLite Database</span>
-              <span className="px-1.5 py-0.2 rounded bg-pine-50 dark:bg-pine-950/60 border border-pine-200 dark:border-pine-800 text-[9px] font-mono font-bold text-pine-700 dark:text-pine-300">
+              <span className="px-1.5 py-0.2 rounded bg-pine-50 dark:bg-pine-950/60 border border-pine-200 dark:border-pine-800 text-xs font-mono font-bold text-pine-700 dark:text-pine-300">
                 {dbStats?.engine === 'sqlite-native' ? 'Node 22 SQLite' : 'IndexedDB'}
               </span>
             </h4>
-            <p className="text-[10px] text-ink/50">
+            <p className="text-sm text-muted">
               {formatFileSize(totalDbBytes)} used on disk • {totalAppRecords} encrypted records
             </p>
           </div>
@@ -181,7 +181,7 @@ export const DriveDatabaseUsageMeter: React.FC<DriveDatabaseUsageMeterProps> = (
         <button
           type="button"
           onClick={() => setIsExpanded(!isExpanded)}
-          className="p-1 rounded-lg hover:bg-surface-2 text-ink/40 hover:text-ink transition-colors"
+          className="p-1 rounded-lg hover:bg-surface-2 text-muted hover:text-ink transition-colors"
           title={isExpanded ? 'Collapse breakdown' : 'Expand full breakdown'}
         >
           {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -214,7 +214,7 @@ export const DriveDatabaseUsageMeter: React.FC<DriveDatabaseUsageMeterProps> = (
         </div>
 
         {/* Legend strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-ink/60 font-medium pt-1">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted font-medium pt-1">
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-sky-500 shrink-0" />
             <span>Files ({formatFileSize(totalDocBytes)})</span>
@@ -237,15 +237,15 @@ export const DriveDatabaseUsageMeter: React.FC<DriveDatabaseUsageMeterProps> = (
       {/* Expandable Detailed Table Breakdown */}
       {isExpanded && (
         <div className="pt-2 border-t border-line/60 space-y-1.5 anim-fade">
-          <div className="space-y-1.5 text-[11px]">
+          <div className="space-y-1.5 text-xs">
             {/* Documents */}
             <div className="p-2 rounded-xl bg-surface-2/60 flex items-center justify-between">
               <div className="flex items-center gap-2 min-w-0">
                 <FileText className="w-3.5 h-3.5 text-sky-500 shrink-0" />
                 <span className="font-semibold text-ink truncate">Vault Documents</span>
               </div>
-              <span className="font-mono text-[11px] font-bold text-ink/70 shrink-0 ml-2">
-                {documents.length} <span className="text-[10px] font-normal text-ink/40">({formatFileSize(totalDocBytes)})</span>
+              <span className="font-mono text-xs font-bold text-muted shrink-0 ml-2">
+                {documents.length} <span className="text-xs font-normal text-muted">({formatFileSize(totalDocBytes)})</span>
               </span>
             </div>
 
@@ -255,8 +255,8 @@ export const DriveDatabaseUsageMeter: React.FC<DriveDatabaseUsageMeterProps> = (
                 <Receipt className="w-3.5 h-3.5 text-pine-600 shrink-0" />
                 <span className="font-semibold text-ink truncate">Transactions</span>
               </div>
-              <span className="font-mono text-[11px] font-bold text-ink/70 shrink-0 ml-2">
-                {transactions.length} <span className="text-[10px] font-normal text-ink/40">({formatFileSize(estimatedTxBytes)})</span>
+              <span className="font-mono text-xs font-bold text-muted shrink-0 ml-2">
+                {transactions.length} <span className="text-xs font-normal text-muted">({formatFileSize(estimatedTxBytes)})</span>
               </span>
             </div>
 
@@ -266,8 +266,8 @@ export const DriveDatabaseUsageMeter: React.FC<DriveDatabaseUsageMeterProps> = (
                 <Landmark className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                 <span className="font-semibold text-ink truncate">Accounts & Assets</span>
               </div>
-              <span className="font-mono text-[11px] font-bold text-ink/70 shrink-0 ml-2">
-                {accounts.length + assets.length + liabilities.length} <span className="text-[10px] font-normal text-ink/40">items</span>
+              <span className="font-mono text-xs font-bold text-muted shrink-0 ml-2">
+                {accounts.length + assets.length + liabilities.length} <span className="text-xs font-normal text-muted">items</span>
               </span>
             </div>
 
@@ -277,14 +277,14 @@ export const DriveDatabaseUsageMeter: React.FC<DriveDatabaseUsageMeterProps> = (
                 <StickyNote className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                 <span className="font-semibold text-ink truncate">Encrypted Notes</span>
               </div>
-              <span className="font-mono text-[11px] font-bold text-ink/70 shrink-0 ml-2">
-                {notes.length} <span className="text-[10px] font-normal text-ink/40">({formatFileSize(estimatedNotesBytes)})</span>
+              <span className="font-mono text-xs font-bold text-muted shrink-0 ml-2">
+                {notes.length} <span className="text-xs font-normal text-muted">({formatFileSize(estimatedNotesBytes)})</span>
               </span>
             </div>
           </div>
 
           <div className="pt-1.5 flex items-center justify-between">
-            <span className="text-[10px] text-ink/40">
+            <span className="text-xs text-muted">
               Encrypted with device-bound AES-256-GCM
             </span>
           </div>

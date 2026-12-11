@@ -178,7 +178,7 @@ export const MergedVaultModal: React.FC<MergedVaultModalProps> = ({ isOpen, onCl
 
         {/* Section 1: Merged Vault Details */}
         <div className="p-4 rounded-2xl bg-card border border-line space-y-3">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-ink/70 flex items-center gap-1.5">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-muted flex items-center gap-1.5">
             <Shield className="w-3.5 h-3.5 text-pine-600" />
             <span>1. New Merged Vault Credentials</span>
           </h4>
@@ -244,17 +244,17 @@ export const MergedVaultModal: React.FC<MergedVaultModalProps> = ({ isOpen, onCl
         {/* Section 2: Vault Selection & Authentication */}
         <div className="p-4 rounded-2xl bg-card border border-line space-y-3">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-ink/70 flex items-center gap-1.5">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-muted flex items-center gap-1.5">
               <Lock className="w-3.5 h-3.5 text-mari-600" />
               <span>2. Select Source Vaults & Authorize Decryption</span>
             </h4>
-            <span className="text-[11px] text-ink/50">
+            <span className="text-xs text-muted">
               {allVaults.filter((v) => selectedVaultIds[v.id]).length} of {allVaults.length} selected
             </span>
           </div>
 
-          <p className="text-[11.5px] text-ink/60">
-            Because KhataGHAR utilizes 100% zero-knowledge local encryption, you must provide each vault's password to decrypt and merge its accounts and transaction histories.
+          <p className="text-sm text-muted">
+            Because GrowLedger utilizes 100% zero-knowledge local encryption, you must provide each vault's password to decrypt and merge its accounts and transaction histories.
           </p>
 
           <div className="space-y-2.5 max-h-60 overflow-y-auto custom-scrollbar pr-1">
@@ -285,12 +285,12 @@ export const MergedVaultModal: React.FC<MergedVaultModalProps> = ({ isOpen, onCl
                     </label>
 
                     {isActive ? (
-                      <span className="text-[11px] font-semibold text-pine-600 flex items-center gap-1">
+                      <span className="text-xs font-semibold text-pine-600 flex items-center gap-1">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Active & Decrypted</span>
                       </span>
                     ) : (
-                      <span className="text-[10.5px] text-ink/40">Requires Password</span>
+                      <span className="text-xs text-muted">Requires Password</span>
                     )}
                   </div>
 

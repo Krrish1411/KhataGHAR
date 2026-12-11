@@ -1,5 +1,6 @@
 const { app, BrowserWindow, ipcMain, session, Notification, shell } = require('electron');
 const path = require('path');
+const fs = require('fs');
 const db = require('./db.cjs');
 
 let mainWindow = null;
@@ -25,7 +26,7 @@ function createWindow() {
     minWidth: 380,
     minHeight: 600,
     backgroundColor: '#0a0f0c',
-    title: 'KhataGHAR — Sovereign Wealth Operating System',
+    title: 'GrowLedger — Count it. Grow it.',
     icon: path.join(__dirname, '../build/icon.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
@@ -52,25 +53,11 @@ function createWindow() {
   if (isDev) {
     mainWindow.loadURL('http://localhost:5173');
   } else {
-    // Production Security & Anti-Reverse Engineering Guards
     mainWindow.removeMenu();
-    mainWindow.webContents.on('devtools-opened', () => {
-      mainWindow.webContents.closeDevTools();
-    });
 
-    // Block inspector hotkeys (F12, Ctrl+Shift+I, Cmd+Option+I, Ctrl+Shift+J)
-    mainWindow.webContents.on('before-input-event', (event, input) => {
-      if ((input.control || input.meta) && input.shift && ['i', 'j', 'c'].includes(input.key.toLowerCase())) {
-        event.preventDefault();
-      }
-      if (input.key === 'F12') {
-        event.preventDefault();
-      }
-    });
-
-    // Allow external web links to open in system default browser (Chrome, Firefox, etc.)
+    // Allow external HTTPS/mailto links to open in system default browser
     mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-      if (url.startsWith('https://') || url.startsWith('http://') || url.startsWith('mailto:')) {
+      if (url.startsWith('https://') || url.startsWith('mailto:')) {
         shell.openExternal(url);
         return { action: 'deny' };
       }
@@ -82,7 +69,7 @@ function createWindow() {
     mainWindow.webContents.on('will-navigate', (event, url) => {
       if (!url.startsWith('file://')) {
         event.preventDefault();
-        if (url.startsWith('https://') || url.startsWith('http://') || url.startsWith('mailto:')) {
+        if (url.startsWith('https://') || url.startsWith('mailto:')) {
           shell.openExternal(url);
         }
       }
@@ -185,7 +172,7 @@ function registerIpcHandlers() {
 
   ipcMain.handle('open-external', async (_event, url) => {
     try {
-      if (url && (url.startsWith('https://') || url.startsWith('http://') || url.startsWith('mailto:'))) {
+      if (url && (url.startsWith('https://') || url.startsWith('mailto:'))) {
         await shell.openExternal(url);
         return true;
       }
@@ -193,6 +180,31 @@ function registerIpcHandlers() {
       console.warn('Electron open-external error:', e);
     }
     return false;
+  });
+
+  ipcMain.handle('save-auto-backup', async (_event, filename, content) => {
+    try {
+      const safeName = String(filename || 'GrowLedger-AutoBackup.growledger').replace(/[^a-zA-Z0-9._-]/g, '_');
+      const backupsDir = path.join(app.getPath('documents'), 'GrowLedger Backups');
+      fs.mkdirSync(backupsDir, { recursive: true });
+      const targetPath = path.join(backupsDir, safeName);
+      fs.writeFileSync(targetPath, String(content || ''), 'utf8');
+      // Keep only the latest 10 auto-backups
+      const files = fs
+        .readdirSync(backupsDir)
+        .filter((f) => f.startsWith('GrowLedger-AutoBackup-'))
+        .sort()
+        .reverse();
+      for (const oldFile of files.slice(10)) {
+        try {
+          fs.unlinkSync(path.join(backupsDir, oldFile));
+        } catch {}
+      }
+      return { ok: true, path: targetPath };
+    } catch (e) {
+      console.warn('Auto-backup write error:', e);
+      return { ok: false };
+    }
   });
 }
 

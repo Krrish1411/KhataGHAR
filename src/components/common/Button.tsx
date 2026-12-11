@@ -28,7 +28,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       danger:
         'border border-flare-300/40 bg-flare-100/70 dark:bg-flare-950/40 text-flare-600 hover:bg-flare-100',
       ghost:
-        'text-ink/70 hover:text-ink hover:bg-moss',
+        'text-muted hover:text-ink hover:bg-moss',
       dark:
         'bg-pine-900 hover:bg-pine-800 text-pine-50 shadow-sm',
     };

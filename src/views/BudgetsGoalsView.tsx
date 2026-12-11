@@ -112,7 +112,7 @@ export const BudgetsGoalsView: React.FC = () => {
               Budgets & Savings Goals
             </h1>
           </div>
-          <p className="text-xs text-ink/50 mt-1">
+          <p className="text-sm text-muted mt-1">
             Category spending envelopes and target pots with automatic milestone tracking
           </p>
         </div>
@@ -152,7 +152,7 @@ export const BudgetsGoalsView: React.FC = () => {
             <div className="font-display font-bold text-sm text-ink">
               Looking for upcoming bills, rent, or SIP mandates?
             </div>
-            <div className="text-[11.5px] text-ink/50 mt-0.5">
+            <div className="text-xs text-muted mt-0.5">
               Track due dates and reserve upcoming obligations in the Planned Expenses section.
             </div>
           </div>
@@ -169,7 +169,7 @@ export const BudgetsGoalsView: React.FC = () => {
       {/* SECTION 1: Category Budgets */}
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
-          <h2 className="font-display font-bold text-xs uppercase tracking-wider text-ink/75 flex items-center gap-2">
+          <h2 className="font-display font-bold text-xs uppercase tracking-wider text-muted flex items-center gap-2">
             <span>Monthly Category Budgets</span>
             <Badge tone="gray">{thisMonthRange.label}</Badge>
           </h2>
@@ -182,7 +182,7 @@ export const BudgetsGoalsView: React.FC = () => {
             </div>
             <div>
               <h3 className="font-display font-bold text-sm text-ink">No category budgets configured</h3>
-              <p className="text-xs text-ink/50 mt-1 max-w-sm mx-auto">
+              <p className="text-sm text-muted mt-1 max-w-sm mx-auto">
                 Set monthly limits for Groceries, Dining, Shopping, or Travel to prevent overspending.
               </p>
             </div>
@@ -216,7 +216,7 @@ export const BudgetsGoalsView: React.FC = () => {
                         <h3 className="font-display font-bold text-sm text-ink">
                           {item.category?.name || 'Category'}
                         </h3>
-                        <div className="flex items-center gap-2 text-[11px] text-ink/50 mt-0.5">
+                        <div className="flex items-center gap-2 text-xs text-muted mt-0.5">
                           <span>Limit: {formatCurrency(item.budget.amount, baseCurrency, numberFormat, isPrivacyMode)}</span>
                           {item.budget.rollover && <span>• Rollover</span>}
                         </div>
@@ -228,14 +228,14 @@ export const BudgetsGoalsView: React.FC = () => {
                             setBudgetToEdit(item.budget);
                             setIsBudgetModalOpen(true);
                           }}
-                          className="p-1.5 rounded-lg text-ink/40 hover:text-ink transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg text-muted hover:text-ink transition-colors cursor-pointer"
                           title="Edit Budget"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => handleDeleteBudget(item.budget.id)}
-                          className="p-1.5 rounded-lg text-ink/40 hover:text-flare-600 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg text-muted hover:text-flare-600 transition-colors cursor-pointer"
                           title="Delete Budget"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -246,7 +246,7 @@ export const BudgetsGoalsView: React.FC = () => {
                     {/* Progress bar */}
                     <div className="space-y-1.5 mt-3">
                       <div className="flex justify-between text-xs font-semibold">
-                        <span className="text-ink/65 font-mono tabular-nums num">
+                        <span className="text-muted font-mono tabular-nums num">
                           Spent: {formatCurrency(item.spent, baseCurrency, numberFormat, isPrivacyMode)}
                         </span>
                         <span
@@ -278,7 +278,7 @@ export const BudgetsGoalsView: React.FC = () => {
                   </div>
 
                   <div className="pt-2.5 border-t border-line flex items-center justify-between text-xs">
-                    <span className="text-ink/45 text-[11px] flex items-center gap-1 font-medium">
+                    <span className="text-muted text-xs flex items-center gap-1 font-medium">
                       {isDanger && <AlertCircle className="w-3 h-3 text-flare-500 shrink-0" />}
                       {isDanger ? 'Over budget by' : 'Remaining allowance'}
                     </span>
@@ -305,7 +305,7 @@ export const BudgetsGoalsView: React.FC = () => {
       {/* SECTION 2: Savings Goals */}
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
-          <h2 className="font-display font-bold text-xs uppercase tracking-wider text-ink/75">
+          <h2 className="font-display font-bold text-xs uppercase tracking-wider text-muted">
             Savings Milestones & Goals
           </h2>
         </div>
@@ -317,7 +317,7 @@ export const BudgetsGoalsView: React.FC = () => {
             </div>
             <div>
               <h3 className="font-display font-bold text-sm text-ink">No savings goals configured</h3>
-              <p className="text-xs text-ink/50 mt-1 max-w-sm mx-auto">
+              <p className="text-sm text-muted mt-1 max-w-sm mx-auto">
                 Set milestone goals like Emergency Fund, Vacation, Gold, or New Car.
               </p>
             </div>
@@ -361,7 +361,7 @@ export const BudgetsGoalsView: React.FC = () => {
                             </Badge>
                           )}
                         </div>
-                        <div className="flex items-center gap-1 text-[11px] text-ink/50 mt-0.5">
+                        <div className="flex items-center gap-1 text-xs text-muted mt-0.5">
                           <Calendar className="w-3 h-3" />
                           <span>Target: {formatReadableDate(goal.targetDate)}</span>
                         </div>
@@ -373,14 +373,14 @@ export const BudgetsGoalsView: React.FC = () => {
                             setGoalToEdit(goal);
                             setIsGoalModalOpen(true);
                           }}
-                          className="p-1.5 rounded-lg text-ink/40 hover:text-ink transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg text-muted hover:text-ink transition-colors cursor-pointer"
                           title="Edit Goal"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => handleDeleteGoal(goal.id, goal.name)}
-                          className="p-1.5 rounded-lg text-ink/40 hover:text-flare-600 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg text-muted hover:text-flare-600 transition-colors cursor-pointer"
                           title="Delete Goal"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -391,10 +391,10 @@ export const BudgetsGoalsView: React.FC = () => {
                     {/* Goal Progress Bar */}
                     <div className="space-y-1.5 mt-3">
                       <div className="flex justify-between text-xs font-semibold">
-                        <span className="text-ink/65 font-mono tabular-nums num">
+                        <span className="text-muted font-mono tabular-nums num">
                           Saved: {formatCurrency(goal.currentAmount, goal.currency, numberFormat, isPrivacyMode)}
                         </span>
-                        <span className="text-ink/45 font-mono tabular-nums num">
+                        <span className="text-muted font-mono tabular-nums num">
                           Target: {formatCurrency(goal.targetAmount, goal.currency, numberFormat, isPrivacyMode)}
                         </span>
                       </div>
@@ -410,14 +410,14 @@ export const BudgetsGoalsView: React.FC = () => {
                     </div>
 
                     {goal.notes && (
-                      <p className="text-xs text-ink/50 italic bg-moss/70 p-2 rounded-xl mt-2.5">
+                      <p className="text-sm text-muted italic bg-moss/70 p-2 rounded-xl mt-2.5">
                         "{goal.notes}"
                       </p>
                     )}
                   </div>
 
                   <div className="pt-2.5 border-t border-line flex items-center justify-between text-xs">
-                    <span className="text-ink/45 text-[11px] font-medium">Funding Completion</span>
+                    <span className="text-muted text-xs font-medium">Funding Completion</span>
                     <span className="font-bold text-ink tabular-nums font-mono num">
                       {formatPercent(pct)}
                     </span>

@@ -178,7 +178,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
             <Sparkles className="w-4 h-4 text-amber-500" />
             <span>Zero-Server Cryptographic Isolation</span>
           </div>
-          <p className="leading-relaxed text-[11px]">
+          <p className="leading-relaxed text-xs">
             Your master password is never transmitted anywhere. An AES-256-GCM key is derived locally using PBKDF2 with 600,000+ SHA-256 iterations (OWASP standard).
           </p>
         </Surface>

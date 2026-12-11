@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { usePrivacy } from '../../context/PrivacyContext';
-import { useTheme, type ThemePalette } from '../../context/ThemeContext';
+import { useTheme, type CuratedPalette } from '../../context/ThemeContext';
+import { useLens } from '../../context/LensContext';
 import { Button } from '../common/Button';
 import { Modal } from '../common/Modal';
 import { Input } from '../common/Input';
@@ -12,7 +13,6 @@ import {
   Eye,
   EyeOff,
   Lock,
-  Palette,
   Shield,
   ChevronDown,
   Plus,
@@ -21,7 +21,9 @@ import {
   IndianRupee,
   HelpCircle,
   KeyRound,
-  ArrowLeftRight,
+  Search,
+  Sun,
+  Moon,
 } from 'lucide-react';
 
 interface HeaderProps {
@@ -29,26 +31,22 @@ interface HeaderProps {
   onToggleMobileMenu: () => void;
   onOpenWelcome?: () => void;
   onOpenSync?: () => void;
+  onOpenSearch?: () => void;
 }
 
-const THEME_PRESETS: Array<{ id: ThemePalette; name: string; isDark: boolean; color: string }> = [
-  { id: 'pine', name: 'Pine Forest', isDark: false, color: '#12855a' },
-  { id: 'ember', name: 'Warm Ember', isDark: false, color: '#d97706' },
-  { id: 'night', name: 'Obsidian Night', isDark: true, color: '#0a0f0c' },
-  { id: 'ocean', name: 'Arctic Ocean', isDark: false, color: '#2563eb' },
-  { id: 'dusk', name: 'Indigo Dusk', isDark: true, color: '#1e293b' },
-  { id: 'sand', name: 'Olive Sand', isDark: false, color: '#65a30d' },
-  { id: 'berry', name: 'Violet Berry', isDark: true, color: '#701a75' },
-  { id: 'graphite', name: 'Monochrome', isDark: true, color: '#18181b' },
+const CURATED_PALETTES: Array<{ id: CuratedPalette; name: string; color: string }> = [
+  { id: 'pine', name: 'Pine', color: '#12855A' },
+  { id: 'neel', name: 'Neel Indigo', color: '#4F46E5' },
+  { id: 'gulal', name: 'Gulal Plum', color: '#A21D6B' },
 ];
 
-export const Header: React.FC<HeaderProps> = ({ onOpenQuickAdd, onToggleMobileMenu, onOpenWelcome, onOpenSync }) => {
+export const Header: React.FC<HeaderProps> = ({ onOpenQuickAdd, onToggleMobileMenu, onOpenWelcome, onOpenSearch }) => {
   const { activeVault, allVaults, lockVault, unlockVaultWithPassword } = useAuth();
   const { isPrivacyMode, togglePrivacy } = usePrivacy();
-  const { currentPalette, setTheme } = useTheme();
+  const { palette, setPalette, effectiveTheme, setMode } = useTheme();
+  const { lens, setLens } = useLens();
 
   const [vaultDropdownOpen, setVaultDropdownOpen] = useState(false);
-  const [themeDropdownOpen, setThemeDropdownOpen] = useState(false);
   const [isNewVaultModalOpen, setIsNewVaultModalOpen] = useState(false);
 
   // Switching vault unlock state
@@ -87,7 +85,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuickAdd, onToggleMobileMe
         <div className="flex items-center gap-2 sm:gap-3">
           <button
             onClick={onToggleMobileMenu}
-            className="md:hidden p-1.5 rounded-xl text-ink/70 hover:bg-moss transition-colors cursor-pointer"
+            className="md:hidden p-1.5 rounded-xl text-muted hover:bg-moss transition-colors cursor-pointer"
             aria-label="Toggle navigation menu"
           >
             <Menu className="w-5 h-5" />
@@ -106,10 +104,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuickAdd, onToggleMobileMe
                 <IndianRupee className="w-3.5 h-3.5 stroke-[2.5]" />
               </div>
               <span className="truncate max-w-[105px] xs:max-w-[135px] sm:max-w-[200px] font-display font-extrabold text-[13px] tracking-tight text-ink">
-                {activeVault?.name || 'KhataGHAR'}
+                {activeVault?.name || 'GrowLedger'}
               </span>
               <span className="w-1.5 h-1.5 rounded-full bg-pine-500 shrink-0" />
-              <ChevronDown className="w-3 h-3 text-ink/40 shrink-0" />
+              <ChevronDown className="w-3 h-3 text-muted shrink-0" />
             </button>
 
             {vaultDropdownOpen && (
@@ -120,7 +118,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuickAdd, onToggleMobileMe
                   aria-hidden="true"
                 />
                 <div className="absolute left-0 mt-1.5 w-64 rounded-2xl bg-card border border-line shadow-card py-1.5 z-50 animate-in fade-in zoom-in-95 duration-100">
-                  <div className="px-3 py-1 text-[10px] font-bold text-ink/40 uppercase tracking-wider">
+                  <div className="px-3 py-1 text-xs font-bold text-muted uppercase tracking-wider">
                     Enclaves & Vaults
                   </div>
                   <div className="max-h-52 overflow-y-auto custom-scrollbar px-1 space-y-0.5">
@@ -144,10 +142,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuickAdd, onToggleMobileMe
                           }`}
                         >
                           <div className="flex items-center gap-2 truncate">
-                            <Shield className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-pine-600 dark:text-pine-400' : 'text-ink/40'}`} />
+                            <Shield className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-pine-600 dark:text-pine-400' : 'text-muted'}`} />
                             <span className="truncate">{vault.name}</span>
                             {vault.isPrimary && (
-                              <span className="text-[10px] bg-card text-ink/60 px-1.5 py-0.2 rounded font-normal border border-line">
+                              <span className="text-xs bg-card text-muted px-1.5 py-0.2 rounded font-normal border border-line">
                                 Primary
                               </span>
                             )}
@@ -177,7 +175,47 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuickAdd, onToggleMobileMe
         </div>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Search Ctrl+K Pill */}
+          {onOpenSearch && (
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              className="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card border border-line text-xs text-muted hover:text-ink hover:border-pine transition-colors cursor-pointer"
+              aria-label="Search anything (Ctrl+K)"
+            >
+              <Search className="w-3.5 h-3.5" />
+              <span>Search…</span>
+              <kbd className="font-mono text-xs bg-card2 border border-line rounded px-1.5 py-0.5">⌘K</kbd>
+            </button>
+          )}
+
+          {/* Essentials vs Pro Lens Switch */}
+          <div
+            className="hidden sm:flex items-center bg-card2 border border-line rounded-full p-0.5"
+            role="tablist"
+            aria-label="Interface mode"
+          >
+            <button
+              type="button"
+              onClick={() => setLens('essentials')}
+              className={`px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                lens === 'essentials' ? 'bg-pine text-white shadow-btn' : 'text-muted hover:text-ink'
+              }`}
+            >
+              Essentials
+            </button>
+            <button
+              type="button"
+              onClick={() => setLens('pro')}
+              className={`px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                lens === 'pro' ? 'bg-pine text-white shadow-btn' : 'text-muted hover:text-ink'
+              }`}
+            >
+              Pro
+            </button>
+          </div>
+
           {/* Quick Add Button */}
           <Button
             onClick={onOpenQuickAdd}
@@ -186,99 +224,64 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuickAdd, onToggleMobileMe
             className="hidden sm:inline-flex"
           >
             <Plus className="w-3.5 h-3.5 mr-1" />
-            <span>Record Entry</span>
+            <span>Add Entry</span>
           </Button>
 
-          {/* Instant 0ms Privacy Mode Toggle */}
+          {/* Instant Privacy Mode Toggle */}
           <button
             onClick={togglePrivacy}
-            title={isPrivacyMode ? 'Unlock numbers (Enter Password)' : 'Hide numbers (Instant Privacy)'}
-            className={`p-2 rounded-xl border transition-all cursor-pointer ${
+            title={isPrivacyMode ? 'Show numbers' : 'Hide numbers (Privacy mode)'}
+            className={`p-2 rounded-btn border transition-all cursor-pointer ${
               isPrivacyMode
-                ? 'bg-mari-100/80 border-mari-400 text-mari-700'
-                : 'bg-card border-line text-ink/70 hover:border-pine-300'
+                ? 'bg-mari-soft border-mari text-mari-text'
+                : 'bg-card border-line text-muted hover:text-ink hover:border-pine'
             }`}
             aria-label="Toggle Privacy Mask"
           >
             {isPrivacyMode ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
           </button>
 
-          {/* P2P Sync Hub Button (Desktop/Tablet) */}
-          {onOpenSync && (
-            <button
-              onClick={onOpenSync}
-              title="P2P Device Sync (6-Digit PIN)"
-              className="hidden sm:inline-flex p-2 rounded-xl bg-card border border-line text-ink/70 hover:border-pine-300 transition-colors cursor-pointer"
-              aria-label="Open P2P Device Sync"
-            >
-              <ArrowLeftRight className="w-3.5 h-3.5 text-pine-600" />
-            </button>
-          )}
-
-          {/* PaisaBook 8-Theme Palette Selector */}
-          <div className="relative">
-            <button
-              onClick={() => setThemeDropdownOpen(!themeDropdownOpen)}
-              title="Select theme palette"
-              className="p-2 rounded-xl bg-card border border-line text-ink/70 hover:border-pine-300 transition-colors cursor-pointer"
-              aria-label="Select Theme Palette"
-            >
-              <Palette className="w-3.5 h-3.5" />
-            </button>
-
-            {themeDropdownOpen && (
-              <>
-                <div
-                  className="fixed inset-0 z-40"
-                  onClick={() => setThemeDropdownOpen(false)}
-                  aria-hidden="true"
+          {/* Calm Money v3: 3-Dot Palette Picker (Pine / Neel / Gulal) */}
+          <div className="hidden md:flex items-center gap-1.5 px-1.5" aria-label="Colour theme">
+            {CURATED_PALETTES.map((p) => {
+              const active = palette === p.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setPalette(p.id)}
+                  title={`${p.name} theme`}
+                  aria-label={`${p.name} theme`}
+                  aria-pressed={active}
+                  className={`w-5 h-5 rounded-full border-2 border-card transition-transform cursor-pointer ${
+                    active ? 'ring-2 ring-ink scale-110' : 'ring-1 ring-line hover:scale-105'
+                  }`}
+                  style={{ backgroundColor: p.color }}
                 />
-                <div className="absolute right-0 mt-1.5 w-48 rounded-2xl bg-card border border-line shadow-card py-2 z-50 animate-in fade-in zoom-in-95 duration-100">
-                  <div className="px-3 py-1 text-[10px] font-bold text-ink/40 uppercase tracking-wider">
-                    Palette Theme (8)
-                  </div>
-                  <div className="p-1 space-y-0.5">
-                    {THEME_PRESETS.map((p) => {
-                      const isSelected = currentPalette === p.id;
-                      return (
-                        <button
-                          key={p.id}
-                          onClick={() => {
-                            setTheme(p.id);
-                            setThemeDropdownOpen(false);
-                          }}
-                          className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs transition-colors cursor-pointer ${
-                            isSelected
-                              ? 'bg-pine-50 dark:bg-pine-950/50 font-bold text-pine-700 dark:text-pine-300'
-                              : 'text-ink/80 hover:bg-moss'
-                          }`}
-                        >
-                          <div className="flex items-center gap-2">
-                            <span
-                              className="w-3 h-3 rounded-full border border-black/10 shrink-0"
-                              style={{ backgroundColor: p.color }}
-                            />
-                            <span>{p.name}</span>
-                          </div>
-                          {isSelected && <Check className="w-3.5 h-3.5 text-pine-600" />}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </>
-            )}
+              );
+            })}
           </div>
 
-          {/* Welcome Guide / Info Tour (Desktop/Tablet) */}
+          {/* Light / Dark Toggle */}
+          <button
+            type="button"
+            onClick={() => setMode(effectiveTheme === 'dark' ? 'light' : 'dark')}
+            title={effectiveTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label="Toggle dark mode"
+            className="p-2 rounded-btn bg-card border border-line text-muted hover:text-ink hover:border-pine transition-colors cursor-pointer"
+          >
+            {effectiveTheme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+          </button>
+
+          {/* Welcome Guide / Info Tour */}
           {onOpenWelcome && (
             <button
               onClick={onOpenWelcome}
-              title="Welcome Guide & Feature Tour"
-              className="hidden sm:inline-flex p-2 rounded-xl bg-card border border-line text-ink/70 hover:text-pine-600 hover:border-pine-300 transition-colors cursor-pointer"
-              aria-label="Welcome Guide & Feature Tour"
+              title="Guide & Tour"
+              className="hidden sm:inline-flex p-2 rounded-btn bg-card border border-line text-muted hover:text-pine-text hover:border-pine transition-colors cursor-pointer"
+              aria-label="Guide & Tour"
             >
-              <HelpCircle className="w-3.5 h-3.5 text-pine-600" />
+              <HelpCircle className="w-3.5 h-3.5" />
             </button>
           )}
 
@@ -286,7 +289,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuickAdd, onToggleMobileMe
           <button
             onClick={lockVault}
             title="Lock Vault immediately"
-            className="p-2 rounded-xl bg-card border border-line text-ink/70 hover:text-flare-600 hover:border-flare-300 transition-colors cursor-pointer"
+            className="p-2 rounded-xl bg-card border border-line text-muted hover:text-flare-600 hover:border-flare-300 transition-colors cursor-pointer"
             aria-label="Lock Vault"
           >
             <Lock className="w-3.5 h-3.5" />

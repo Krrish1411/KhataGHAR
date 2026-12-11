@@ -1,0 +1,955 @@
+
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KhataGHAR — “Calm Money” Design Direction v2</title>
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#F4F1E8; --card:#FFFDF7; --card2:#F7F4EA; --ink:#17251D; --muted:#5D6F63; --line:#E4E0D0;
+  --pine:#12855A; --pine-strong:#0E5138; --pine-soft:#E3EFE6; --pine-text:#0E5138;
+  --mari:#E8940A; --mari-soft:#FCEFD3; --mari-text:#97600A;
+  --flare:#D6455D; --flare-soft:#FBE3E7; --flare-text:#B93550;
+  --sky:#388DCB; --sky-soft:#E2F0F9; --sky-text:#1B5C86;
+  --hero-a:#0E5138; --hero-b:#0B3D2E; --hero-c:#07271E;
+  --shadow:0 1px 2px rgba(23,37,29,.05),0 12px 32px -20px rgba(23,37,29,.28);
+  --shadow-hover:0 2px 4px rgba(23,37,29,.06),0 18px 44px -20px rgba(23,37,29,.34);
+  --dur1:150ms; --dur2:240ms; --dur3:400ms;
+  --ease-out:cubic-bezier(.22,.9,.3,1); --ease-inout:cubic-bezier(.65,0,.35,1);
+  --font-display:"Bricolage Grotesque","Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,sans-serif;
+  --font-body:"IBM Plex Sans","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono",Consolas,"DejaVu Sans Mono",monospace;
+  color-scheme:light;
+}
+html[data-mode="dark"]{
+  --bg:#0A0F0C; --card:#121A15; --card2:#182420; --ink:#E9F2EC; --muted:#8FA396; --line:#22312A;
+  --pine:#3FA87C; --pine-strong:#2E8A63; --pine-soft:#143024; --pine-text:#5CC79A;
+  --mari:#F3B33C; --mari-soft:#3A2C10; --mari-text:#F3C76F;
+  --flare:#F08A9B; --flare-soft:#3A1A20; --flare-text:#F097A8;
+  --sky:#7CC0EE; --sky-soft:#132C3E; --sky-text:#91C7E9;
+  --shadow:none; --shadow-hover:none;
+  color-scheme:dark;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:14px;line-height:1.55;
+  transition:background var(--dur2) var(--ease-out),color var(--dur2) var(--ease-out);-webkit-font-smoothing:antialiased}
+::selection{background:var(--pine);color:#fff}
+h1,h2,h3,.display{font-family:var(--font-display);letter-spacing:-.01em}
+.mono,.amt{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--pine);outline-offset:2px;border-radius:8px}
+
+/* ============ PAGE CHROME ============ */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;font-size:17px}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--hero-a),var(--hero-c));
+  display:grid;place-items:center;color:#F3C76F;box-shadow:var(--shadow)}
+.brand small{font-weight:600;color:var(--muted);font-size:11px;display:block;letter-spacing:.06em}
+.topnav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.topnav a{color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:999px;transition:all var(--dur1)}
+.topnav a:hover{color:var(--ink);background:var(--card2)}
+.lens-switch{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.lens-switch button{font-size:12px;font-weight:700;padding:6px 14px;border-radius:999px;color:var(--muted);transition:all var(--dur2) var(--ease-out)}
+.lens-switch button.on{background:var(--pine);color:#fff;box-shadow:var(--shadow)}
+.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  display:grid;place-items:center;color:var(--muted);transition:all var(--dur1)}
+.icon-btn:hover{color:var(--ink);border-color:var(--pine);transform:translateY(-1px)}
+main{max-width:1180px;margin:0 auto;padding:32px 24px 80px}
+.section{margin-top:64px}
+.section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.section-head h2{font-size:24px;font-weight:800}
+.section-head .tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pine-text);
+  background:var(--pine-soft);padding:4px 10px;border-radius:999px}
+.section-sub{color:var(--muted);max-width:720px;margin-bottom:22px}
+.hero-title{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:18px 0 10px}
+.hero-title em{font-style:normal;color:var(--pine-text)}
+.lede{color:var(--muted);font-size:15.5px;max-width:760px}
+
+/* ============ CARDS / GENERIC ============ */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);
+  transition:transform var(--dur2) var(--ease-out),box-shadow var(--dur2) var(--ease-out),border-color var(--dur2),background var(--dur2)}
+.card.hoverable:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:color-mix(in srgb,var(--pine) 40%,var(--line))}
+.card.hoverable:active{transform:translateY(0) scale(.99)}
+.caps{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;line-height:1.4}
+.chip.pine{background:var(--pine-soft);color:var(--pine-text)}
+.chip.mari{background:var(--mari-soft);color:var(--mari-text)}
+.chip.flare{background:var(--flare-soft);color:var(--flare-text)}
+.chip.sky{background:var(--sky-soft);color:var(--sky-text)}
+.chip.muted{background:var(--card2);color:var(--muted)}
+.dot{width:6px;height:6px;border-radius:99px;background:currentColor;display:inline-block}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:13px;
+  border-radius:12px;padding:0 18px;height:40px;transition:all var(--dur1) var(--ease-out);position:relative}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--pine);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),var(--shadow)}
+.btn.primary:hover{background:var(--pine-strong);transform:translateY(-1px)}
+.btn.attention{background:var(--mari);color:#241A05;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),var(--shadow)}
+.btn.attention:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn.secondary{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.btn.secondary:hover{border-color:var(--pine);color:var(--pine-text)}
+.btn.ghost{color:var(--muted)}
+.btn.ghost:hover{background:var(--card2);color:var(--ink)}
+.btn.danger{background:var(--flare-soft);color:var(--flare-text)}
+.btn.danger:hover{filter:brightness(.97)}
+.btn.danger-solid{background:var(--flare);color:#fff}
+.btn.sm{height:32px;font-size:12px;padding:0 13px;border-radius:10px}
+.btn.lg{height:48px;font-size:14px;padding:0 24px;border-radius:14px}
+.btn.block{width:100%}
+
+/* inputs */
+.field label{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field input,.field select{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);
+  color:var(--ink);padding:0 14px;font-size:14px;font-family:inherit;transition:all var(--dur1)}
+.field input:focus{outline:none;border-color:var(--pine);box-shadow:0 0 0 3px color-mix(in srgb,var(--pine) 18%,transparent)}
+
+/* ============ DASHBOARD MOCK ============ */
+.frame{border:1px solid var(--line);border-radius:24px;background:var(--card2);overflow:hidden;box-shadow:var(--shadow)}
+.frame-chrome{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.frame-chrome .c{width:10px;height:10px;border-radius:99px;background:var(--line)}
+.frame-chrome .url{margin-left:10px;font-size:11.5px;color:var(--muted);background:var(--card2);border:1px solid var(--line);
+  padding:4px 14px;border-radius:999px;font-family:var(--font-mono)}
+.dash{padding:22px;display:grid;gap:16px}
+.dash-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dash-top h3{font-size:19px;font-weight:800}
+.dash-top .date{color:var(--muted);font-size:12.5px}
+.search-pill{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:8px 14px;color:var(--muted);font-size:12.5px;min-width:190px;transition:all var(--dur1)}
+.search-pill:hover{border-color:var(--pine);color:var(--ink)}
+.search-pill kbd{margin-left:auto;font-family:var(--font-mono);font-size:10.5px;background:var(--card2);border:1px solid var(--line);
+  border-radius:6px;padding:2px 6px}
+.hero-card{position:relative;overflow:hidden;border-radius:20px;padding:26px 26px 20px;color:#EAF5EE;
+  background:linear-gradient(135deg,var(--hero-a) 0%,var(--hero-b) 55%,var(--hero-c) 100%);
+  box-shadow:0 18px 44px -18px rgba(7,39,30,.55)}
+.hero-card::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.07) 50%,transparent 58%);
+  transform:translateX(-120%);animation:sheen 6s var(--ease-inout) infinite;pointer-events:none}
+@keyframes sheen{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.hero-card .caps{color:#9DC3AC}
+.hero-num{font-size:clamp(34px,4.6vw,46px);font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:6px 0 4px}
+.hero-row{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.hero-spark{margin-left:auto;opacity:.9}
+.hero-meta{display:flex;gap:0;margin-top:18px;border-top:1px solid rgba(255,255,255,.14);padding-top:14px;flex-wrap:wrap}
+.hero-meta>div{flex:1;min-width:120px;padding:0 14px;border-left:1px solid rgba(255,255,255,.12)}
+.hero-meta>div:first-child{border-left:none;padding-left:0}
+.hero-meta .k{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9DC3AC}
+.hero-meta .v{font-size:16px;font-weight:600;margin-top:2px}
+.hero-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(243,199,111,.16);color:#F3C76F;
+  font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat .val{font-size:25px;font-weight:600;letter-spacing:-.01em;margin:8px 0 6px}
+.stat .foot{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.qa-row{display:flex;gap:10px;flex-wrap:wrap}
+.qa{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:9px 16px 9px 10px;font-weight:700;font-size:12.5px;transition:all var(--dur1) var(--ease-out);box-shadow:var(--shadow)}
+.qa:hover{transform:translateY(-2px);border-color:var(--pine)}
+.qa:active{transform:scale(.97)}
+.qa .tile{width:28px;height:28px;border-radius:9px;display:grid;place-items:center}
+.insight{display:flex;gap:14px;align-items:center;background:var(--mari-soft);border:1px solid color-mix(in srgb,var(--mari) 30%,var(--line));
+  border-radius:16px;padding:14px 18px}
+.insight .bulb{width:38px;height:38px;flex:none;border-radius:12px;background:var(--mari);color:#241A05;display:grid;place-items:center}
+.insight b{font-size:13.5px}
+.insight p{font-size:12.5px;color:var(--muted);margin-top:1px}
+.insight .btn{margin-left:auto;flex:none}
+.dash-cols{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
+.list-card h4,.rail-card h4{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+.list-card h4 a,.rail-card h4 a{margin-left:auto;font-size:12px;color:var(--pine-text);text-decoration:none;font-weight:700}
+.tx{display:flex;align-items:center;gap:12px;padding:11px 8px;border-radius:12px;transition:background var(--dur1);position:relative}
+.tx:hover{background:var(--card2)}
+.tx .tile{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center}
+.tx .t{font-weight:600;font-size:13.5px}
+.tx .s{font-size:11.5px;color:var(--muted)}
+.tx .amt{margin-left:auto;font-weight:600;font-size:14px}
+.tx .amt.pos{color:var(--pine-text)}
+.tx .amt.neg{color:var(--ink)}
+.tx .amt.sky{color:var(--sky-text)}
+.tx .row-actions{position:absolute;right:8px;display:none;gap:4px}
+.tx:hover .row-actions{display:flex}
+.tx:hover .amt{opacity:0}
+.mini-btn{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--muted);transition:all var(--dur1)}
+.mini-btn:hover{color:var(--pine-text);border-color:var(--pine)}
+.mini-btn.del:hover{color:var(--flare-text);border-color:var(--flare)}
+.rail{display:grid;gap:16px}
+.bill{display:flex;align-items:center;gap:11px;padding:9px 6px;border-radius:12px}
+.bill .t{font-weight:600;font-size:13px}
+.bill .s{font-size:11.5px;color:var(--muted)}
+.bill .amt{margin-left:auto;font-weight:600;font-size:13.5px}
+.pay-btn{font-size:11.5px;font-weight:800;color:var(--mari-text);background:var(--mari-soft);border:1px solid color-mix(in srgb,var(--mari) 35%,transparent);
+  padding:6px 12px;border-radius:999px;transition:all var(--dur1);margin-left:10px}
+.pay-btn:hover{background:var(--mari);color:#241A05}
+.pay-btn.paid{background:var(--pine-soft);color:var(--pine-text);border-color:transparent;pointer-events:none}
+.budget-row{display:flex;align-items:center;gap:12px;padding:8px 4px}
+.budget-row .t{font-size:12.5px;font-weight:600}
+.budget-row .s{font-size:11px;color:var(--muted)}
+.ring-wrap{position:relative;width:44px;height:44px;flex:none}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-bg{stroke:var(--line)}
+.ring-fg{stroke:var(--pine);stroke-linecap:round;transition:stroke-dashoffset 1s var(--ease-out)}
+.ring-label{position:absolute;inset:0;display:grid;place-items:center;font-size:9.5px;font-weight:700;font-family:var(--font-mono)}
+.pro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pro-note{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;font-weight:600}
+.pro-note .lock{width:26px;height:26px;border-radius:8px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center}
+.alloc-bar{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:12px 0 10px}
+.alloc-bar span{transition:width 1s var(--ease-out)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--muted);font-weight:600}
+.legend i{width:8px;height:8px;border-radius:3px;display:inline-block;margin-right:5px}
+.dial{position:relative;width:110px;height:110px;margin:6px auto}
+.dial svg{transform:rotate(-90deg)}
+.dial .num{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-weight:700;font-family:var(--font-display)}
+.dial .num small{font-size:10px;color:var(--muted);font-weight:700;display:block;text-align:center}
+
+/* reveal / stagger */
+.reveal{opacity:0;transform:translateY(10px);animation:fadeUp .55s var(--ease-out) forwards;animation-delay:var(--d,0ms)}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+body.private .amt,body.private .hero-num,body.private .val,body.private .ring-label,body.private .dial .num{filter:blur(8px);transition:filter .2s}
+.amt,.hero-num,.val{transition:filter .2s}
+
+/* ============ PHONE MOCK ============ */
+.phone-wrap{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+.phone{width:340px;height:660px;flex:none;border-radius:40px;border:1px solid var(--line);background:var(--bg);
+  box-shadow:var(--shadow-hover),0 30px 60px -30px rgba(7,39,30,.35);position:relative;overflow:hidden}
+.phone-notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:22px;border-radius:99px;background:var(--card);border:1px solid var(--line);z-index:5}
+.screen{position:absolute;inset:0;padding:48px 16px 84px;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.mini-hero{border-radius:18px;padding:18px;color:#EAF5EE;background:linear-gradient(135deg,var(--hero-a),var(--hero-c));position:relative;overflow:hidden}
+.mini-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.07) 50%,transparent 58%);
+  transform:translateX(-120%);animation:sheen 6s var(--ease-inout) infinite}
+.mini-hero .caps{color:#9DC3AC;font-size:9.5px}
+.mini-hero .n{font-size:27px;font-weight:700;margin-top:3px}
+.mini-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini-stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.mini-stat .caps{font-size:9px}
+.mini-stat .v{font-size:16px;font-weight:600;margin-top:3px}
+.mini-list{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 10px;flex:1;overflow:hidden}
+.mini-list .tx{padding:8px 4px}
+.mini-list .tx .tile{width:32px;height:32px;border-radius:10px}
+.mini-list .tx .t{font-size:12px}
+.mini-list .tx .s{font-size:10px}
+.mini-list .tx .amt{font-size:12px}
+.bottom-nav{position:absolute;left:0;right:0;bottom:0;height:72px;background:var(--card);border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-around;padding:0 8px;z-index:6}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;font-weight:700;color:var(--muted);width:56px;padding:6px 0;border-radius:12px;transition:all var(--dur1)}
+.nav-item.on{color:var(--pine-text)}
+.nav-item:hover{background:var(--card2)}
+.fab{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);width:56px;height:56px;border-radius:18px;z-index:7;
+  background:var(--pine);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(14,81,56,.6),inset 0 1px 0 rgba(255,255,255,.2);
+  transition:all var(--dur2) var(--ease-out)}
+.fab:hover{transform:translateX(-50%) translateY(-2px) rotate(90deg)}
+.fab:active{transform:translateX(-50%) scale(.94)}
+.sheet-scrim{position:absolute;inset:0;background:rgba(7,20,14,.45);opacity:0;pointer-events:none;transition:opacity var(--dur3);z-index:8}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:24px 24px 0 0;z-index:9;
+  transform:translateY(105%);transition:transform var(--dur3) var(--ease-out);padding:14px 16px 18px;border-top:1px solid var(--line)}
+.phone.open .sheet{transform:none}
+.phone.open .sheet-scrim{opacity:1;pointer-events:auto}
+.grab{width:36px;height:4px;border-radius:99px;background:var(--line);margin:0 auto 12px}
+.seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;margin-bottom:12px}
+.seg button{flex:1;font-size:10.5px;font-weight:800;padding:6px 2px;border-radius:999px;color:var(--muted);transition:all var(--dur2)}
+.seg button.on{background:var(--pine);color:#fff}
+.amount-display{text-align:center;font-size:36px;font-weight:600;padding:6px 0 2px;letter-spacing:-.01em}
+.amount-display .cur{color:var(--muted);font-size:24px}
+.cat-chips{display:flex;gap:7px;overflow-x:auto;padding:8px 2px 12px;scrollbar-width:none}
+.cat-chips::-webkit-scrollbar{display:none}
+.cat-chip{flex:none;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:7px 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card2);color:var(--muted);transition:all var(--dur1)}
+.cat-chip.on{background:var(--pine-soft);border-color:var(--pine);color:var(--pine-text)}
+.freq{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.freq button{font-size:10.5px;font-weight:700;color:var(--sky-text);background:var(--sky-soft);padding:5px 10px;border-radius:999px;transition:all var(--dur1)}
+.freq button:hover{transform:translateY(-1px)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.key{height:48px;border-radius:14px;background:var(--card2);border:1px solid var(--line);font-size:19px;font-weight:600;
+  font-family:var(--font-mono);transition:all var(--dur1);display:grid;place-items:center}
+.key:hover{border-color:var(--pine)}
+.key:active{transform:scale(.93);background:var(--pine-soft)}
+.phone-notes{flex:1;min-width:260px;display:grid;gap:12px;align-content:start}
+.note-card{display:flex;gap:12px;align-items:flex-start}
+.note-card .n{width:26px;height:26px;flex:none;border-radius:9px;background:var(--pine-soft);color:var(--pine-text);display:grid;place-items:center;font-weight:800;font-size:12px}
+.note-card b{font-size:13.5px}
+.note-card p{font-size:12.5px;color:var(--muted)}
+
+/* ============ TOKENS SECTION ============ */
+.swatch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.swatch{border-radius:16px;border:1px solid var(--line);overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.swatch .col{height:64px}
+.swatch .meta{padding:10px 12px}
+.swatch .meta b{font-size:12.5px;display:block}
+.swatch .meta span{font-size:10.5px;color:var(--muted);font-family:var(--font-mono)}
+.type-table{width:100%;border-collapse:collapse}
+.type-table td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:baseline}
+.type-table td:last-child{text-align:right;color:var(--muted);font-size:11.5px;font-family:var(--font-mono)}
+.radius-row{display:flex;gap:14px;flex-wrap:wrap}
+.radius-demo{width:96px;height:72px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;
+  font-size:11px;font-weight:700;color:var(--muted);box-shadow:var(--shadow)}
+
+/* ============ COMPONENTS SECTION ============ */
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
+.comp-card h4{font-size:13px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.comp-card h4 .caps{font-size:9.5px}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toggle{width:46px;height:26px;border-radius:99px;background:var(--line);position:relative;transition:background var(--dur2);flex:none}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:99px;background:var(--card);
+  box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform var(--dur2) var(--ease-out)}
+.toggle.on{background:var(--pine)}
+.toggle.on::after{transform:translateX(20px)}
+.tabs-demo{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs-demo button{font-size:12.5px;font-weight:700;color:var(--muted);padding:9px 14px;position:relative;transition:color var(--dur1)}
+.tabs-demo button.on{color:var(--pine-text)}
+.tabs-demo button.on::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;border-radius:2px;background:var(--pine)}
+.empty{text-align:center;padding:26px 10px}
+.empty svg{margin-bottom:10px}
+.empty b{display:block;font-size:14px;margin-bottom:3px}
+.empty p{font-size:12px;color:var(--muted);margin-bottom:14px}
+.goal-ring{position:relative;width:120px;height:120px;margin:4px auto 10px}
+.goal-ring svg{transform:rotate(-90deg)}
+.goal-ring .lbl{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.goal-ring .lbl b{font-size:22px;font-family:var(--font-display)}
+.goal-ring .lbl small{font-size:10px;color:var(--muted);font-weight:700;display:block}
+.burst{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:2px;opacity:0;pointer-events:none}
+.burst.go{animation:pop .8s var(--ease-out) forwards}
+@keyframes pop{0%{opacity:1;transform:translate(-50%,-50%) rotate(0) translateY(0)}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) translateY(-64px)}}
+
+/* motion section */
+.motion-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.demo-list .tx{opacity:0}
+.demo-list.play .tx{animation:fadeUp .45s var(--ease-out) forwards;animation-delay:calc(var(--i)*40ms)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);z-index:99;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:12px 18px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;
+  box-shadow:var(--shadow-hover);opacity:0;transition:all var(--dur3) var(--ease-out);pointer-events:none}
+.toast.show{transform:translateX(-50%);opacity:1}
+.toast .ok{width:24px;height:24px;border-radius:8px;background:var(--pine-soft);color:var(--pine-text);display:grid;place-items:center;flex:none}
+footer{margin-top:70px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer b{color:var(--ink)}
+
+@media (max-width:900px){
+  .dash-cols,.stat-grid,.pro-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(3,1fr)}
+  .hero-meta>div{min-width:100px}
+}
+@media (max-width:640px){
+  .stat-grid{grid-template-columns:1fr}
+  .topnav{display:none}
+  main{padding:20px 14px 60px}
+  .dash{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  .hero-card::after,.mini-hero::after{display:none}
+}
+</style>
+<style id="v3">
+/* ===== v3: money colours are FIXED, brand colour is themeable ===== */
+:root{--in:#0B7A50}
+html[data-mode="dark"]{--in:#5CC79A}
+.tx .amt.pos,.pos{color:var(--in)!important}
+
+/* Theme 2: Neel (indigo) */
+html[data-ui="neel"]{--bg:#F5F5FC;--card:#FFFFFF;--card2:#EFEEFA;--ink:#17163A;--muted:#5A5878;--line:#E2E0F2;
+ --pine:#4F46E5;--pine-strong:#3730A3;--pine-soft:#ECEBFE;--pine-text:#3730A3;--hero-a:#4338CA;--hero-b:#2E2596;--hero-c:#17115C}
+html[data-ui="neel"][data-mode="dark"]{--bg:#0C0B18;--card:#151428;--card2:#1E1C38;--ink:#EEEDFB;--muted:#A19FC0;--line:#2A2848;
+ --pine:#6A5FF0;--pine-strong:#584DD8;--pine-soft:#232150;--pine-text:#B3ADFF}
+/* Theme 3: Gulal (plum) */
+html[data-ui="gulal"]{--bg:#FBF5F8;--card:#FFFFFF;--card2:#F8ECF2;--ink:#2A1223;--muted:#725866;--line:#EFDDE6;
+ --pine:#A21D6B;--pine-strong:#7E1453;--pine-soft:#FBE8F2;--pine-text:#8A185B;--hero-a:#962069;--hero-b:#641354;--hero-c:#2E0A33}
+html[data-ui="gulal"][data-mode="dark"]{--bg:#140A12;--card:#1F101C;--card2:#2B1627;--ink:#F8EAF3;--muted:#BE9FB2;--line:#3C2036;
+ --pine:#C03A85;--pine-strong:#A42D70;--pine-soft:#3A1830;--pine-text:#F29AC9}
+
+/* theme picker */
+.ui-pick{display:flex;gap:6px}
+.ui-pick button{width:26px;height:26px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);transition:transform var(--dur1) var(--ease-out)}
+.ui-pick button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink);transform:scale(1.12)}
+
+/* aurora drift behind the hero number */
+.v3-aurora{position:relative;overflow:hidden;isolation:isolate}
+.v3-aurora::before{content:"";position:absolute;inset:-60%;z-index:-1;pointer-events:none;
+ background:radial-gradient(circle at 30% 40%,rgba(255,255,255,.20),transparent 28%),radial-gradient(circle at 70% 60%,rgba(243,199,111,.22),transparent 30%);
+ animation:v3drift 14s ease-in-out infinite alternate}
+@keyframes v3drift{from{transform:translate(-8%,-4%) rotate(0)}to{transform:translate(8%,6%) rotate(18deg)}}
+
+/* pointer spotlight on cards */
+.card{position:relative}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity var(--dur2);
+ background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--pine) 11%,transparent),transparent 70%)}
+.card:hover::after{opacity:1}
+
+::view-transition-old(root),::view-transition-new(root){animation-duration:420ms}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:700px){.ui-pick button{width:32px;height:32px}}
+</style>
+</head>
+<body data-lens="essentials">
+
+<!-- ================= TOP BAR ================= -->
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 4h12M6 8h12M9 4c4 0 6 1.5 6 4s-2 4-6 4l7 8"/></svg>
+      </div>
+      <div>KhataGHAR<small>CALM MONEY · DESIGN v2</small></div>
+    </div>
+    <nav class="topnav">
+      <a href="#dashboard">Dashboard</a><a href="#quickadd">Quick Add</a><a href="#tokens">Tokens</a><a href="#components">Components</a><a href="#motion">Motion</a>
+    </nav>
+    <div class="lens-switch" role="tablist" aria-label="Interface lens">
+      <button id="lensEss" class="on" onclick="setLens('essentials')">Essentials</button>
+      <button id="lensPro" onclick="setLens('pro')">Pro</button>
+    </div>
+    <button class="icon-btn" id="privacyBtn" title="Privacy blur" aria-label="Toggle privacy blur" onclick="togglePrivacy()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+    <button class="icon-btn" id="modeBtn" title="Light / dark" aria-label="Toggle dark mode" onclick="toggleMode()">
+      <svg id="modeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+  </div>
+</div>
+
+<main>
+  <!-- ================= INTRO ================= -->
+  <p class="caps reveal" style="--d:0ms">DESIGN DIRECTION · INTERACTIVE PREVIEW</p>
+  <h1 class="hero-title reveal" style="--d:60ms">Calm Money.<br><em>One hero number, quiet everything else.</em></h1>
+  <p class="lede reveal" style="--d:120ms">Warm paper, deep pine, a single marigold signal. This is your existing brand — refined, not replaced.
+  Toggle <b>Essentials ↔ Pro</b> to see progressive disclosure, flip <b>light ↔ dark</b>, tap the <b>eye</b> for privacy blur,
+  and open the <b>＋ FAB</b> on the phone to try the amount-first entry sheet. Everything here maps 1:1 to the redesign spec.</p>
+
+  <!-- ================= DASHBOARD ================= -->
+  <section class="section" id="dashboard">
+    <div class="section-head"><h2>Home — redesigned</h2><span class="tag">Essentials lens</span></div>
+    <p class="section-sub">One gradient hero. Three quiet stats. One insight that ends in an action. Recent money on the left, commitments on the right. Pro widgets appear only when you ask for them.</p>
+
+    <div class="frame reveal" style="--d:150ms">
+      <div class="frame-chrome"><span class="c"></span><span class="c"></span><span class="c"></span><span class="url">khataghar.app / home</span></div>
+      <div class="dash">
+        <div class="dash-top">
+          <div><h3>Good evening, Krrish</h3><span class="date">Thursday, 11 December 2026</span></div>
+          <button class="search-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            Search anything… <kbd>Ctrl K</kbd>
+          </button>
+        </div>
+
+        <!-- HERO -->
+        <div class="hero-card">
+          <span class="caps">TOTAL NET WORTH</span>
+          <div class="hero-row">
+            <div>
+              <div class="hero-num mono amt" data-count="4872310" data-prefix="₹">₹0</div>
+              <span class="hero-chip">▲ 2.4% <span style="opacity:.75;font-weight:600">this month</span></span>
+            </div>
+            <svg class="hero-spark" width="220" height="64" viewBox="0 0 220 64" fill="none" aria-hidden="true">
+              <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#F3C76F" stop-opacity=".28"/><stop offset="1" stop-color="#F3C76F" stop-opacity="0"/>
+              </linearGradient></defs>
+              <path d="M0 52 L20 48 L40 50 L60 42 L80 44 L100 34 L120 36 L140 26 L160 28 L180 18 L200 20 L220 10 L220 64 L0 64 Z" fill="url(#hg)"/>
+              <path d="M0 52 L20 48 L40 50 L60 42 L80 44 L100 34 L120 36 L140 26 L160 28 L180 18 L200 20 L220 10" stroke="#F3C76F" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="220" cy="10" r="3.5" fill="#F3C76F"/>
+            </svg>
+          </div>
+          <div class="hero-meta">
+            <div><div class="k">Accounts</div><div class="v mono amt" data-count="684230" data-prefix="₹">₹0</div></div>
+            <div><div class="k">Invested</div><div class="v mono amt" data-count="4215000" data-prefix="₹">₹0</div></div>
+            <div><div class="k">Debt</div><div class="v mono amt" data-count="3240000" data-prefix="−₹">−₹0</div></div>
+            <div><div class="k">People net</div><div class="v mono amt" data-count="13080" data-prefix="+₹">+₹0</div></div>
+          </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="stat-grid">
+          <div class="card hoverable stat reveal" style="--d:200ms">
+            <span class="caps">AVAILABLE TO SPEND</span>
+            <div class="val mono amt" data-count="184230" data-prefix="₹">₹0</div>
+            <div class="foot"><span class="chip mari"><span class="dot"></span>₹28,500 due soon</span>
+              <svg width="72" height="26" viewBox="0 0 72 26" fill="none"><path d="M0 18 L12 16 L24 19 L36 12 L48 14 L60 8 L72 10" stroke="var(--mari)" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+          <div class="card hoverable stat reveal" style="--d:260ms">
+            <span class="caps">SPENT THIS MONTH</span>
+            <div class="val mono amt" data-count="62410" data-prefix="₹">₹0</div>
+            <div class="foot"><span class="chip flare">▼ 8% vs Nov</span>
+              <svg width="72" height="26" viewBox="0 0 72 26" fill="none"><path d="M0 8 L12 12 L24 10 L36 16 L48 13 L60 19 L72 17" stroke="var(--flare)" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+          <div class="card hoverable stat reveal" style="--d:320ms">
+            <span class="caps">GOALS FUNDED</span>
+            <div class="val mono amt" data-count="310000" data-prefix="₹">₹0</div>
+            <div class="foot"><span class="chip sky">3 of 5 on track</span>
+              <svg width="72" height="26" viewBox="0 0 72 26" fill="none"><path d="M0 20 L12 18 L24 15 L36 14 L48 10 L60 8 L72 5" stroke="var(--sky)" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="qa-row reveal" style="--d:360ms">
+          <button class="qa"><span class="tile" style="background:var(--flare-soft);color:var(--flare-text)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14m-7-7 7 7 7-7"/></svg></span>Spend</button>
+          <button class="qa"><span class="tile" style="background:var(--pine-soft);color:var(--pine-text)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></span>Earn</button>
+          <button class="qa"><span class="tile" style="background:var(--sky-soft);color:var(--sky-text)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h13l-3-3m6 13H7l3 3"/></svg></span>Move</button>
+          <button class="qa"><span class="tile" style="background:var(--pine-soft);color:var(--pine-text)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5"/></svg></span>Invest</button>
+          <button class="qa"><span class="tile" style="background:var(--mari-soft);color:var(--mari-text)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5M16 4.6a3.5 3.5 0 0 1 0 6.8M17.5 15c2.3.4 3.7 1.9 4.2 5"/></svg></span>Udhar</button>
+        </div>
+
+        <!-- INSIGHT -->
+        <div class="insight reveal" style="--d:400ms">
+          <div class="bulb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3Z"/></svg></div>
+          <div><b>Prepay ₹5,000/mo on your home loan → save ₹11.2L interest</b>
+          <p>…and finish 4 years 2 months early. Your simulator already computed this — now it finds you.</p></div>
+          <button class="btn attention sm">Show me</button>
+        </div>
+
+        <!-- MAIN COLS -->
+        <div class="dash-cols">
+          <div class="card list-card reveal" style="--d:440ms">
+            <h4>Recent entries <a href="#quickadd">View all →</a></h4>
+            <div style="margin-top:8px">
+              <div class="tx"><span class="tile" style="background:var(--flare-soft);color:var(--flare-text)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14l-1.5 12h-11L5 8Zm3 0a4 4 0 0 1 8 0"/></svg></span>
+                <div><div class="t">Groceries — BigBasket</div><div class="s">HDFC ····4521 · Household · 6:42 pm</div></div>
+                <span class="amt neg">−₹2,340</span>
+                <span class="row-actions"><button class="mini-btn" title="Edit">✎</button><button class="mini-btn del" title="Delete">🗑</button></span></div>
+              <div class="tx"><span class="tile" style="background:var(--pine-soft);color:var(--pine-text)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5"/></svg></span>
+                <div><div class="t">SIP — Nippon Small Cap</div><div class="s">Auto-invest · 250 units @ ₹20.0 · today</div></div>
+                <span class="amt sky">⇄ ₹5,000</span>
+                <span class="row-actions"><button class="mini-btn">✎</button><button class="mini-btn del">🗑</button></span></div>
+              <div class="tx"><span class="tile" style="background:var(--pine-soft);color:var(--pine-text)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+                <div><div class="t">Salary — December</div><div class="s">HDFC ····4521 · Income · 1 Dec</div></div>
+                <span class="amt pos">+₹1,85,000</span>
+                <span class="row-actions"><button class="mini-btn">✎</button><button class="mini-btn del">🗑</button></span></div>
+              <div class="tx"><span class="tile" style="background:var(--mari-soft);color:var(--mari-text)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5M16 4.6a3.5 3.5 0 0 1 0 6.8"/></svg></span>
+                <div><div class="t">Lent to Rahul</div><div class="s">UPI · People ledger · 9 Dec</div></div>
+                <span class="amt neg">−₹5,000</span>
+                <span class="row-actions"><button class="mini-btn">✎</button><button class="mini-btn del">🗑</button></span></div>
+              <div class="tx"><span class="tile" style="background:var(--flare-soft);color:var(--flare-text)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11h16M6 11V7a6 6 0 0 1 12 0v4m-14 0 1 9h12l1-9"/></svg></span>
+                <div><div class="t">Chai + samosa</div><div class="s">Cash · Food &amp; drinks · 8 Dec</div></div>
+                <span class="amt neg">−₹60</span>
+                <span class="row-actions"><button class="mini-btn">✎</button><button class="mini-btn del">🗑</button></span></div>
+            </div>
+          </div>
+
+          <div class="rail">
+            <div class="card rail-card reveal" style="--d:480ms">
+              <h4>Due soon</h4>
+              <div class="bill" id="billRow1">
+                <span class="tile" style="width:34px;height:34px;border-radius:10px;background:var(--mari-soft);color:var(--mari-text);display:grid;place-items:center;flex:none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11 12 4l9 7m-16 0v9h14v-9M9 20v-6h6v6"/></svg></span>
+                <div><div class="t">Rent — December</div><div class="s">Due in 3 days · Household</div></div>
+                <span class="amt">₹18,000</span>
+                <button class="pay-btn" onclick="markPaid(this)">Pay</button>
+              </div>
+              <div class="bill">
+                <span class="tile" style="width:34px;height:34px;border-radius:10px;background:var(--flare-soft);color:var(--flare-text);display:grid;place-items:center;flex:none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></span>
+                <div><div class="t">Home loan EMI</div><div class="s">Due 15 Dec · auto-linked</div></div>
+                <span class="amt">₹32,450</span>
+                <button class="pay-btn" onclick="markPaid(this)">Pay</button>
+              </div>
+            </div>
+
+            <div class="card rail-card reveal" style="--d:520ms">
+              <h4>Budgets <a href="#components">December</a></h4>
+              <div class="budget-row">
+                <div class="ring-wrap"><svg width="44" height="44" viewBox="0 0 44 44"><circle class="ring-bg" cx="22" cy="22" r="18" fill="none" stroke-width="5"/><circle class="ring-fg" cx="22" cy="22" r="18" fill="none" stroke-width="5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" data-pct="68"/></svg><span class="ring-label">68%</span></div>
+                <div><div class="t">Groceries</div><div class="s">₹6,800 of ₹10,000 · <b style="color:var(--mari-text)">₹2,100 committed</b></div></div>
+              </div>
+              <div class="budget-row">
+                <div class="ring-wrap"><svg width="44" height="44" viewBox="0 0 44 44"><circle class="ring-bg" cx="22" cy="22" r="18" fill="none" stroke-width="5"/><circle class="ring-fg" cx="22" cy="22" r="18" fill="none" stroke-width="5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" data-pct="41" style="stroke:var(--sky)"/></svg><span class="ring-label">41%</span></div>
+                <div><div class="t">Eating out</div><div class="s">₹1,640 of ₹4,000</div></div>
+              </div>
+              <div class="budget-row">
+                <div class="ring-wrap"><svg width="44" height="44" viewBox="0 0 44 44"><circle class="ring-bg" cx="22" cy="22" r="18" fill="none" stroke-width="5"/><circle class="ring-fg" cx="22" cy="22" r="18" fill="none" stroke-width="5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" data-pct="92" style="stroke:var(--flare)"/></svg><span class="ring-label">92%</span></div>
+                <div><div class="t">Fuel</div><div class="s">₹2,760 of ₹3,000 · almost there</div></div>
+              </div>
+            </div>
+
+            <div class="card rail-card reveal" style="--d:560ms">
+              <h4>People</h4>
+              <div class="bill">
+                <span class="tile" style="width:34px;height:34px;border-radius:99px;background:var(--sky-soft);color:var(--sky-text);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none">R</span>
+                <div><div class="t">Rahul</div><div class="s">owes you · since 9 Dec</div></div>
+                <span class="amt" style="color:var(--pine-text)">+₹5,000</span>
+                <button class="pay-btn" style="color:var(--sky-text);background:var(--sky-soft);border-color:transparent" onclick="showToast('Reminder sent to Rahul 👋')">Remind</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRO ONLY -->
+        <div class="pro-only pro-grid">
+          <div class="card hoverable" style="text-align:center">
+            <span class="caps">FINANCIAL HEALTH</span>
+            <div class="dial"><svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="var(--line)" stroke-width="9"/><circle class="ring-fg" cx="55" cy="55" r="46" fill="none" stroke-width="9" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" data-pct="82"/></svg>
+              <div class="num">82<small>STRONG</small></div></div>
+            <span class="chip pine">Emergency fund: 8.2 months ✓</span>
+          </div>
+          <div class="card hoverable">
+            <span class="caps">ALLOCATION</span>
+            <div class="alloc-bar">
+              <span style="width:46%;background:var(--pine)"></span><span style="width:24%;background:var(--sky)"></span>
+              <span style="width:18%;background:var(--mari)"></span><span style="width:12%;background:var(--flare)"></span>
+            </div>
+            <div class="legend">
+              <span><i style="background:var(--pine)"></i>Equity 46%</span><span><i style="background:var(--sky)"></i>Debt/Gold 24%</span>
+              <span><i style="background:var(--mari)"></i>Property 18%</span><span><i style="background:var(--flare)"></i>Cash 12%</span>
+            </div>
+            <p style="font-size:12px;color:var(--muted);margin-top:12px">Rebalanced view across all vaults · tap to drill into any slice.</p>
+          </div>
+          <div class="card hoverable">
+            <span class="caps">HOUSEHOLD RUNWAY</span>
+            <div class="val mono" style="font-size:30px;font-weight:600;margin:10px 0 4px">18.4 <small style="font-size:13px;color:var(--muted)">months</small></div>
+            <span class="chip pine">▲ 1.6 vs last quarter</span>
+            <p style="font-size:12px;color:var(--muted);margin-top:12px">If income stopped today, at your real 8-month burn rate.</p>
+          </div>
+        </div>
+        <div class="pro-note essentials-only" id="proNote">
+          <span class="lock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          Health score, allocation &amp; runway live in <b>&nbsp;Pro&nbsp;</b> — flip the toggle above. Same data, calmer home.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUICK ADD ================= -->
+  <section class="section" id="quickadd">
+    <div class="section-head"><h2>Quick Add — amount-first</h2><span class="tag">Try it live</span></div>
+    <p class="section-sub">Tap the green ＋ on the phone. Type an amount, pick a category chip (or a frequent-entry shortcut), save.
+    Details like splits, attachments and links hide behind one expander in the real app. 80% of entries = 2 taps + 3 digits.</p>
+
+    <div class="phone-wrap">
+      <div class="phone" id="phone">
+        <div class="phone-notch"></div>
+        <div class="screen">
+          <div class="mini-hero">
+            <span class="caps">NET WORTH</span>
+            <div class="n mono amt" data-count="4872310" data-prefix="₹">₹0</div>
+            <span class="hero-chip" style="font-size:10px">▲ 2.4% this month</span>
+          </div>
+          <div class="mini-stat-row">
+            <div class="mini-stat"><span class="caps">SPENDABLE</span><div class="v mono amt" data-count="184230" data-prefix="₹">₹0</div></div>
+            <div class="mini-stat"><span class="caps">SPENT TODAY</span><div class="v mono amt" id="todaySpent" data-count="2400" data-prefix="₹">₹0</div></div>
+          </div>
+          <div class="mini-list">
+            <div class="tx"><span class="tile" style="background:var(--flare-soft);color:var(--flare-text)">🛒</span><div><div class="t">BigBasket</div><div class="s">HDFC · 6:42 pm</div></div><span class="amt neg">−₹2,340</span></div>
+            <div class="tx"><span class="tile" style="background:var(--mari-soft);color:var(--mari-text)">☕</span><div><div class="t">Chai</div><div class="s">Cash · 5:10 pm</div></div><span class="amt neg">−₹20</span></div>
+            <div class="tx"><span class="tile" style="background:var(--sky-soft);color:var(--sky-text)">🚇</span><div><div class="t">Metro</div><div class="s">UPI · 9:02 am</div></div><span class="amt neg">−₹40</span></div>
+          </div>
+        </div>
+        <div class="bottom-nav">
+          <button class="nav-item on"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11 12 4l9 7m-16 0v9h14v-9"/></svg>Home</button>
+          <button class="nav-item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Money</button>
+          <span style="width:56px"></span>
+          <button class="nav-item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5M16 4.6a3.5 3.5 0 0 1 0 6.8"/></svg>People</button>
+          <button class="nav-item"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>More</button>
+        </div>
+        <button class="fab" id="fab" aria-label="Add entry" onclick="openSheet()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="sheet-scrim" onclick="closeSheet()"></div>
+        <div class="sheet" role="dialog" aria-label="Quick add entry">
+          <div class="grab"></div>
+          <div class="seg" id="modeSeg">
+            <button class="on">Spend</button><button onclick="segPick(this)">Earn</button><button onclick="segPick(this)">Move</button><button onclick="segPick(this)">Invest</button><button onclick="segPick(this)">Udhar</button>
+          </div>
+          <div class="amount-display mono"><span class="cur">₹</span><span id="amtVal">0</span></div>
+          <div class="freq">
+            <button onclick="freq(20,'Chai')">☕ Chai ₹20</button>
+            <button onclick="freq(32,'Milk')">🥛 Milk ₹32</button>
+            <button onclick="freq(40,'Metro')">🚇 Metro ₹40</button>
+          </div>
+          <div class="cat-chips">
+            <button class="cat-chip on">🛒 Groceries</button><button class="cat-chip" onclick="catPick(this)">🍜 Food</button>
+            <button class="cat-chip" onclick="catPick(this)">⛽ Fuel</button><button class="cat-chip" onclick="catPick(this)">🏠 Home</button>
+            <button class="cat-chip" onclick="catPick(this)">💊 Health</button>
+          </div>
+          <div class="keypad" id="keypad">
+            <button class="key">1</button><button class="key">2</button><button class="key">3</button>
+            <button class="key">4</button><button class="key">5</button><button class="key">6</button>
+            <button class="key">7</button><button class="key">8</button><button class="key">9</button>
+            <button class="key">.</button><button class="key">0</button><button class="key" id="backspace">⌫</button>
+          </div>
+          <button class="btn primary lg block" onclick="saveEntry()">Save entry</button>
+          <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:9px">＋ Add details · date, note, splits, receipt</p>
+        </div>
+      </div>
+
+      <div class="phone-notes">
+        <div class="card note-card"><span class="n">1</span><div><b>Amount first, always</b><p>The keypad is the hero — not a form. Mode pills are 5, not 7 (redeem lives inside Invest; loans get their own context entry).</p></div></div>
+        <div class="card note-card"><span class="n">2</span><div><b>Frequent entries = one tap</b><p>Chai ₹20, milk ₹32 — learned from history. This is the single biggest daily-speed win for a khata app.</p></div></div>
+        <div class="card note-card"><span class="n">3</span><div><b>Smart defaults</b><p>Last account + predicted category pre-selected. “Add details” hides splits/attachments/links until wanted.</p></div></div>
+        <div class="card note-card"><span class="n">4</span><div><b>Save = feedback</b><p>Sheet slides away, the amount flies into “Spent today”, the number counts up. Try it — the phone's stat updates.</p></div></div>
+        <div class="card note-card"><span class="n">5</span><div><b>Mobile nav = 5 destinations</b><p>Home · Money · ＋ · People · More. Grow/Reports/Docs/Notes live in More until the user flips on Pro.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TOKENS ================= -->
+  <section class="section" id="tokens">
+    <div class="section-head"><h2>Design tokens</h2><span class="tag">Single source of truth</span></div>
+    <p class="section-sub">Every component reads these variables — nothing hardcodes slate/amber/emerald again. This is what makes all 4 curated themes actually work. Toggle dark mode to watch every token flip.</p>
+
+    <div class="swatch-grid">
+      <div class="swatch"><div class="col" style="background:linear-gradient(135deg,#0E5138,#07271E)"></div><div class="meta"><b>Hero Pine</b><span>#0E5138 → #07271E</span></div></div>
+      <div class="swatch"><div class="col" style="background:var(--pine)"></div><div class="meta"><b>Pine · action/positive</b><span>#12855A / #3FA87C</span></div></div>
+      <div class="swatch"><div class="col" style="background:var(--mari)"></div><div class="meta"><b>Marigold · attention</b><span>#E8940A / #F3B33C</span></div></div>
+      <div class="swatch"><div class="col" style="background:var(--flare)"></div><div class="meta"><b>Flare · debt/outflow</b><span>#D6455D / #F08A9B</span></div></div>
+      <div class="swatch"><div class="col" style="background:var(--sky)"></div><div class="meta"><b>Sky · people/info</b><span>#388DCB / #7CC0EE</span></div></div>
+      <div class="swatch"><div class="col" style="background:var(--bg);border-bottom:1px solid var(--line)"></div><div class="meta"><b>Paper / Midnight</b><span>#F4F1E8 / #0A0F0C</span></div></div>
+      <div class="swatch"><div class="col" style="background:var(--card);border-bottom:1px solid var(--line)"></div><div class="meta"><b>Card</b><span>#FFFDF7 / #121A15</span></div></div>
+      <div class="swatch"><div class="col" style="background:var(--ink)"></div><div class="meta"><b>Ink</b><span>#17251D / #E9F2EC</span></div></div>
+    </div>
+
+    <div class="comp-grid" style="margin-top:16px">
+      <div class="card comp-card">
+        <h4>Type scale <span class="caps">2 fonts, self-hosted</span></h4>
+        <table class="type-table">
+          <tr><td class="display" style="font-size:34px;font-weight:700">₹48,72,310</td><td>Hero · 40/700 mono</td></tr>
+          <tr><td class="display" style="font-size:24px;font-weight:800">Screen title</td><td>Display · 24/800</td></tr>
+          <tr><td class="display" style="font-size:15px;font-weight:700">Card title</td><td>Display · 15/700</td></tr>
+          <tr><td style="font-size:14px">Body text — calm, readable, 1.55 line height.</td><td>Plex Sans · 14/400</td></tr>
+          <tr><td class="caps">LABEL / CAPS</td><td>11/700 · +0.08em</td></tr>
+        </table>
+        <p style="font-size:12px;color:var(--muted);margin-top:12px">Bricolage Grotesque (display) + IBM Plex Sans (body) + mono digits. Drop Jakarta &amp; JetBrains. Self-host woff2 → fixes the privacy leak <i>and</i> offline typography.</p>
+      </div>
+      <div class="card comp-card">
+        <h4>Shape &amp; elevation</h4>
+        <div class="radius-row">
+          <div class="radius-demo" style="border-radius:20px">card · 20</div>
+          <div class="radius-demo" style="border-radius:14px">inner · 14</div>
+          <div class="radius-demo" style="border-radius:12px">btn · 12</div>
+          <div class="radius-demo" style="border-radius:999px">chip · full</div>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:14px">Light: hairline + whisper shadow. Dark: hairline only, inset top highlight. Hover lifts 2px; press scales .97–.99. Spacing on a 4px grid; card padding 20; section gap 24.</p>
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+          <span class="chip pine"><span class="dot"></span>on track</span>
+          <span class="chip mari"><span class="dot"></span>due soon</span>
+          <span class="chip flare"><span class="dot"></span>overdue</span>
+          <span class="chip sky"><span class="dot"></span>custody</span>
+          <span class="chip muted"><span class="dot"></span>pending</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMPONENTS ================= -->
+  <section class="section" id="components">
+    <div class="section-head"><h2>Component library</h2><span class="tag">Rewrite these first</span></div>
+    <p class="section-sub">Your Button/Card/StatCard already have the right bones — this is the refined skin. Every state below is specified in the redesign doc with exact values.</p>
+
+    <div class="comp-grid">
+      <div class="card comp-card">
+        <h4>Buttons</h4>
+        <div class="btn-row">
+          <button class="btn primary">Primary</button>
+          <button class="btn attention">Pay now</button>
+          <button class="btn secondary">Secondary</button>
+          <button class="btn ghost">Ghost</button>
+        </div>
+        <div class="btn-row" style="margin-top:10px">
+          <button class="btn danger">Delete</button>
+          <button class="btn danger-solid">Confirm delete</button>
+          <button class="btn primary sm">Small</button>
+          <button class="btn primary lg">Large · 48px</button>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:12px">Marigold is reserved for attention CTAs only — scarcity is what makes it eye-catching. Loading morphs in place; width never jumps.</p>
+      </div>
+
+      <div class="card comp-card">
+        <h4>Inputs &amp; controls</h4>
+        <div class="field"><label>Account name</label><input value="HDFC Savings ····4521"></div>
+        <div style="display:flex;gap:14px;align-items:center;margin-top:14px">
+          <button class="toggle on" onclick="this.classList.toggle('on')" aria-label="demo toggle"></button>
+          <span style="font-size:12.5px;font-weight:600">Auto-lock after 5 min</span>
+          <div class="tabs-demo" style="margin-left:auto"><button class="on">Month</button><button>Quarter</button><button>FY</button></div>
+        </div>
+      </div>
+
+      <div class="card comp-card">
+        <h4>Goal ring — signature moment</h4>
+        <div class="goal-ring" id="goalRing">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="10"/>
+            <circle id="goalFg" class="ring-fg" cx="60" cy="60" r="50" fill="none" stroke-width="10" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" data-pct="72" style="stroke:var(--sky)"/>
+          </svg>
+          <div class="lbl"><div><b id="goalPct">72%</b><small>BIKE FUND · ₹86,400 / ₹1,20,000</small></div></div>
+        </div>
+        <button class="btn secondary sm block" onclick="completeGoal()">Simulate final contribution →</button>
+        <p style="font-size:12px;color:var(--muted);margin-top:10px;text-align:center">Ring closes → 8-particle tick burst → “Funded” badge. Once per goal. Subtle, not confetti-cannon.</p>
+      </div>
+
+      <div class="card comp-card">
+        <h4>Empty state</h4>
+        <div class="empty">
+          <svg width="72" height="56" viewBox="0 0 72 56" fill="none" stroke="var(--pine)" stroke-width="2" stroke-linecap="round">
+            <rect x="10" y="10" width="52" height="38" rx="8" opacity=".35"/><path d="M22 28h28M22 36h16"/><circle cx="56" cy="14" r="9" fill="var(--pine-soft)" stroke="var(--pine)"/><path d="M56 10v8m-4-4h8"/>
+          </svg>
+          <b>No entries yet</b>
+          <p>Your ledger is a blank page. Add your first ₹ — it takes ten seconds.</p>
+          <button class="btn primary sm" onclick="openSheet();document.getElementById('quickadd').scrollIntoView()">Add first entry</button>
+        </div>
+      </div>
+
+      <div class="card comp-card">
+        <h4>Toast (replaces all 35 alert() calls)</h4>
+        <div class="btn-row">
+          <button class="btn secondary sm" onclick="showToast('Entry deleted — Undo available for 5s')">Delete → undo toast</button>
+          <button class="btn secondary sm" onclick="showToast('Balances verified against ledger ✓')">Reconcile toast</button>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:12px">Deletes don't ask permission — they offer undo. The ledger reversal you already built makes this safe.</p>
+      </div>
+
+      <div class="card comp-card">
+        <h4>Transaction row states</h4>
+        <div class="tx"><span class="tile" style="background:var(--pine-soft);color:var(--pine-text)">💰</span><div><div class="t">Salary</div><div class="s">income · right-aligned mono</div></div><span class="amt pos">+₹1,85,000</span></div>
+        <div class="tx"><span class="tile" style="background:var(--flare-soft);color:var(--flare-text)">🛒</span><div><div class="t">Groceries</div><div class="s">expense · hover me for actions</div></div><span class="amt neg">−₹2,340</span>
+          <span class="row-actions"><button class="mini-btn">✎</button><button class="mini-btn del">🗑</button></span></div>
+        <div class="tx"><span class="tile" style="background:var(--sky-soft);color:var(--sky-text)">⇄</span><div><div class="t">SIP investment</div><div class="s">transfer · net-worth neutral</div></div><span class="amt sky">⇄ ₹5,000</span></div>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px">Mobile: swipe right = edit, left = delete (with haptic tick). Desktop: hover actions, as here.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MOTION ================= -->
+  <section class="section" id="motion">
+    <div class="section-head"><h2>Motion system</h2><span class="tag">150 / 240 / 400 ms</span></div>
+    <p class="section-sub">One easing family — <code class="mono" style="font-size:12px">cubic-bezier(.22,.9,.3,1)</code> — already in your CSS. Standardize it, stagger lists at 40ms, count up every number, and respect reduced-motion. Replay the demos:</p>
+    <div class="motion-grid">
+      <div class="card comp-card">
+        <h4>Staggered list entrance <button class="btn ghost sm" style="margin-left:auto" onclick="replayStagger()">↻ Replay</button></h4>
+        <div class="demo-list play" id="staggerList">
+          <div class="tx" style="--i:0"><span class="tile" style="background:var(--flare-soft)">🛒</span><div><div class="t">BigBasket</div><div class="s">40ms apart</div></div><span class="amt neg">−₹2,340</span></div>
+          <div class="tx" style="--i:1"><span class="tile" style="background:var(--mari-soft)">☕</span><div><div class="t">Chai</div><div class="s">fade + 8px rise</div></div><span class="amt neg">−₹20</span></div>
+          <div class="tx" style="--i:2"><span class="tile" style="background:var(--sky-soft)">🚇</span><div><div class="t">Metro</div><div class="s">cap at 8 items</div></div><span class="amt neg">−₹40</span></div>
+          <div class="tx" style="--i:3"><span class="tile" style="background:var(--pine-soft)">💰</span><div><div class="t">Salary</div><div class="s">then static</div></div><span class="amt pos">+₹1,85,000</span></div>
+        </div>
+      </div>
+      <div class="card comp-card">
+        <h4>Count-up <button class="btn ghost sm" style="margin-left:auto" onclick="runCountUps(true)">↻ Replay</button></h4>
+        <div class="stat" style="padding:8px 4px"><span class="caps">NET WORTH</span><div class="val mono amt" data-count="4872310" data-prefix="₹">₹0</div>
+        <span class="chip pine">▲ 2.4%</span></div>
+        <p style="font-size:12px;color:var(--muted);margin-top:10px">600ms easeOutCubic on every amount change — you already have AnimatedNumber; make it universal.</p>
+      </div>
+      <div class="card comp-card hoverable">
+        <h4>Hover / press physics</h4>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px">This card lifts 2px on hover, settles on press. Buttons scale .97. The FAB rotates 90° and morphs into the sheet. Small, consistent, physical.</p>
+        <div class="btn-row"><button class="btn primary">Press me</button><button class="btn secondary">Me too</button></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <b>KhataGHAR · Calm Money v2</b>
+    <span>Companion docs: <span class="mono">KhataGHAR_Audit_and_Roadmap.md</span> · <span class="mono">KhataGHAR_UI_Redesign_Spec.md</span></span>
+    <span style="margin-left:auto">Preview uses system fonts — the real app self-hosts Bricolage Grotesque + IBM Plex Sans.</span>
+  </footer>
+</main>
+
+<div class="toast" id="toast"><span class="ok">✓</span><span id="toastMsg">Saved</span></div>
+
+<script>
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>new Intl.NumberFormat('en-IN',{maximumFractionDigits:0}).format(n);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- theme ---------- */
+function toggleMode(){
+  const h=document.documentElement;
+  h.dataset.mode=h.dataset.mode==='light'?'dark':'light';
+  $('#modeIcon').innerHTML=h.dataset.mode==='dark'
+    ?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+    :'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>';
+}
+/* ---------- lens ---------- */
+function setLens(l){
+  document.body.dataset.lens=l;
+  $('#lensEss').classList.toggle('on',l==='essentials');
+  $('#lensPro').classList.toggle('on',l==='pro');
+  $$('.pro-only').forEach(el=>el.style.display=l==='pro'?'':'none');
+  $('#proNote').style.display=l==='pro'?'none':'';
+  if(l==='pro'){runCountUps();animateRings();}
+}
+/* ---------- privacy ---------- */
+function togglePrivacy(){document.body.classList.toggle('private');
+  showToast(document.body.classList.contains('private')?'Privacy mode on — amounts hidden':'Privacy mode off');}
+/* ---------- count-up ---------- */
+function countUp(el){
+  const target=+el.dataset.count, prefix=el.dataset.prefix||'';
+  if(reduced){el.textContent=prefix+fmt(target);return;}
+  const t0=performance.now(),dur=700;
+  function tick(t){
+    const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+    el.textContent=prefix+fmt(Math.round(target*e));
+    if(p<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+function runCountUps(force){$$('[data-count]').forEach(el=>{if(force||el.textContent.endsWith('0'))countUp(el);});}
+/* ---------- rings ---------- */
+function animateRings(){$$('.ring-fg').forEach(c=>{const pct=+c.dataset.pct;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>c.style.strokeDashoffset=100-pct));});}
+/* ---------- stagger ---------- */
+function replayStagger(){const l=$('#staggerList');l.classList.remove('play');void l.offsetWidth;l.classList.add('play');}
+/* ---------- toast ---------- */
+let toastTimer;
+function showToast(msg){$('#toastMsg').textContent=msg;$('#toast').classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2600);}
+/* ---------- bill pay ---------- */
+function markPaid(btn){btn.textContent='Paid ✓';btn.classList.add('paid');
+  const name=btn.closest('.bill').querySelector('.t').textContent;
+  showToast(name+' paid — ledger entry created, next occurrence scheduled');}
+/* ---------- phone sheet ---------- */
+let amt='0';
+function openSheet(){$('#phone').classList.add('open');}
+function closeSheet(){$('#phone').classList.remove('open');}
+function renderAmt(){$('#amtVal').textContent=amt.includes('.')?amt:fmt(+amt||0);}
+$('#keypad').addEventListener('click',e=>{
+  const k=e.target.closest('.key');if(!k)return;
+  if(k.id==='backspace'){amt=amt.length>1?amt.slice(0,-1):'0';}
+  else{const c=k.textContent;
+    if(c==='.'&&!amt.includes('.'))amt+='.';
+    else if(c!=='.'&&amt.replace('.','').length<9)amt=amt==='0'?c:amt+c;}
+  renderAmt();
+});
+function freq(v,name){amt=String(v);renderAmt();showToast(name+' — one tap, done');}
+function catPick(b){$$('.cat-chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');}
+function segPick(b){$$('#modeSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');}
+function saveEntry(){
+  const v=Math.round(parseFloat(amt)||0);
+  if(v<=0){showToast('Type an amount first');return;}
+  closeSheet();
+  const el=$('#todaySpent');const cur=+el.dataset.count+v;el.dataset.count=cur;countUp(el);
+  showToast('Saved ₹'+fmt(v)+' to Groceries · HDFC ····4521');
+  amt='0';renderAmt();
+}
+/* ---------- goal burst ---------- */
+function completeGoal(){
+  const fg=$('#goalFg');fg.dataset.pct=100;fg.style.stroke='var(--pine)';fg.style.strokeDashoffset=0;
+  $('#goalPct').textContent='100%';
+  const ring=$('#goalRing');
+  const colors=['var(--pine)','var(--mari)','var(--sky)'];
+  for(let i=0;i<8;i++){
+    const s=document.createElement('span');s.className='burst go';
+    s.style.background=colors[i%3];s.style.setProperty('--r',(i*45)+'deg');
+    ring.appendChild(s);setTimeout(()=>s.remove(),900);
+  }
+  showToast('🎉 Bike fund fully funded — ₹1,20,000');
+}
+/* ---------- init ---------- */
+setLens('essentials');
+window.addEventListener('load',()=>{runCountUps(true);animateRings();});
+</script>
+<script id="v3js">
+(function(){
+ var bar=document.querySelector('.topbar-in'),mode=document.getElementById('modeBtn');
+ var pick=document.createElement('div');pick.className='ui-pick';pick.setAttribute('aria-label','Colour theme');
+ [['pine','#12855A','Pine'],['neel','#4F46E5','Neel indigo'],['gulal','#A21D6B','Gulal plum']].forEach(function(t,i){
+  var b=document.createElement('button');b.style.background=t[1];b.title=t[2];b.setAttribute('aria-label',t[2]+' theme');b.setAttribute('aria-pressed',i===0);
+  b.onclick=function(){var go=function(){if(t[0]==='pine')delete document.documentElement.dataset.ui;else document.documentElement.dataset.ui=t[0];
+    pick.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})};
+   document.startViewTransition?document.startViewTransition(go):go();};
+  pick.appendChild(b);});
+ bar.insertBefore(pick,mode);
+ document.querySelectorAll('*').forEach(function(el){var bg=getComputedStyle(el).backgroundImage;
+  if(bg.indexOf('linear-gradient')>-1&&el.offsetHeight>90&&el.offsetWidth>180&&/rgb\(14, 81, 56\)/.test(bg))el.classList.add('v3-aurora');});
+ document.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.card');if(!c)return;
+  var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');},{passive:true});
+})();
+</script>
+</body>
+</html>

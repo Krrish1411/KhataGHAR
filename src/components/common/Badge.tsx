@@ -24,7 +24,7 @@ export const Badge: React.FC<BadgeProps> = ({
 
   // If tone is provided, prefer PaisaBook organic tone scales
   const toneClasses = {
-    gray: 'bg-moss text-ink/65 border-line',
+    gray: 'bg-moss text-muted border-line',
     pine: 'bg-pine-50 dark:bg-pine-950/50 text-pine-700 dark:text-pine-300 border-pine-200/70 dark:border-pine-800/50',
     mari: 'bg-mari-100 dark:bg-mari-950/50 text-mari-700 dark:text-mari-300 border-mari-400/40 dark:border-mari-700/50',
     sky: 'bg-skyx-100 dark:bg-skyx-950/50 text-skyx-700 dark:text-skyx-300 border-skyx-600/25 dark:border-skyx-700/40',
@@ -36,20 +36,20 @@ export const Badge: React.FC<BadgeProps> = ({
   };
 
   const variantClasses = {
-    default: 'bg-moss text-ink/70 border-line',
+    default: 'bg-moss text-muted border-line',
     amber: 'bg-mari-100 text-mari-700 border-mari-400/30',
     success: 'bg-pine-50 text-pine-700 border-pine-200/70',
     danger: 'bg-flare-100 text-flare-700 border-flare-500/30',
     warning: 'bg-mari-100 text-mari-700 border-mari-400/30',
     info: 'bg-skyx-100 text-skyx-700 border-skyx-600/30',
     purple: 'bg-purple-50 text-purple-700 border-purple-200',
-    outline: 'border-line text-ink/70',
+    outline: 'border-line text-muted',
   };
 
   const sizes = {
-    xs: 'text-[9.5px] px-1.5 py-0.5',
-    sm: 'text-[10.5px] px-2 py-0.5',
-    md: 'text-[11.5px] px-2.5 py-1',
+    xs: 'text-xs px-1.5 py-0.5',
+    sm: 'text-xs px-2 py-0.5',
+    md: 'text-xs px-2.5 py-1',
   };
 
   const chosenStyle = tone ? toneClasses[tone] : variantClasses[variant];

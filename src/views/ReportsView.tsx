@@ -706,7 +706,7 @@ export const ReportsView: React.FC = () => {
               Executive Financial Dossier
             </h1>
           </div>
-          <p className="text-xs text-ink/50 mt-1">
+          <p className="text-sm text-muted mt-1">
             Panoramic review — cashflows, category intelligence, variance matrix & 16-ratio diagnostics
           </p>
         </div>
@@ -746,7 +746,7 @@ export const ReportsView: React.FC = () => {
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
             reportViewMode === 'pnl'
               ? 'bg-card text-ink shadow-xs border border-line text-pine-700 dark:text-pine-300'
-              : 'text-ink/60 hover:text-ink'
+              : 'text-muted hover:text-ink'
           }`}
         >
           <Receipt className="w-4 h-4 text-pine-600" />
@@ -760,7 +760,7 @@ export const ReportsView: React.FC = () => {
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
             reportViewMode === 'dossier'
               ? 'bg-card text-ink shadow-xs border border-line text-pine-700 dark:text-pine-300'
-              : 'text-ink/60 hover:text-ink'
+              : 'text-muted hover:text-ink'
           }`}
         >
           <Activity className="w-4 h-4 text-mari-600" />
@@ -788,7 +788,7 @@ export const ReportsView: React.FC = () => {
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                   timelinePreset === p.id
                     ? 'bg-card text-ink font-bold shadow-xs border border-line'
-                    : 'text-ink/60 hover:text-ink'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 {p.label}
@@ -796,7 +796,7 @@ export const ReportsView: React.FC = () => {
             ))}
           </div>
 
-          <div className="flex items-center gap-1.5 text-xs text-ink/60 font-medium px-2.5 py-1.5 rounded-xl bg-moss border border-line">
+          <div className="flex items-center gap-1.5 text-xs text-muted font-medium px-2.5 py-1.5 rounded-xl bg-moss border border-line">
             <Calendar className="w-3.5 h-3.5 text-pine-600" />
             <span>Active: {selectedRange.label}</span>
           </div>
@@ -834,7 +834,7 @@ export const ReportsView: React.FC = () => {
           baseCurrency={baseCurrency}
           numberFormat={numberFormat}
           isPrivacyMode={isPrivacyMode}
-          vaultName={activeVault?.name || 'KhataGHAR Vault'}
+          vaultName={activeVault?.name || 'GrowLedger Vault'}
         />
       ) : (
         <>
@@ -854,7 +854,7 @@ export const ReportsView: React.FC = () => {
                   {insights.length} Insights Active
                 </Badge>
               </div>
-              <p className="text-xs text-ink/50 mt-0.5">
+              <p className="text-sm text-muted mt-0.5">
                 Automated continuous audit across budgets, overdrafts, custodial claims, upcoming bills & debts
               </p>
             </div>
@@ -865,7 +865,7 @@ export const ReportsView: React.FC = () => {
           <div className="text-center py-6 border border-dashed border-line rounded-xl bg-moss/30">
             <CheckCircle className="w-8 h-8 text-pine-600 mx-auto mb-1.5" />
             <p className="text-xs font-bold text-ink">Zero Financial Red Flags</p>
-            <p className="text-[11px] text-ink/50 mt-0.5">
+            <p className="text-sm text-muted mt-0.5">
               All accounts, budgets, and custodial settlements are operating in perfect health.
             </p>
           </div>
@@ -896,18 +896,18 @@ export const ReportsView: React.FC = () => {
                       </span>
                     </div>
                     {insight.metric && (
-                      <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-lg bg-card border border-line text-ink shrink-0 shadow-2xs">
+                      <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-lg bg-card border border-line text-ink shrink-0 shadow-2xs">
                         {insight.metric}
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-ink/75 leading-relaxed">
+                  <p className="text-sm text-muted leading-relaxed">
                     {insight.description}
                   </p>
                 </div>
 
                 <div className="flex items-center justify-between pt-2.5 border-t border-line/60">
-                  <span className="text-[10px] uppercase tracking-wider font-bold text-ink/40">
+                  <span className="text-xs uppercase tracking-wider font-bold text-muted">
                     Target: {insight.category}
                   </span>
                   <button
@@ -926,14 +926,14 @@ export const ReportsView: React.FC = () => {
 
       {/* SECTION 1: Executive KPI Summary */}
       <div className="space-y-3">
-        <h2 className="font-display font-bold text-xs uppercase tracking-wider text-ink/75 px-1">
+        <h2 className="font-display font-bold text-xs uppercase tracking-wider text-muted px-1">
           1. Executive KPI Summary
         </h2>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
           <div className="rounded-2xl border border-line bg-card p-4 sm:p-5 shadow-sm lift">
             <div className="flex items-center justify-between">
-              <span className="text-[10.5px] font-bold uppercase tracking-wider text-pine-700 dark:text-pine-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-pine-700 dark:text-pine-400">
                 Total Inflow
               </span>
               <ArrowDownLeft className="w-4 h-4 text-pine-600" />
@@ -946,12 +946,12 @@ export const ReportsView: React.FC = () => {
                 isPrivacyMode={isPrivacyMode}
               />
             </div>
-            <span className="text-[11px] text-ink/45 block mt-0.5 line-clamp-1 truncate">Deposits & Earnings</span>
+            <span className="text-xs text-muted block mt-0.5 line-clamp-1 truncate">Deposits & Earnings</span>
           </div>
 
           <div className="rounded-2xl border border-line bg-card p-4 sm:p-5 shadow-sm lift">
             <div className="flex items-center justify-between">
-              <span className="text-[10.5px] font-bold uppercase tracking-wider text-flare-600">
+              <span className="text-xs font-bold uppercase tracking-wider text-flare-600">
                 Total Outflow
               </span>
               <ArrowUpRight className="w-4 h-4 text-flare-600" />
@@ -964,12 +964,12 @@ export const ReportsView: React.FC = () => {
                 isPrivacyMode={isPrivacyMode}
               />
             </div>
-            <span className="text-[11px] text-ink/45 block mt-0.5 line-clamp-1 truncate">Bills, Needs & Discretionary</span>
+            <span className="text-xs text-muted block mt-0.5 line-clamp-1 truncate">Bills, Needs & Discretionary</span>
           </div>
 
           <div className="rounded-2xl border border-line bg-card p-4 sm:p-5 shadow-sm lift">
             <div className="flex items-center justify-between">
-              <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink">
+              <span className="text-xs font-bold uppercase tracking-wider text-ink">
                 Net Surplus
               </span>
               <TrendingUp className="w-4 h-4 text-pine-600" />
@@ -982,12 +982,12 @@ export const ReportsView: React.FC = () => {
                 isPrivacyMode={isPrivacyMode}
               />
             </div>
-            <span className="text-[11px] text-ink/45 block mt-0.5 line-clamp-1 truncate">Retained Cashflow</span>
+            <span className="text-xs text-muted block mt-0.5 line-clamp-1 truncate">Retained Cashflow</span>
           </div>
 
           <div className="rounded-2xl border border-line bg-card p-4 sm:p-5 shadow-sm lift">
             <div className="flex items-center justify-between">
-              <span className="text-[10.5px] font-bold uppercase tracking-wider text-mari-600">
+              <span className="text-xs font-bold uppercase tracking-wider text-mari-600">
                 Savings Rate
               </span>
               <Activity className="w-4 h-4 text-mari-600" />
@@ -999,7 +999,7 @@ export const ReportsView: React.FC = () => {
                 isPrivacyMode={isPrivacyMode}
               />
             </div>
-            <span className="text-[11px] text-ink/45 block mt-0.5 line-clamp-1 truncate">Benchmark Target: 30%+</span>
+            <span className="text-xs text-muted block mt-0.5 line-clamp-1 truncate">Benchmark Target: 30%+</span>
           </div>
         </div>
 
@@ -1040,14 +1040,14 @@ export const ReportsView: React.FC = () => {
                       : 'Fragile (< 3 Mos)'}
                   </Badge>
                 </div>
-                <p className="text-xs text-ink/50 mt-0.5">
+                <p className="text-sm text-muted mt-0.5">
                   Unencumbered liquid cash endurance against essential recurring survival needs
                 </p>
               </div>
             </div>
 
             <div className="text-left sm:text-right">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-ink/45 block">
+              <span className="text-xs font-bold uppercase tracking-wider text-muted block">
                 Survival Endurance
               </span>
               <span
@@ -1068,11 +1068,11 @@ export const ReportsView: React.FC = () => {
 
           {/* Progress Bar & Visual Benchmark Scale */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-[11px] font-bold">
+            <div className="flex items-center justify-between text-xs font-bold">
               <span className="text-flare-600">0 Mos (Critical)</span>
               <span className="text-amber-600">3 Mos (Adequate Baseline)</span>
               <span className="text-pine-700 dark:text-pine-400">6 Mos (Fortress Benchmark)</span>
-              <span className="text-ink/40">12+ Mos</span>
+              <span className="text-muted">12+ Mos</span>
             </div>
 
             <div className="relative h-3.5 w-full bg-moss/70 dark:bg-card border border-line rounded-full overflow-hidden p-0.5">
@@ -1101,7 +1101,7 @@ export const ReportsView: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
             <div className="p-3.5 rounded-xl bg-moss/40 border border-line flex flex-col justify-between">
               <div>
-                <span className="text-[10px] uppercase font-bold tracking-wider text-ink/45 block">
+                <span className="text-xs uppercase font-bold tracking-wider text-muted block">
                   Liquid Available
                 </span>
                 <div className="font-display font-extrabold text-lg text-ink num mt-1">
@@ -1113,14 +1113,14 @@ export const ReportsView: React.FC = () => {
                   />
                 </div>
               </div>
-              <span className="text-[11px] text-ink/50 mt-1">
+              <span className="text-xs text-muted mt-1">
                 Bank + Cash (Unencumbered)
               </span>
             </div>
 
             <div className="p-3.5 rounded-xl bg-moss/40 border border-line flex flex-col justify-between">
               <div>
-                <span className="text-[10px] uppercase font-bold tracking-wider text-ink/45 block">
+                <span className="text-xs uppercase font-bold tracking-wider text-muted block">
                   Monthly Essential Outflow
                 </span>
                 <div className="font-display font-extrabold text-lg text-flare-600 num mt-1">
@@ -1132,14 +1132,14 @@ export const ReportsView: React.FC = () => {
                   />
                 </div>
               </div>
-              <span className="text-[11px] text-ink/50 mt-1">
+              <span className="text-xs text-muted mt-1">
                 Needs Categories + Active EMIs
               </span>
             </div>
 
             <div className="p-3.5 rounded-xl bg-moss/40 border border-line flex flex-col justify-between">
               <div>
-                <span className="text-[10px] uppercase font-bold tracking-wider text-ink/45 block">
+                <span className="text-xs uppercase font-bold tracking-wider text-muted block">
                   6-Month Fortress Gap
                 </span>
                 <div
@@ -1172,7 +1172,7 @@ export const ReportsView: React.FC = () => {
                   )}
                 </div>
               </div>
-              <span className="text-[11px] text-ink/50 mt-1">
+              <span className="text-xs text-muted mt-1">
                 {emergencySurvival.bufferGap <= 0
                   ? 'Surplus above 6-month buffer ✨'
                   : 'Shortfall needed for 6-month fortress'}
@@ -1185,10 +1185,10 @@ export const ReportsView: React.FC = () => {
       {/* SECTION 2: Multi-Month Cashflow Horizon & Trajectory */}
       <div className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-1">
-          <h2 className="font-display font-bold text-xs uppercase tracking-wider text-ink/75">
+          <h2 className="font-display font-bold text-xs uppercase tracking-wider text-muted">
             2. Multi-Month Cashflow Horizon & Savings Trajectory
           </h2>
-          <span className="text-[11.5px] text-ink/50">
+          <span className="text-xs text-muted">
             6-Month Historical Flow (Income vs Outflow vs Net Margin Line)
           </span>
         </div>
@@ -1199,7 +1199,7 @@ export const ReportsView: React.FC = () => {
               <h3 className="font-display font-bold text-sm text-ink">
                 Gross Inflow vs Outflow Velocity
               </h3>
-              <p className="text-xs text-ink/50 mt-0.5">
+              <p className="text-sm text-muted mt-0.5">
                 Bars represent monthly gross cash movements; the gold spline depicts your net cash trajectory
               </p>
             </div>
@@ -1260,6 +1260,9 @@ export const ReportsView: React.FC = () => {
                   fill="#12855a"
                   radius={[4, 4, 0, 0]}
                   maxBarSize={32}
+                  isAnimationActive
+                  animationDuration={1100}
+                  animationEasing="ease-out"
                 />
                 <Bar
                   dataKey="Expense"
@@ -1267,6 +1270,10 @@ export const ReportsView: React.FC = () => {
                   fill="#e05252"
                   radius={[4, 4, 0, 0]}
                   maxBarSize={32}
+                  isAnimationActive
+                  animationDuration={1100}
+                  animationBegin={120}
+                  animationEasing="ease-out"
                 />
                 <Line
                   type="monotone"
@@ -1276,6 +1283,10 @@ export const ReportsView: React.FC = () => {
                   strokeWidth={2.5}
                   dot={{ fill: '#d97706', r: 4 }}
                   activeDot={{ r: 6 }}
+                  isAnimationActive
+                  animationDuration={1300}
+                  animationBegin={200}
+                  animationEasing="ease-out"
                 />
               </ComposedChart>
             </ResponsiveContainer>
@@ -1285,7 +1296,7 @@ export const ReportsView: React.FC = () => {
 
       {/* SECTION 3: Cashflow Variance Matrix */}
       <div className="space-y-3">
-        <h2 className="font-display font-bold text-xs uppercase tracking-wider text-ink/75 px-1">
+        <h2 className="font-display font-bold text-xs uppercase tracking-wider text-muted px-1">
           3. Cashflow Variance Matrix ({selectedRange.label} vs Prior Equivalent Period)
         </h2>
 
@@ -1293,7 +1304,7 @@ export const ReportsView: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-moss/70 border-b border-line text-ink/50 font-bold uppercase tracking-wider text-[10px]">
+                <tr className="bg-moss/70 border-b border-line text-muted font-bold uppercase tracking-wider text-xs">
                   <th className="py-3 px-4">Financial Dimension</th>
                   <th className="py-3 px-4 text-right">Current Period</th>
                   <th className="py-3 px-4 text-right">Prior Period</th>
@@ -1318,7 +1329,7 @@ export const ReportsView: React.FC = () => {
                           isPrivacyMode={isPrivacyMode}
                         />
                       </td>
-                      <td className="py-3 px-4 text-right text-ink/50 tabular-nums num">
+                      <td className="py-3 px-4 text-right text-muted tabular-nums num">
                         <AnimatedNumber
                           value={priorSummary.totalIncome}
                           currency={baseCurrency}
@@ -1331,7 +1342,7 @@ export const ReportsView: React.FC = () => {
                         {formatCurrency(delta.diff, baseCurrency, numberFormat, isPrivacyMode)}
                       </td>
                       <td className="py-3 px-4 text-right">
-                        <span className={`inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-md text-[11px] ${delta.pct >= 0 ? 'bg-pine-50 dark:bg-pine-950/40 text-pine-700 dark:text-pine-400 border border-pine-200/60' : 'bg-flare-100/60 text-flare-600 border border-flare-500/20'}`}>
+                        <span className={`inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-md text-xs ${delta.pct >= 0 ? 'bg-pine-50 dark:bg-pine-950/40 text-pine-700 dark:text-pine-400 border border-pine-200/60' : 'bg-flare-100/60 text-flare-600 border border-flare-500/20'}`}>
                           {delta.pct >= 0 ? '▲' : '▼'} {formatPercent(Math.abs(delta.pct))}
                         </span>
                       </td>
@@ -1355,7 +1366,7 @@ export const ReportsView: React.FC = () => {
                           isPrivacyMode={isPrivacyMode}
                         />
                       </td>
-                      <td className="py-3 px-4 text-right text-ink/50 tabular-nums num">
+                      <td className="py-3 px-4 text-right text-muted tabular-nums num">
                         <AnimatedNumber
                           value={priorSummary.totalExpense}
                           currency={baseCurrency}
@@ -1368,7 +1379,7 @@ export const ReportsView: React.FC = () => {
                         {formatCurrency(delta.diff, baseCurrency, numberFormat, isPrivacyMode)}
                       </td>
                       <td className="py-3 px-4 text-right">
-                        <span className={`inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-md text-[11px] ${delta.pct <= 0 ? 'bg-pine-50 dark:bg-pine-950/40 text-pine-700 dark:text-pine-400 border border-pine-200/60' : 'bg-flare-100/60 text-flare-600 border border-flare-500/20'}`}>
+                        <span className={`inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-md text-xs ${delta.pct <= 0 ? 'bg-pine-50 dark:bg-pine-950/40 text-pine-700 dark:text-pine-400 border border-pine-200/60' : 'bg-flare-100/60 text-flare-600 border border-flare-500/20'}`}>
                           {delta.pct >= 0 ? '▲' : '▼'} {formatPercent(Math.abs(delta.pct))}
                         </span>
                       </td>
@@ -1392,7 +1403,7 @@ export const ReportsView: React.FC = () => {
                           isPrivacyMode={isPrivacyMode}
                         />
                       </td>
-                      <td className="py-3 px-4 text-right text-ink/50 tabular-nums num">
+                      <td className="py-3 px-4 text-right text-muted tabular-nums num">
                         <AnimatedNumber
                           value={priorSummary.netSavings}
                           currency={baseCurrency}
@@ -1405,7 +1416,7 @@ export const ReportsView: React.FC = () => {
                         {formatCurrency(delta.diff, baseCurrency, numberFormat, isPrivacyMode)}
                       </td>
                       <td className="py-3 px-4 text-right">
-                        <span className={`inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-md text-[11px] ${delta.pct >= 0 ? 'bg-pine-50 dark:bg-pine-950/40 text-pine-700 dark:text-pine-400 border border-pine-200/60' : 'bg-flare-100/60 text-flare-600 border border-flare-500/20'}`}>
+                        <span className={`inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-md text-xs ${delta.pct >= 0 ? 'bg-pine-50 dark:bg-pine-950/40 text-pine-700 dark:text-pine-400 border border-pine-200/60' : 'bg-flare-100/60 text-flare-600 border border-flare-500/20'}`}>
                           {delta.pct >= 0 ? '▲' : '▼'} {formatPercent(Math.abs(delta.pct))}
                         </span>
                       </td>
@@ -1420,7 +1431,7 @@ export const ReportsView: React.FC = () => {
 
       {/* SECTION 4: Category Spend Ranking */}
       <div className="space-y-3">
-        <h2 className="font-display font-bold text-xs uppercase tracking-wider text-ink/75 px-1">
+        <h2 className="font-display font-bold text-xs uppercase tracking-wider text-muted px-1">
           4. Category Spend Intelligence
         </h2>
 
@@ -1431,7 +1442,7 @@ export const ReportsView: React.FC = () => {
               <h3 className="font-display font-bold text-xs uppercase tracking-wider text-ink">
                 Spend Share (%)
               </h3>
-              <span className="text-[11px] text-ink/50 font-semibold">
+              <span className="text-xs text-muted font-semibold">
                 Hover slice to inspect
               </span>
             </div>
@@ -1441,7 +1452,7 @@ export const ReportsView: React.FC = () => {
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-4">
                 {hoveredCategory ? (
                   <>
-                    <span className="text-xs font-bold text-ink/65 max-w-[150px] truncate">
+                    <span className="text-xs font-bold text-muted max-w-[150px] truncate">
                       {hoveredCategory.name}
                     </span>
                     <span className="font-display font-extrabold text-2xl text-ink num tracking-tight mt-0.5">
@@ -1453,13 +1464,13 @@ export const ReportsView: React.FC = () => {
                   </>
                 ) : (
                   <>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-ink/45">
+                    <span className="text-xs font-bold uppercase tracking-wider text-muted">
                       Total Outflow
                     </span>
                     <span className="font-display font-extrabold text-2xl text-ink num tracking-tight mt-0.5">
                       {formatCurrency(currentSummary.totalExpense, baseCurrency, numberFormat, isPrivacyMode)}
                     </span>
-                    <span className="text-[11px] text-ink/50 font-semibold">
+                    <span className="text-xs text-muted font-semibold">
                       {categoryBreakdown.length} Categories
                     </span>
                   </>
@@ -1477,6 +1488,9 @@ export const ReportsView: React.FC = () => {
                     innerRadius={68}
                     outerRadius={95}
                     paddingAngle={3}
+                    isAnimationActive
+                    animationDuration={1000}
+                    animationEasing="ease-out"
                     onMouseEnter={(data) => {
                       const share = currentSummary.totalExpense > 0 ? (data.amount / currentSummary.totalExpense) * 100 : 0;
                       setHoveredCategory({ name: data.name, amount: data.amount, pct: share });
@@ -1498,7 +1512,7 @@ export const ReportsView: React.FC = () => {
               <h3 className="font-display font-bold text-xs uppercase tracking-wider text-ink">
                 Ranked Expense Categories
               </h3>
-              <span className="text-[11px] text-ink/50 font-semibold">
+              <span className="text-xs text-muted font-semibold">
                 Share of Total Outflow
               </span>
             </div>
@@ -1518,7 +1532,7 @@ export const ReportsView: React.FC = () => {
                         <span className="font-bold text-[13px] text-ink block truncate">
                           {item.name}
                         </span>
-                        <span className="text-[11px] text-ink/50">
+                        <span className="text-xs text-muted">
                           {item.isEssential ? 'Essential' : 'Discretionary'}
                         </span>
                       </div>
@@ -1533,7 +1547,7 @@ export const ReportsView: React.FC = () => {
                           isPrivacyMode={isPrivacyMode}
                         />
                       </div>
-                      <div className="text-[11px] font-bold text-pine-600 num">{share.toFixed(1)}% share</div>
+                      <div className="text-xs font-bold text-pine-600 num">{share.toFixed(1)}% share</div>
                     </div>
                   </div>
                 );
@@ -1546,10 +1560,10 @@ export const ReportsView: React.FC = () => {
       {/* SECTION 5: The Full 16-Ratio Diagnostic Grid (COMPLETELY OVERHAULED) */}
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
-          <h2 className="font-display font-bold text-xs uppercase tracking-wider text-ink/75">
+          <h2 className="font-display font-bold text-xs uppercase tracking-wider text-muted">
             5. 16-Ratio Financial Health Matrix
           </h2>
-          <span className="text-[11px] text-ink/45">
+          <span className="text-xs text-muted">
             Real-time multi-dimensional solvency & discipline diagnostic
           </span>
         </div>
@@ -1562,7 +1576,7 @@ export const ReportsView: React.FC = () => {
               <div className="rounded-2xl border border-line bg-card p-4 shadow-sm lift hover:border-pine-300 transition-all flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/45 block truncate">
+                    <span className="text-xs font-bold uppercase tracking-wider text-muted block truncate">
                       1. Savings Rate
                     </span>
                     <Badge tone={meta.tone} size="xs">{meta.label}</Badge>
@@ -1571,7 +1585,7 @@ export const ReportsView: React.FC = () => {
                     <AnimatedNumber value={ratios.savingsRate} isPercent isPrivacyMode={isPrivacyMode} />
                   </div>
                 </div>
-                <p className="text-[11px] text-ink/45 mt-2 pt-2 border-t border-line/60">
+                <p className="text-sm text-muted mt-2 pt-2 border-t border-line/60">
                   (Income − Outflow) ÷ Income
                 </p>
               </div>
@@ -1585,7 +1599,7 @@ export const ReportsView: React.FC = () => {
               <div className="rounded-2xl border border-line bg-card p-4 shadow-sm lift hover:border-pine-300 transition-all flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/45 block truncate">
+                    <span className="text-xs font-bold uppercase tracking-wider text-muted block truncate">
                       2. Expense-to-Income
                     </span>
                     <Badge tone={meta.tone} size="xs">{meta.label}</Badge>
@@ -1594,7 +1608,7 @@ export const ReportsView: React.FC = () => {
                     <AnimatedNumber value={ratios.expenseToIncomeRatio * 100} isPercent isPrivacyMode={isPrivacyMode} />
                   </div>
                 </div>
-                <p className="text-[11px] text-ink/45 mt-2 pt-2 border-t border-line/60">
+                <p className="text-sm text-muted mt-2 pt-2 border-t border-line/60">
                   Total Spend ÷ Total Inflow
                 </p>
               </div>
@@ -1608,7 +1622,7 @@ export const ReportsView: React.FC = () => {
               <div className="rounded-2xl border border-line bg-card p-4 shadow-sm lift hover:border-pine-300 transition-all flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/45 block truncate">
+                    <span className="text-xs font-bold uppercase tracking-wider text-muted block truncate">
                       3. Debt-to-Income (DTI)
                     </span>
                     <Badge tone={meta.tone} size="xs">{meta.label}</Badge>
@@ -1621,7 +1635,7 @@ export const ReportsView: React.FC = () => {
                     )}
                   </div>
                 </div>
-                <p className="text-[11px] text-ink/45 mt-2 pt-2 border-t border-line/60">
+                <p className="text-sm text-muted mt-2 pt-2 border-t border-line/60">
                   Target: Under 30% of income
                 </p>
               </div>
@@ -1635,7 +1649,7 @@ export const ReportsView: React.FC = () => {
               <div className="rounded-2xl border border-line bg-card p-4 shadow-sm lift hover:border-pine-300 transition-all flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/45 block truncate">
+                    <span className="text-xs font-bold uppercase tracking-wider text-muted block truncate">
                       4. Essential Spend
                     </span>
                     <Badge tone={meta.tone} size="xs">{meta.label}</Badge>
@@ -1644,7 +1658,7 @@ export const ReportsView: React.FC = () => {
                     <AnimatedNumber value={ratios.essentialSpendRatio} isPercent isPrivacyMode={isPrivacyMode} />
                   </div>
                 </div>
-                <p className="text-[11px] text-ink/45 mt-2 pt-2 border-t border-line/60">
+                <p className="text-sm text-muted mt-2 pt-2 border-t border-line/60">
                   Needs vs Discretionary
                 </p>
               </div>
@@ -1655,7 +1669,7 @@ export const ReportsView: React.FC = () => {
           <div className="rounded-2xl border border-line bg-card p-4 shadow-sm lift hover:border-pine-300 transition-all flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/45 block truncate">
+                <span className="text-xs font-bold uppercase tracking-wider text-muted block truncate">
                   5. Monthly Burn Rate
                 </span>
                 <Badge tone="gray" size="xs">Velocity</Badge>
@@ -1669,7 +1683,7 @@ export const ReportsView: React.FC = () => {
                 />
               </div>
             </div>
-            <p className="text-[11px] text-ink/45 mt-2 pt-2 border-t border-line/60">
+            <p className="text-sm text-muted mt-2 pt-2 border-t border-line/60">
               Average monthly living outflow
             </p>
           </div>
@@ -1681,7 +1695,7 @@ export const ReportsView: React.FC = () => {
               <div className="rounded-2xl border border-line bg-card p-4 shadow-sm lift hover:border-pine-300 transition-all flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/45 block truncate">
+                    <span className="text-xs font-bold uppercase tracking-wider text-muted block truncate">
                       6. Liquid Runway
                     </span>
                     <Badge tone={meta.tone} size="xs">{meta.label}</Badge>
@@ -1694,7 +1708,7 @@ export const ReportsView: React.FC = () => {
                     )}
                   </div>
                 </div>
-                <p className="text-[11px] text-ink/45 mt-2 pt-2 border-t border-line/60">
+                <p className="text-sm text-muted mt-2 pt-2 border-t border-line/60">
                   Liquid Cash ÷ Monthly Burn
                 </p>
               </div>
@@ -1708,7 +1722,7 @@ export const ReportsView: React.FC = () => {
               <div className="rounded-2xl border border-line bg-card p-4 shadow-sm lift hover:border-pine-300 transition-all flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/45 block truncate">
+                    <span className="text-xs font-bold uppercase tracking-wider text-muted block truncate">
                       7. Emergency Buffer
                     </span>
                     <Badge tone={meta.tone} size="xs">{meta.label}</Badge>
@@ -1721,7 +1735,7 @@ export const ReportsView: React.FC = () => {
                     )}
                   </div>
                 </div>
-                <p className="text-[11px] text-ink/45 mt-2 pt-2 border-t border-line/60">
+                <p className="text-sm text-muted mt-2 pt-2 border-t border-line/60">
                   Target: 6+ months safety net
                 </p>
               </div>
@@ -1732,7 +1746,7 @@ export const ReportsView: React.FC = () => {
           <div className="rounded-2xl border border-line bg-card p-4 shadow-sm lift hover:border-pine-300 transition-all flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/45 block truncate">
+                <span className="text-xs font-bold uppercase tracking-wider text-muted block truncate">
                   8. Average Daily Spend
                 </span>
                 <Badge tone="gray" size="xs">Pace</Badge>
@@ -1746,7 +1760,7 @@ export const ReportsView: React.FC = () => {
                 />
               </div>
             </div>
-            <p className="text-[11px] text-ink/45 mt-2 pt-2 border-t border-line/60">
+            <p className="text-sm text-muted mt-2 pt-2 border-t border-line/60">
               Total Spend ÷ Days in period
             </p>
           </div>
@@ -1755,7 +1769,7 @@ export const ReportsView: React.FC = () => {
           <div className="rounded-2xl border border-line bg-card p-4 shadow-sm lift hover:border-pine-300 transition-all flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/45 block truncate">
+                <span className="text-xs font-bold uppercase tracking-wider text-muted block truncate">
                   9. Avg Ticket Size
                 </span>
                 <Badge tone="gray" size="xs">Per Swipes</Badge>
@@ -1769,7 +1783,7 @@ export const ReportsView: React.FC = () => {
                 />
               </div>
             </div>
-            <p className="text-[11px] text-ink/45 mt-2 pt-2 border-t border-line/60">
+            <p className="text-sm text-muted mt-2 pt-2 border-t border-line/60">
               Mean value per single swipe/UPI
             </p>
           </div>
@@ -1781,7 +1795,7 @@ export const ReportsView: React.FC = () => {
               <div className="rounded-2xl border border-line bg-card p-4 shadow-sm lift hover:border-pine-300 transition-all flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/45 block truncate">
+                    <span className="text-xs font-bold uppercase tracking-wider text-muted block truncate">
                       10. Investment Rate
                     </span>
                     <Badge tone={meta.tone} size="xs">{meta.label}</Badge>
@@ -1790,7 +1804,7 @@ export const ReportsView: React.FC = () => {
                     <AnimatedNumber value={ratios.investmentRate} isPercent isPrivacyMode={isPrivacyMode} />
                   </div>
                 </div>
-                <p className="text-[11px] text-ink/45 mt-2 pt-2 border-t border-line/60">
+                <p className="text-sm text-muted mt-2 pt-2 border-t border-line/60">
                   SIP & Capital Allocation %
                 </p>
               </div>
@@ -1804,7 +1818,7 @@ export const ReportsView: React.FC = () => {
               <div className="rounded-2xl border border-line bg-card p-4 shadow-sm lift hover:border-pine-300 transition-all flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/45 block truncate">
+                    <span className="text-xs font-bold uppercase tracking-wider text-muted block truncate">
                       11. Liquidity Ratio
                     </span>
                     <Badge tone={meta.tone} size="xs">{meta.label}</Badge>
@@ -1817,7 +1831,7 @@ export const ReportsView: React.FC = () => {
                     )}
                   </div>
                 </div>
-                <p className="text-[11px] text-ink/45 mt-2 pt-2 border-t border-line/60">
+                <p className="text-sm text-muted mt-2 pt-2 border-t border-line/60">
                   Liquid Funds ÷ Immediate Liabilities
                 </p>
               </div>
@@ -1831,7 +1845,7 @@ export const ReportsView: React.FC = () => {
               <div className="rounded-2xl border border-line bg-card p-4 shadow-sm lift hover:border-pine-300 transition-all flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/45 block truncate">
+                    <span className="text-xs font-bold uppercase tracking-wider text-muted block truncate">
                       12. People Ledger Net
                     </span>
                     <Badge tone={meta.tone} size="xs">{meta.label}</Badge>
@@ -1847,7 +1861,7 @@ export const ReportsView: React.FC = () => {
                     />
                   </div>
                 </div>
-                <p className="text-[11px] text-ink/45 mt-2 pt-2 border-t border-line/60">
+                <p className="text-sm text-muted mt-2 pt-2 border-t border-line/60">
                   Lent Receivables − Borrowed Owed
                 </p>
               </div>
@@ -1861,7 +1875,7 @@ export const ReportsView: React.FC = () => {
               <div className="rounded-2xl border border-line bg-card p-4 shadow-sm lift hover:border-pine-300 transition-all flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/45 block truncate">
+                    <span className="text-xs font-bold uppercase tracking-wider text-muted block truncate">
                       13. Recurring Spend %
                     </span>
                     <Badge tone={meta.tone} size="xs">{meta.label}</Badge>
@@ -1874,7 +1888,7 @@ export const ReportsView: React.FC = () => {
                     />
                   </div>
                 </div>
-                <p className="text-[11px] text-ink/45 mt-2 pt-2 border-t border-line/60">
+                <p className="text-sm text-muted mt-2 pt-2 border-t border-line/60">
                   Fixed EMIs & Subscriptions share
                 </p>
               </div>
@@ -1888,7 +1902,7 @@ export const ReportsView: React.FC = () => {
               <div className="rounded-2xl border border-line bg-card p-4 shadow-sm lift hover:border-pine-300 transition-all flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/45 block truncate">
+                    <span className="text-xs font-bold uppercase tracking-wider text-muted block truncate">
                       14. Asset Coverage
                     </span>
                     <Badge tone={meta.tone} size="xs">{meta.label}</Badge>
@@ -1901,7 +1915,7 @@ export const ReportsView: React.FC = () => {
                     )}
                   </div>
                 </div>
-                <p className="text-[11px] text-ink/45 mt-2 pt-2 border-t border-line/60">
+                <p className="text-sm text-muted mt-2 pt-2 border-t border-line/60">
                   Total Asset Holdings ÷ Total Debt
                 </p>
               </div>
@@ -1915,7 +1929,7 @@ export const ReportsView: React.FC = () => {
               <div className="rounded-2xl border border-line bg-card p-4 shadow-sm lift hover:border-pine-300 transition-all flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/45 block truncate">
+                    <span className="text-xs font-bold uppercase tracking-wider text-muted block truncate">
                       15. Discretionary %
                     </span>
                     <Badge tone={meta.tone} size="xs">{meta.label}</Badge>
@@ -1928,7 +1942,7 @@ export const ReportsView: React.FC = () => {
                     />
                   </div>
                 </div>
-                <p className="text-[11px] text-ink/45 mt-2 pt-2 border-t border-line/60">
+                <p className="text-sm text-muted mt-2 pt-2 border-t border-line/60">
                   Lifestyle & leisure spend share
                 </p>
               </div>
@@ -1942,7 +1956,7 @@ export const ReportsView: React.FC = () => {
               <div className="rounded-2xl border border-line bg-card p-4 shadow-sm lift hover:border-pine-300 transition-all flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/45 block truncate">
+                    <span className="text-xs font-bold uppercase tracking-wider text-muted block truncate">
                       16. Net Worth Position
                     </span>
                     <Badge tone={meta.tone} size="xs">{meta.label}</Badge>
@@ -1957,7 +1971,7 @@ export const ReportsView: React.FC = () => {
                     />
                   </div>
                 </div>
-                <p className="text-[11px] text-ink/45 mt-2 pt-2 border-t border-line/60">
+                <p className="text-sm text-muted mt-2 pt-2 border-t border-line/60">
                   Total Assets minus Liabilities
                 </p>
               </div>
@@ -1969,7 +1983,7 @@ export const ReportsView: React.FC = () => {
       {/* SECTION 6: Cashflow Velocity & Burn Radar */}
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
-          <h2 className="font-display font-bold text-xs uppercase tracking-wider text-ink/75 flex items-center gap-1.5">
+          <h2 className="font-display font-bold text-xs uppercase tracking-wider text-muted flex items-center gap-1.5">
             <Compass className="w-4 h-4 text-pine-600" />
             <span>6. Cashflow Velocity & Burn Radar</span>
           </h2>
@@ -1980,39 +1994,39 @@ export const ReportsView: React.FC = () => {
           {/* Top Velocity Stats */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="p-3.5 rounded-xl bg-moss/50 border border-line">
-              <span className="text-[10.5px] text-ink/50 uppercase font-bold block">Daily Burn Rate</span>
+              <span className="text-xs text-muted uppercase font-bold block">Daily Burn Rate</span>
               <span className="font-display font-extrabold text-lg sm:text-xl text-ink num mt-0.5 block">
                 {formatCurrency(cashflowStats.dailyBurn, baseCurrency, numberFormat, isPrivacyMode)}
-                <span className="text-xs font-normal text-ink/40"> /day</span>
+                <span className="text-xs font-normal text-muted"> /day</span>
               </span>
-              <span className="text-[11px] text-ink/50 block mt-1">Normalized daily outflow</span>
+              <span className="text-xs text-muted block mt-1">Normalized daily outflow</span>
             </div>
 
             <div className="p-3.5 rounded-xl bg-moss/50 border border-line">
-              <span className="text-[10.5px] text-ink/50 uppercase font-bold block">Monthly Cash Burden</span>
+              <span className="text-xs text-muted uppercase font-bold block">Monthly Cash Burden</span>
               <span className="font-display font-extrabold text-lg sm:text-xl text-ink num mt-0.5 block">
                 {formatCompactCurrency(cashflowStats.monthlyBurn, baseCurrency, numberFormat, isPrivacyMode)}
-                <span className="text-xs font-normal text-ink/40"> /mo</span>
+                <span className="text-xs font-normal text-muted"> /mo</span>
               </span>
-              <span className="text-[11px] text-ink/50 block mt-1">Expenses + Loan EMIs</span>
+              <span className="text-xs text-muted block mt-1">Expenses + Loan EMIs</span>
             </div>
 
             <div className="p-3.5 rounded-xl bg-moss/50 border border-line">
-              <span className="text-[10.5px] text-ink/50 uppercase font-bold block">Liquid Cash Cushion</span>
+              <span className="text-xs text-muted uppercase font-bold block">Liquid Cash Cushion</span>
               <span className="font-display font-extrabold text-lg sm:text-xl text-pine-700 dark:text-pine-400 num mt-0.5 block">
                 {formatCompactCurrency(cashflowStats.liquidCash, baseCurrency, numberFormat, isPrivacyMode)}
               </span>
-              <span className="text-[11px] text-ink/50 block mt-1">Accounts & wallets</span>
+              <span className="text-xs text-muted block mt-1">Accounts & wallets</span>
             </div>
 
             <div className="p-3.5 rounded-xl bg-moss/50 border border-line">
-              <span className="text-[10.5px] text-ink/50 uppercase font-bold block">Cash Runway</span>
+              <span className="text-xs text-muted uppercase font-bold block">Cash Runway</span>
               <span className={`font-display font-extrabold text-lg sm:text-xl num mt-0.5 block ${
                 cashflowStats.radarTone === 'pine' ? 'text-pine-700 dark:text-pine-400' : cashflowStats.radarTone === 'mari' ? 'text-mari-600' : 'text-flare-600'
               }`}>
                 {cashflowStats.runwayMonths >= 99 ? '∞ (Self-Sustaining)' : `${cashflowStats.runwayMonths.toFixed(1)} mos`}
               </span>
-              <span className="text-[11px] text-ink/50 block mt-1">
+              <span className="text-xs text-muted block mt-1">
                 {cashflowStats.isCashflowPositive ? 'Surplus generating' : 'Zero-income endurance'}
               </span>
             </div>
@@ -2026,35 +2040,35 @@ export const ReportsView: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="p-3 rounded-xl border border-line bg-card">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-ink/70">In 30 Days</span>
-                  <span className="text-[11px] text-ink/45 num">Day +30</span>
+                  <span className="font-semibold text-muted">In 30 Days</span>
+                  <span className="text-xs text-muted num">Day +30</span>
                 </div>
                 <div className="font-display font-extrabold text-base sm:text-lg text-ink num mt-1">
                   {formatCurrency(cashflowStats.proj30, baseCurrency, numberFormat, isPrivacyMode)}
                 </div>
-                <span className="text-[10.5px] text-ink/50 block mt-0.5">Factor in planned rent & EMIs</span>
+                <span className="text-xs text-muted block mt-0.5">Factor in planned rent & EMIs</span>
               </div>
 
               <div className="p-3 rounded-xl border border-line bg-card">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-ink/70">In 60 Days</span>
-                  <span className="text-[11px] text-ink/45 num">Day +60</span>
+                  <span className="font-semibold text-muted">In 60 Days</span>
+                  <span className="text-xs text-muted num">Day +60</span>
                 </div>
                 <div className="font-display font-extrabold text-base sm:text-lg text-ink num mt-1">
                   {formatCurrency(cashflowStats.proj60, baseCurrency, numberFormat, isPrivacyMode)}
                 </div>
-                <span className="text-[10.5px] text-ink/50 block mt-0.5">Projected buffer reserve</span>
+                <span className="text-xs text-muted block mt-0.5">Projected buffer reserve</span>
               </div>
 
               <div className="p-3 rounded-xl border border-line bg-card">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-ink/70">In 90 Days</span>
-                  <span className="text-[11px] text-ink/45 num">Day +90</span>
+                  <span className="font-semibold text-muted">In 90 Days</span>
+                  <span className="text-xs text-muted num">Day +90</span>
                 </div>
                 <div className="font-display font-extrabold text-base sm:text-lg text-ink num mt-1">
                   {formatCurrency(cashflowStats.proj90, baseCurrency, numberFormat, isPrivacyMode)}
                 </div>
-                <span className="text-[10.5px] text-ink/50 block mt-0.5">Quarterly forward horizon</span>
+                <span className="text-xs text-muted block mt-0.5">Quarterly forward horizon</span>
               </div>
             </div>
           </div>
@@ -2065,11 +2079,11 @@ export const ReportsView: React.FC = () => {
       <div className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
           <div>
-            <h2 className="font-display font-bold text-xs uppercase tracking-wider text-ink/75 flex items-center gap-1.5">
+            <h2 className="font-display font-bold text-xs uppercase tracking-wider text-muted flex items-center gap-1.5">
               <Sparkles className="w-4 h-4 text-pine-600" />
               <span>7. Deep Retrospective Diagnostics & Audit</span>
             </h2>
-            <p className="text-[11.5px] text-ink/50 mt-0.5">
+            <p className="text-sm text-muted mt-0.5">
               Comprehensive post-mortem analysis: what went right, leakages, and tactical prescriptions
             </p>
           </div>
@@ -2082,7 +2096,7 @@ export const ReportsView: React.FC = () => {
               className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
                 retroPeriod === 'prev-month'
                   ? 'bg-card text-ink font-bold shadow-xs border border-line'
-                  : 'text-ink/60 hover:text-ink'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               Previous Month
@@ -2093,7 +2107,7 @@ export const ReportsView: React.FC = () => {
               className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
                 retroPeriod === 'prev-quarter'
                   ? 'bg-card text-ink font-bold shadow-xs border border-line'
-                  : 'text-ink/60 hover:text-ink'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               Previous Quarter
@@ -2104,7 +2118,7 @@ export const ReportsView: React.FC = () => {
               className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
                 retroPeriod === 'prev-year'
                   ? 'bg-card text-ink font-bold shadow-xs border border-line'
-                  : 'text-ink/60 hover:text-ink'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               Previous Year
@@ -2116,20 +2130,20 @@ export const ReportsView: React.FC = () => {
           {/* Period Summary Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-moss/60 border border-line">
             <div>
-              <span className="text-[10.5px] font-bold text-ink/50 uppercase block">Audited Window</span>
+              <span className="text-xs font-bold text-muted uppercase block">Audited Window</span>
               <span className="font-bold text-sm text-ink">{retroData.label}</span>
             </div>
             <div className="flex items-center gap-4 text-xs font-semibold">
               <div>
-                <span className="text-ink/45 block text-[10.5px]">Inflows:</span>
+                <span className="text-muted block text-xs">Inflows:</span>
                 <span className="font-bold text-pine-600 num">+{formatCompactCurrency(retroData.inc, baseCurrency, numberFormat, isPrivacyMode)}</span>
               </div>
               <div>
-                <span className="text-ink/45 block text-[10.5px]">Outflows:</span>
+                <span className="text-muted block text-xs">Outflows:</span>
                 <span className="font-bold text-flare-600 num">−{formatCompactCurrency(retroData.exp, baseCurrency, numberFormat, isPrivacyMode)}</span>
               </div>
               <div>
-                <span className="text-ink/45 block text-[10.5px]">Net Savings:</span>
+                <span className="text-muted block text-xs">Net Savings:</span>
                 <span className={`font-bold num ${retroData.netSav >= 0 ? 'text-pine-600' : 'text-flare-600'}`}>
                   {formatCompactCurrency(retroData.netSav, baseCurrency, numberFormat, isPrivacyMode)} ({retroData.savRate.toFixed(1)}%)
                 </span>

@@ -127,7 +127,7 @@ export const NotificationSettingsCard: React.FC = () => {
 
     playSynthesizedTone(selectedTone);
     await sendNativeNotification({
-      title: 'KhataGHAR · Alert Verification',
+      title: 'GrowLedger · Alert Verification',
       body: 'Your notifications and sound tones are working seamlessly on this device!',
     });
 
@@ -147,7 +147,7 @@ export const NotificationSettingsCard: React.FC = () => {
             <div className="flex items-center gap-2">
               <h3 className="text-sm font-bold text-ink">Notifications &amp; Alerts</h3>
               <span
-                className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                   permissionStatus === 'granted'
                     ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
                     : permissionStatus === 'denied'
@@ -158,7 +158,7 @@ export const NotificationSettingsCard: React.FC = () => {
                 {permissionStatus === 'granted' ? 'Allowed' : permissionStatus === 'denied' ? 'Blocked' : 'Prompt Required'}
               </span>
             </div>
-            <p className="text-xs text-ink/60 mt-0.5">
+            <p className="text-sm text-muted mt-0.5">
               Receive timely native reminders for upcoming bills, commitments, and sync status
             </p>
           </div>
@@ -198,7 +198,7 @@ export const NotificationSettingsCard: React.FC = () => {
                   className={`p-2 rounded-xl border text-xs font-semibold flex items-center justify-between transition-all cursor-pointer ${
                     selectedTone === t.id
                       ? 'border-pine-500 bg-pine-50/80 dark:bg-pine-950/60 text-pine-700 dark:text-pine-300 font-bold ring-2 ring-pine-500 ring-offset-1 ring-offset-card shadow-xs'
-                      : 'border-line bg-moss/40 hover:bg-moss text-ink/70 hover:text-ink'
+                      : 'border-line bg-moss/40 hover:bg-moss text-muted hover:text-ink'
                   }`}
                 >
                   <span>{t.label}</span>
@@ -212,7 +212,7 @@ export const NotificationSettingsCard: React.FC = () => {
 
           {/* Test Notification Action */}
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
-            <span className="text-xs text-ink/60 flex items-center gap-1">
+            <span className="text-sm text-muted flex items-center gap-1">
               <Shield className="w-3.5 h-3.5 text-pine-600" />
               <span>Zero external trackers or analytics</span>
             </span>

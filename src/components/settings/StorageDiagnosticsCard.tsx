@@ -65,7 +65,7 @@ export const StorageDiagnosticsCard: React.FC = () => {
         <h3 className="font-display font-bold text-base sm:text-lg text-ink">
           Storage & SQLite Diagnostics
         </h3>
-        <p className="text-xs text-ink/60 mt-0.5">
+        <p className="text-sm text-muted mt-0.5">
           Zero-cloud, client-side database footprint and low-overhead local disk management.
         </p>
       </div>
@@ -74,7 +74,7 @@ export const StorageDiagnosticsCard: React.FC = () => {
         {/* KPI Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="p-3.5 rounded-xl border border-line bg-card space-y-1">
-            <span className="text-[11px] font-semibold text-ink/50 uppercase tracking-wider block">
+            <span className="text-sm font-semibold text-muted uppercase tracking-wider block">
               DB Engine
             </span>
             <span className="font-display font-bold text-sm text-ink flex items-center gap-1.5">
@@ -90,7 +90,7 @@ export const StorageDiagnosticsCard: React.FC = () => {
           </div>
 
           <div className="p-3.5 rounded-xl border border-line bg-card space-y-1">
-            <span className="text-[11px] font-semibold text-ink/50 uppercase tracking-wider block">
+            <span className="text-sm font-semibold text-muted uppercase tracking-wider block">
               Disk Usage
             </span>
             <span className="font-display font-bold text-sm text-ink num">
@@ -99,7 +99,7 @@ export const StorageDiagnosticsCard: React.FC = () => {
           </div>
 
           <div className="p-3.5 rounded-xl border border-line bg-card space-y-1">
-            <span className="text-[11px] font-semibold text-ink/50 uppercase tracking-wider block">
+            <span className="text-sm font-semibold text-muted uppercase tracking-wider block">
               Encrypted Records
             </span>
             <span className="font-display font-bold text-sm text-ink num">
@@ -108,7 +108,7 @@ export const StorageDiagnosticsCard: React.FC = () => {
           </div>
 
           <div className="p-3.5 rounded-xl border border-line bg-card space-y-1">
-            <span className="text-[11px] font-semibold text-ink/50 uppercase tracking-wider block">
+            <span className="text-sm font-semibold text-muted uppercase tracking-wider block">
               Concurrency Mode
             </span>
             <span className="font-mono font-bold text-xs text-pine-700 dark:text-pine-300">
@@ -124,7 +124,7 @@ export const StorageDiagnosticsCard: React.FC = () => {
               <FolderOpen className="w-3.5 h-3.5 text-pine-600" />
               <span>Local Database Path on Disk</span>
             </span>
-            <p className="font-mono text-[11px] text-ink/65 break-all">
+            <p className="font-mono text-sm text-muted break-all">
               {stats.filePath}
             </p>
           </div>

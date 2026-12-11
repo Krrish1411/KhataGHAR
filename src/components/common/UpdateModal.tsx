@@ -27,50 +27,50 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({ open, onClose, data })
 
   let platformLabel = 'Your Platform';
   let targetDownloadUrl: string | undefined = undefined;
-  let targetFilename = 'KhataGHAR Update Package';
+  let targetFilename = 'GrowLedger Update Package';
   let helperNote = 'Download the latest verified release package.';
 
   switch (dist) {
     case 'windows-portable':
       platformLabel = 'Windows (Portable)';
       targetDownloadUrl = data.downloads.windowsPortable || data.downloads.windows || githubReleaseUrl;
-      targetFilename = 'KhataGHAR-Windows-Portable.exe';
+      targetFilename = 'GrowLedger-Windows-Portable.exe';
       helperNote = 'Zero installation needed. Simply download and replace your existing executable.';
       break;
     case 'windows-setup':
       platformLabel = 'Windows (Setup Installer)';
       targetDownloadUrl = data.downloads.windows || githubReleaseUrl;
-      targetFilename = 'KhataGHAR-Windows-Setup.exe';
+      targetFilename = 'GrowLedger-Windows-Setup.exe';
       helperNote = 'Standard 64-bit installer with automatic desktop shortcut and start menu integration.';
       break;
     case 'linux-appimage':
       platformLabel = 'Linux (.AppImage)';
       targetDownloadUrl = data.downloads.linux || githubReleaseUrl;
-      targetFilename = 'KhataGHAR-Linux-x86_64.AppImage';
+      targetFilename = 'GrowLedger-Linux-x86_64.AppImage';
       helperNote = 'Universal Linux binary. Run chmod +x and launch on Ubuntu, Debian, Fedora, or Arch.';
       break;
     case 'linux-deb':
       platformLabel = 'Linux (Debian / Ubuntu .deb)';
       targetDownloadUrl = data.downloads.linuxDeb || data.downloads.linux || githubReleaseUrl;
-      targetFilename = 'KhataGHAR-Linux-amd64.deb';
+      targetFilename = 'GrowLedger-Linux-amd64.deb';
       helperNote = 'Native package for Debian, Ubuntu, Linux Mint, and derivatives.';
       break;
     case 'linux-tar':
       platformLabel = 'Linux (Tarball Archive)';
       targetDownloadUrl = data.downloads.linuxTar || data.downloads.linux || githubReleaseUrl;
-      targetFilename = 'KhataGHAR-Linux-x64.tar.gz';
+      targetFilename = 'GrowLedger-Linux-x64.tar.gz';
       helperNote = 'Portable compressed tarball. Extract anywhere and execute binary directly.';
       break;
     case 'mac':
       platformLabel = 'macOS (Apple Silicon & Intel)';
       targetDownloadUrl = data.downloads.mac || githubReleaseUrl;
-      targetFilename = 'KhataGHAR-macOS.dmg';
-      helperNote = 'Open the DMG image and drag KhataGHAR to your Applications folder.';
+      targetFilename = 'GrowLedger-macOS.dmg';
+      helperNote = 'Open the DMG image and drag GrowLedger to your Applications folder.';
       break;
     case 'android':
       platformLabel = 'Android (Direct APK)';
       targetDownloadUrl = data.downloads.android || githubReleaseUrl;
-      targetFilename = 'KhataGHAR-Android.apk';
+      targetFilename = 'GrowLedger-Android.apk';
       helperNote = 'Direct APK installation. Your offline encrypted database and settings are 100% preserved.';
       break;
     case 'web':
@@ -107,7 +107,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({ open, onClose, data })
     <Modal
       isOpen={open}
       onClose={onClose}
-      title="KhataGHAR Update Available"
+      title="GrowLedger Update Available"
       maxWidth="lg"
     >
       <div className="space-y-4">
@@ -119,13 +119,13 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({ open, onClose, data })
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="font-display font-bold text-sm text-ink">
-                KhataGHAR {data.tagName}
+                GrowLedger {data.tagName}
               </span>
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30">
+              <span className="text-xs uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30">
                 {data.isPrerelease ? 'Beta Preview' : 'Official Release'}
               </span>
             </div>
-            <p className="text-xs text-ink/60 mt-0.5">
+            <p className="text-sm text-muted mt-0.5">
               Released {data.releaseDate} • Currently running <span className="font-mono text-ink font-semibold">v{APP_VERSION}</span>
             </p>
           </div>
@@ -150,7 +150,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({ open, onClose, data })
         {/* Targeted Platform Action Card */}
         <div className="p-4 rounded-2xl bg-card border border-line space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-ink/50">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted">
               Targeted Binary For
             </span>
             <span className="text-xs font-bold text-ink px-2.5 py-0.5 rounded-full bg-moss border border-line">
@@ -162,7 +162,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({ open, onClose, data })
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-moss/60 border border-line">
               <div className="space-y-0.5">
                 <div className="text-xs font-bold text-ink">{targetFilename}</div>
-                <div className="text-[11px] text-ink/60">{helperNote}</div>
+                <div className="text-xs text-muted">{helperNote}</div>
               </div>
               <Button
                 variant="primary"
@@ -178,7 +178,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({ open, onClose, data })
             <div className="space-y-2.5">
               <div className="space-y-0.5">
                 <div className="text-xs font-bold text-ink">{targetFilename}</div>
-                <div className="text-[11px] text-ink/60">{helperNote}</div>
+                <div className="text-xs text-muted">{helperNote}</div>
               </div>
               <a
                 href={targetDownloadUrl}
@@ -195,14 +195,14 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({ open, onClose, data })
               </a>
             </div>
           ) : (
-            <div className="text-xs text-ink/60">
+            <div className="text-xs text-muted">
               Download package directly from GitHub Releases below.
             </div>
           )}
         </div>
 
         {/* Security / Privacy Seal */}
-        <div className="flex items-center gap-2 text-[11px] text-ink/50 px-1">
+        <div className="flex items-center gap-2 text-xs text-muted px-1">
           <ShieldCheck className="w-3.5 h-3.5 text-pine-600 shrink-0" />
           <span>Zero telemetry, zero remote tracking. Binaries are signed and compiled via open CI.</span>
         </div>

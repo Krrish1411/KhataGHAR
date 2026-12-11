@@ -560,7 +560,7 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
               <button
                 type="button"
                 onClick={() => setIsRenaming(true)}
-                className="p-1 rounded-md text-ink/40 hover:text-ink hover:bg-surface-2 transition-colors shrink-0"
+                className="p-1 rounded-md text-muted hover:text-ink hover:bg-surface-2 transition-colors shrink-0"
                 title="Rename file"
               >
                 <Edit2 className="w-3.5 h-3.5" />
@@ -581,7 +581,7 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
             className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'preview'
                 ? 'bg-card text-pine-700 dark:text-pine-300 shadow-xs border border-line/60'
-                : 'text-ink/60 hover:text-ink hover:bg-card/50'
+                : 'text-muted hover:text-ink hover:bg-card/50'
             }`}
           >
             <Eye className="w-3.5 h-3.5" />
@@ -594,7 +594,7 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
             className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'details'
                 ? 'bg-card text-pine-700 dark:text-pine-300 shadow-xs border border-line/60'
-                : 'text-ink/60 hover:text-ink hover:bg-card/50'
+                : 'text-muted hover:text-ink hover:bg-card/50'
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
@@ -607,12 +607,12 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
             className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'links'
                 ? 'bg-card text-pine-700 dark:text-pine-300 shadow-xs border border-line/60'
-                : 'text-ink/60 hover:text-ink hover:bg-card/50'
+                : 'text-muted hover:text-ink hover:bg-card/50'
             }`}
           >
             <Link2 className="w-3.5 h-3.5" />
             <span>Linked App Entries</span>
-            <span className="px-1.5 py-0.5 rounded-full bg-brand-500/10 text-brand-600 text-[10px] font-mono">
+            <span className="px-1.5 py-0.5 rounded-full bg-brand-500/10 text-brand-600 text-xs font-mono">
               {activeLinks.length}
             </span>
           </button>
@@ -624,25 +624,25 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
         {activeTab === 'preview' && (
           <div className="space-y-2">
             {/* Toolbar for Canvas */}
-            <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-card border border-line text-xs text-ink/70">
+            <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-card border border-line text-xs text-muted">
               <div className="flex items-center gap-1.5">
                 {isImage && (
                   <>
                     <button
                       type="button"
                       onClick={() => setZoomLevel((z) => Math.min(z + 0.25, 3))}
-                      className="p-1 rounded-lg hover:bg-surface-2 text-ink/70 hover:text-ink cursor-pointer"
+                      className="p-1 rounded-lg hover:bg-surface-2 text-muted hover:text-ink cursor-pointer"
                       title="Zoom in"
                     >
                       <ZoomIn className="w-4 h-4" />
                     </button>
-                    <span className="text-[11px] font-mono font-bold w-12 text-center text-ink">
+                    <span className="text-xs font-mono font-bold w-12 text-center text-ink">
                       {Math.round(zoomLevel * 100)}%
                     </span>
                     <button
                       type="button"
                       onClick={() => setZoomLevel((z) => Math.max(z - 0.25, 0.5))}
-                      className="p-1 rounded-lg hover:bg-surface-2 text-ink/70 hover:text-ink cursor-pointer"
+                      className="p-1 rounded-lg hover:bg-surface-2 text-muted hover:text-ink cursor-pointer"
                       title="Zoom out"
                     >
                       <ZoomOut className="w-4 h-4" />
@@ -653,7 +653,7 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                         setZoomLevel(1);
                         setRotation(0);
                       }}
-                      className="px-2 py-0.5 rounded-lg hover:bg-surface-2 text-[11px] font-semibold text-ink/60 cursor-pointer ml-1"
+                      className="px-2 py-0.5 rounded-lg hover:bg-surface-2 text-xs font-semibold text-muted cursor-pointer ml-1"
                     >
                       Reset
                     </button>
@@ -661,7 +661,7 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setRotation((r) => (r + 90) % 360)}
-                      className="p-1 rounded-lg hover:bg-surface-2 text-ink/70 hover:text-ink cursor-pointer flex items-center gap-1 text-[11px] font-semibold"
+                      className="p-1 rounded-lg hover:bg-surface-2 text-muted hover:text-ink cursor-pointer flex items-center gap-1 text-xs font-semibold"
                       title="Rotate clockwise"
                     >
                       <RotateCw className="w-3.5 h-3.5" />
@@ -670,11 +670,11 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                   </>
                 )}
                 {isPdf && (
-                  <span className="text-[11px] font-semibold text-ink/50">
+                  <span className="text-xs font-semibold text-muted">
                     Encrypted PDF Document Viewer
                   </span>
                 )}
-                <div className="flex items-center gap-1.5 text-[11px] text-ink/60 font-mono px-1">
+                <div className="flex items-center gap-1.5 text-xs text-muted font-mono px-1">
                   <Calendar className="w-3.5 h-3.5 text-pine-600 shrink-0" />
                   <span>Uploaded: {safeUploadDate}</span>
                 </div>
@@ -685,7 +685,7 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                   <button
                     type="button"
                     onClick={handleOpenInNewTab}
-                    className="p-1 rounded-lg hover:bg-surface-2 text-ink/70 hover:text-ink cursor-pointer flex items-center gap-1 text-[11px] font-semibold"
+                    className="p-1 rounded-lg hover:bg-surface-2 text-muted hover:text-ink cursor-pointer flex items-center gap-1 text-xs font-semibold"
                     title="Open document in browser tab"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -696,7 +696,7 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                   <button
                     type="button"
                     onClick={handleDownload}
-                    className="p-1 rounded-lg hover:bg-surface-2 text-ink/70 hover:text-ink cursor-pointer flex items-center gap-1 text-[11px] font-semibold"
+                    className="p-1 rounded-lg hover:bg-surface-2 text-muted hover:text-ink cursor-pointer flex items-center gap-1 text-xs font-semibold"
                     title="Download document"
                   >
                     <Download className="w-3.5 h-3.5" />
@@ -709,7 +709,7 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
             {/* Expansive Canvas */}
             <div className="rounded-2xl border border-line bg-surface-2/40 overflow-hidden h-[500px] sm:h-[540px] flex items-center justify-center relative">
               {isLoadingPayload ? (
-                <div className="flex flex-col items-center gap-2 py-12 text-xs text-ink/50">
+                <div className="flex flex-col items-center gap-2 py-12 text-xs text-muted">
                   <Loader2 className="w-8 h-8 text-pine-600 animate-spin" />
                   <span className="font-semibold">Decrypting document payload from SQLite vault...</span>
                 </div>
@@ -738,7 +738,7 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                       </div>
                       <div>
                         <p className="text-sm font-bold text-ink">{doc.name}</p>
-                        <p className="text-xs text-ink/50 mt-0.5">
+                        <p className="text-sm text-muted mt-0.5">
                           PDF viewer ready. Click below to view with full controls in a browser tab.
                         </p>
                       </div>
@@ -775,7 +775,7 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                   </div>
                   <div className="space-y-1">
                     <h4 className="text-sm font-bold text-ink">{doc.name}</h4>
-                    <p className="text-xs text-ink/60 max-w-sm mx-auto">
+                    <p className="text-sm text-muted max-w-sm mx-auto">
                       File data payload is not currently cached in local vault storage. Attach or replace the file below to enable full encrypted preview and downloads.
                     </p>
                   </div>
@@ -812,7 +812,7 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                   </div>
                   <div className="space-y-1">
                     <p className="text-sm font-bold text-ink">{doc.name}</p>
-                    <p className="text-xs text-ink/50 max-w-xs mx-auto">
+                    <p className="text-sm text-muted max-w-xs mx-auto">
                       Direct in-browser preview is not available for this format ({doc.fileType || 'Unknown'}).
                     </p>
                   </div>
@@ -833,10 +833,10 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
             {/* Attached Record & Quick Action Pill in Preview Tab */}
             <div className="flex items-center justify-between p-3 rounded-2xl bg-card border border-line text-xs shadow-2xs">
               <div className="flex items-center gap-2 min-w-0">
-                <Link2 className="w-4 h-4 text-ink/40 shrink-0" />
+                <Link2 className="w-4 h-4 text-muted shrink-0" />
                 {activeLinks.length > 0 ? (
                   <div className="flex items-center gap-1.5 min-w-0">
-                    <span className="text-ink/60">Attached to:</span>
+                    <span className="text-muted">Attached to:</span>
                     {(() => {
                       const firstLink = activeLinks[0];
                       const info = getEnrichedLinkInfo(firstLink);
@@ -847,13 +847,13 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                       );
                     })()}
                     {activeLinks.length > 1 && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-surface-2 text-ink/60 font-mono">
+                      <span className="text-xs px-1.5 py-0.5 rounded-full bg-surface-2 text-muted font-mono">
                         +{activeLinks.length - 1} more
                       </span>
                     )}
                   </div>
                 ) : (
-                  <span className="text-ink/50">Not attached to any financial record</span>
+                  <span className="text-muted">Not attached to any financial record</span>
                 )}
               </div>
 
@@ -870,7 +870,7 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setActiveTab('links')}
-                    className="text-ink/50 hover:text-ink font-semibold text-[11px] underline cursor-pointer"
+                    className="text-muted hover:text-ink font-semibold text-xs underline cursor-pointer"
                   >
                     Manage
                   </button>
@@ -899,21 +899,21 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
           <div className="space-y-4 max-h-[540px] overflow-y-auto custom-scrollbar pr-1">
             {/* Metadata Card */}
             <div className="p-4 rounded-2xl bg-card border border-line space-y-3 shadow-2xs">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-ink/50 flex items-center gap-1.5">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-muted flex items-center gap-1.5">
                 <FileText className="w-3.5 h-3.5 text-pine-600" />
                 <span>File Metadata & Storage Information</span>
               </h4>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div className="p-2.5 rounded-xl bg-surface-2/50 border border-line/60">
-                  <span className="text-[10px] font-bold text-ink/40 uppercase block mb-0.5">
+                  <span className="text-xs font-bold text-muted uppercase block mb-0.5">
                     File Name
                   </span>
                   <span className="font-semibold text-ink break-all">{doc.name}</span>
                 </div>
 
                 <div className="p-2.5 rounded-xl bg-surface-2/50 border border-line/60">
-                  <span className="text-[10px] font-bold text-ink/40 uppercase block mb-0.5">
+                  <span className="text-xs font-bold text-muted uppercase block mb-0.5">
                     File Size & MIME
                   </span>
                   <span className="font-semibold text-ink">
@@ -922,7 +922,7 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                 </div>
 
                 <div className="p-2.5 rounded-xl bg-surface-2/50 border border-line/60">
-                  <span className="text-[10px] font-bold text-ink/40 uppercase block mb-0.5">
+                  <span className="text-xs font-bold text-muted uppercase block mb-0.5">
                     Uploaded On (Created At)
                   </span>
                   <span className="font-semibold text-emerald-700 dark:text-emerald-400">
@@ -931,17 +931,17 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                 </div>
 
                 <div className="p-2.5 rounded-xl bg-surface-2/50 border border-line/60">
-                  <span className="text-[10px] font-bold text-ink/40 uppercase block mb-0.5">
+                  <span className="text-xs font-bold text-muted uppercase block mb-0.5">
                     Last Modified
                   </span>
                   <span className="font-semibold text-ink">{safeModifiedDate}</span>
                 </div>
 
                 <div className="p-2.5 rounded-xl bg-surface-2/50 border border-line/60 sm:col-span-2">
-                  <span className="text-[10px] font-bold text-ink/40 uppercase block mb-0.5">
+                  <span className="text-xs font-bold text-muted uppercase block mb-0.5">
                     Storage & Security
                   </span>
-                  <span className="font-mono text-[11px] text-ink/70">
+                  <span className="font-mono text-xs text-muted">
                     Encrypted SQLite Document Payload • AES-256-GCM Sovereign Vault Key ID: {doc.id}
                   </span>
                 </div>
@@ -950,7 +950,7 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
 
             {/* Folder Assignment Selector */}
             <div className="p-4 rounded-2xl bg-card border border-line space-y-3 shadow-2xs">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-ink/50 flex items-center gap-1.5">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-muted flex items-center gap-1.5">
                 <Folder className="w-3.5 h-3.5 text-amber-500" />
                 <span>Assigned Vault Folder</span>
               </h4>
@@ -962,13 +962,13 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                   className={`p-3 rounded-xl border text-left flex items-center gap-2.5 transition-all cursor-pointer ${
                     !doc.folderId || doc.folderId === 'unfiled'
                       ? 'border-brand-500 bg-brand-500/10 text-brand-700 dark:text-brand-300 font-bold shadow-2xs'
-                      : 'border-line bg-surface-2/50 hover:bg-surface-2 text-ink/70'
+                      : 'border-line bg-surface-2/50 hover:bg-surface-2 text-muted'
                   }`}
                 >
-                  <Folder className="w-4 h-4 text-ink/40 shrink-0" />
+                  <Folder className="w-4 h-4 text-muted shrink-0" />
                   <div className="min-w-0 flex-1">
                     <span className="text-xs block truncate">Unfiled (Root)</span>
-                    <span className="text-[10px] text-ink/40">General storage</span>
+                    <span className="text-xs text-muted">General storage</span>
                   </div>
                 </button>
 
@@ -980,13 +980,13 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                     className={`p-3 rounded-xl border text-left flex items-center gap-2.5 transition-all cursor-pointer ${
                       doc.folderId === f.id
                         ? 'border-brand-500 bg-brand-500/10 text-brand-700 dark:text-brand-300 font-bold shadow-2xs'
-                        : 'border-line bg-surface-2/50 hover:bg-surface-2 text-ink/70'
+                        : 'border-line bg-surface-2/50 hover:bg-surface-2 text-muted'
                     }`}
                   >
                     <FolderIconBadge folder={f} size="sm" />
                     <div className="min-w-0 flex-1">
                       <span className="text-xs block truncate">{f.name}</span>
-                      <span className="text-[10px] text-ink/40">Custom folder</span>
+                      <span className="text-xs text-muted">Custom folder</span>
                     </div>
                   </button>
                 ))}
@@ -996,7 +996,7 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
             {/* Expiry & 1-Click Renewal Scheduler */}
             <div className="p-4 rounded-2xl bg-card border border-line space-y-3 shadow-2xs">
               <div className="flex items-center justify-between">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-ink/50 flex items-center gap-1.5">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-muted flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5 text-pine-600" />
                   <span>Document Expiry & Renewal Reminder</span>
                 </h4>
@@ -1022,7 +1022,7 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                   className="px-3 py-2 rounded-xl border border-line bg-surface-2 text-xs font-semibold text-ink outline-none focus:border-pine-500 cursor-pointer"
                 />
 
-                <div className="text-xs text-ink/60">
+                <div className="text-xs text-muted">
                   {doc.expiryDate ? (
                     <span>
                       Expires on <strong className="text-ink">{formatReadableDate(doc.expiryDate)}</strong>.
@@ -1048,7 +1048,7 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                 {activeLinks.length > 0 ? (
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-ink/60 flex items-center gap-1.5">
+                      <span className="text-xs font-bold uppercase tracking-wider text-muted flex items-center gap-1.5">
                         <Link2 className="w-3.5 h-3.5 text-pine-600" />
                         <span>Attached Financial Records ({activeLinks.length})</span>
                       </span>
@@ -1077,12 +1077,12 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                               </div>
                               <div className="min-w-0 flex-1 space-y-0.5">
                                 <div className="flex items-center gap-2">
-                                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-surface-2 text-ink/60">
+                                  <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-surface-2 text-muted">
                                     {info.typeLabel}
                                   </span>
                                 </div>
                                 <h4 className="font-bold text-ink text-sm truncate">{info.title}</h4>
-                                <p className="text-xs text-ink/50 font-mono">{info.subtitle}</p>
+                                <p className="text-sm text-muted font-mono">{info.subtitle}</p>
                               </div>
                             </div>
 
@@ -1111,12 +1111,12 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                   </div>
                 ) : (
                   <div className="p-8 text-center space-y-3 rounded-2xl bg-surface-2/30 border border-line">
-                    <div className="w-12 h-12 rounded-2xl bg-surface-2 border border-line grid place-items-center mx-auto text-ink/40">
+                    <div className="w-12 h-12 rounded-2xl bg-surface-2 border border-line grid place-items-center mx-auto text-muted">
                       <Link2 className="w-6 h-6" />
                     </div>
                     <div className="space-y-1">
                       <h4 className="font-bold text-sm text-ink">Not Attached to Any Financial Record</h4>
-                      <p className="text-xs text-ink/50 max-w-sm mx-auto">
+                      <p className="text-sm text-muted max-w-sm mx-auto">
                         This file is currently unattached. You can attach it to an expense receipt, property deed, loan document, bank KYC, or note.
                       </p>
                     </div>
@@ -1135,13 +1135,13 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
               /* PICKER MODE: Category tabs + live search + linkable items */
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-ink/60">
+                  <span className="text-xs font-bold uppercase tracking-wider text-muted">
                     Select Record to Attach:
                   </span>
                   <button
                     type="button"
                     onClick={() => setIsPickingNewLink(false)}
-                    className="text-xs font-bold text-ink/50 hover:text-ink cursor-pointer px-2 py-1 rounded-lg hover:bg-surface-2"
+                    className="text-xs font-bold text-muted hover:text-ink cursor-pointer px-2 py-1 rounded-lg hover:bg-surface-2"
                   >
                     Done / Close
                   </button>
@@ -1155,11 +1155,11 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                     className={`p-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center gap-1 ${
                       linkerCategory === 'transaction'
                         ? 'border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-bold shadow-2xs'
-                        : 'border-line bg-card hover:bg-surface-2 text-ink/70'
+                        : 'border-line bg-card hover:bg-surface-2 text-muted'
                     }`}
                   >
                     <Receipt className="w-4 h-4 text-emerald-500" />
-                    <span className="text-[11px] truncate">Receipts</span>
+                    <span className="text-xs truncate">Receipts</span>
                   </button>
 
                   <button
@@ -1168,11 +1168,11 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                     className={`p-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center gap-1 ${
                       linkerCategory === 'asset'
                         ? 'border-blue-500 bg-blue-500/10 text-blue-700 dark:text-blue-400 font-bold shadow-2xs'
-                        : 'border-line bg-card hover:bg-surface-2 text-ink/70'
+                        : 'border-line bg-card hover:bg-surface-2 text-muted'
                     }`}
                   >
                     <Landmark className="w-4 h-4 text-blue-500" />
-                    <span className="text-[11px] truncate">Assets</span>
+                    <span className="text-xs truncate">Assets</span>
                   </button>
 
                   <button
@@ -1181,11 +1181,11 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                     className={`p-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center gap-1 ${
                       linkerCategory === 'liability'
                         ? 'border-rose-500 bg-rose-500/10 text-rose-700 dark:text-rose-400 font-bold shadow-2xs'
-                        : 'border-line bg-card hover:bg-surface-2 text-ink/70'
+                        : 'border-line bg-card hover:bg-surface-2 text-muted'
                     }`}
                   >
                     <TrendingUp className="w-4 h-4 text-rose-500" />
-                    <span className="text-[11px] truncate">Loans</span>
+                    <span className="text-xs truncate">Loans</span>
                   </button>
 
                   <button
@@ -1194,11 +1194,11 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                     className={`p-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center gap-1 ${
                       linkerCategory === 'account'
                         ? 'border-indigo-500 bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 font-bold shadow-2xs'
-                        : 'border-line bg-card hover:bg-surface-2 text-ink/70'
+                        : 'border-line bg-card hover:bg-surface-2 text-muted'
                     }`}
                   >
                     <Landmark className="w-4 h-4 text-indigo-500" />
-                    <span className="text-[11px] truncate">Bank KYC</span>
+                    <span className="text-xs truncate">Bank KYC</span>
                   </button>
 
                   <button
@@ -1207,11 +1207,11 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                     className={`p-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center gap-1 ${
                       linkerCategory === 'note'
                         ? 'border-amber-500 bg-amber-500/10 text-amber-700 dark:text-amber-400 font-bold shadow-2xs'
-                        : 'border-line bg-card hover:bg-surface-2 text-ink/70'
+                        : 'border-line bg-card hover:bg-surface-2 text-muted'
                     }`}
                   >
                     <FileText className="w-4 h-4 text-amber-500" />
-                    <span className="text-[11px] truncate">Notes</span>
+                    <span className="text-xs truncate">Notes</span>
                   </button>
 
                   <button
@@ -1220,11 +1220,11 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                     className={`p-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center gap-1 ${
                       linkerCategory === 'people'
                         ? 'border-purple-500 bg-purple-500/10 text-purple-700 dark:text-purple-400 font-bold shadow-2xs'
-                        : 'border-line bg-card hover:bg-surface-2 text-ink/70'
+                        : 'border-line bg-card hover:bg-surface-2 text-muted'
                     }`}
                   >
                     <Users className="w-4 h-4 text-purple-500" />
-                    <span className="text-[11px] truncate">Khatabook</span>
+                    <span className="text-xs truncate">Khatabook</span>
                   </button>
 
                   <button
@@ -1233,17 +1233,17 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                     className={`p-2 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center gap-1 ${
                       linkerCategory === 'goal'
                         ? 'border-teal-500 bg-teal-500/10 text-teal-700 dark:text-teal-400 font-bold shadow-2xs'
-                        : 'border-line bg-card hover:bg-surface-2 text-ink/70'
+                        : 'border-line bg-card hover:bg-surface-2 text-muted'
                     }`}
                   >
                     <Target className="w-4 h-4 text-teal-500" />
-                    <span className="text-[11px] truncate">Goals</span>
+                    <span className="text-xs truncate">Goals</span>
                   </button>
                 </div>
 
                 {/* Search items inside category */}
                 <div className="relative">
-                  <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-ink/40 pointer-events-none" />
+                  <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
                   <input
                     type="text"
                     placeholder={`Search ${
@@ -1265,14 +1265,14 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                     } by title, note, or amount...`}
                     value={linkerSearch}
                     onChange={(e) => setLinkerSearch(e.target.value)}
-                    className="w-full pl-8 pr-4 py-2 bg-surface-2/60 border border-line rounded-xl text-xs text-ink placeholder:text-ink/40 focus:outline-none focus:border-brand-500"
+                    className="w-full pl-8 pr-4 py-2 bg-surface-2/60 border border-line rounded-xl text-xs text-ink placeholder:text-muted focus:outline-none focus:border-brand-500"
                   />
                 </div>
 
                 {/* List of items */}
                 <div className="border border-line rounded-2xl bg-card overflow-hidden divide-y divide-line/60 max-h-[260px] overflow-y-auto custom-scrollbar">
                   {linkableItems.length === 0 ? (
-                    <div className="p-8 text-center text-xs text-ink/40">
+                    <div className="p-8 text-center text-xs text-muted">
                       {linkerSearch.trim()
                         ? `No matching ${
                             linkerCategory === 'transaction'
@@ -1317,7 +1317,7 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
                       >
                         <div className="min-w-0 flex-1">
                           <span className="text-xs font-bold text-ink block truncate">{item.title}</span>
-                          <span className="text-[10px] text-ink/50 block truncate">{item.subtitle}</span>
+                          <span className="text-xs text-muted block truncate">{item.subtitle}</span>
                         </div>
 
                         {item.isLinked ? (

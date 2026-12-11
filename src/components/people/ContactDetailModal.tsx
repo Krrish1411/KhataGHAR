@@ -221,14 +221,14 @@ export const ContactDetailModal: React.FC<ContactDetailModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsContactEditOpen(true)}
-                  className="p-1 rounded-md text-ink/40 hover:text-ink hover:bg-moss transition-colors"
+                  className="p-1 rounded-md text-muted hover:text-ink hover:bg-moss transition-colors"
                   title="Edit contact info"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
                 </button>
               </div>
               {contactProfile.phone && (
-                <span className="text-xs text-ink/50 font-mono block">
+                <span className="text-xs text-muted font-mono block">
                   {contactProfile.phone}
                 </span>
               )}
@@ -290,7 +290,7 @@ export const ContactDetailModal: React.FC<ContactDetailModalProps> = ({
 
           {/* Contact Notes if any */}
           {contactProfile.notes && (
-            <div className="p-3 rounded-xl bg-moss/50 border border-line text-xs text-ink/70 italic">
+            <div className="p-3 rounded-xl bg-moss/50 border border-line text-xs text-muted italic">
               "{contactProfile.notes}"
             </div>
           )}
@@ -298,7 +298,7 @@ export const ContactDetailModal: React.FC<ContactDetailModalProps> = ({
           {/* Summary KPIs */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div className="p-3 rounded-xl border border-line bg-card">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-pine-700 dark:text-pine-400 block">
+              <span className="text-xs font-bold uppercase tracking-wider text-pine-700 dark:text-pine-400 block">
                 You Lent
               </span>
               <div className="font-display font-extrabold text-base sm:text-lg text-pine-700 dark:text-pine-400 mt-0.5">
@@ -312,7 +312,7 @@ export const ContactDetailModal: React.FC<ContactDetailModalProps> = ({
             </div>
 
             <div className="p-3 rounded-xl border border-line bg-card">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-flare-600 block">
+              <span className="text-xs font-bold uppercase tracking-wider text-flare-600 block">
                 You Borrowed
               </span>
               <div className="font-display font-extrabold text-base sm:text-lg text-flare-600 mt-0.5">
@@ -326,7 +326,7 @@ export const ContactDetailModal: React.FC<ContactDetailModalProps> = ({
             </div>
 
             <div className="p-3 rounded-xl border border-line bg-card">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-mari-600 block">
+              <span className="text-xs font-bold uppercase tracking-wider text-mari-600 block">
                 Holding
               </span>
               <div className="font-display font-extrabold text-base sm:text-lg text-ink mt-0.5">
@@ -340,7 +340,7 @@ export const ContactDetailModal: React.FC<ContactDetailModalProps> = ({
             </div>
 
             <div className="p-3 rounded-xl border border-line bg-card">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-ink/60 block">
+              <span className="text-xs font-bold uppercase tracking-wider text-muted block">
                 Net Balance
               </span>
               <div
@@ -363,15 +363,15 @@ export const ContactDetailModal: React.FC<ContactDetailModalProps> = ({
           {/* Chronological Timeline */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <h4 className="font-display font-bold text-xs uppercase tracking-wider text-ink/60">
+              <h4 className="font-display font-bold text-xs uppercase tracking-wider text-muted">
                 Timeline & History ({timeline.length} events)
               </h4>
             </div>
 
             {timeline.length === 0 ? (
-              <div className="text-center py-8 text-xs text-ink/50 bg-moss/30 rounded-2xl border border-dashed border-line space-y-1">
+              <div className="text-center py-8 text-xs text-muted bg-moss/30 rounded-2xl border border-dashed border-line space-y-1">
                 <Users2 className="w-8 h-8 mx-auto text-ink/30 mb-2" />
-                <p className="font-bold text-ink/70">No financial transactions recorded yet</p>
+                <p className="font-bold text-muted">No financial transactions recorded yet</p>
                 <p>Use the buttons above to log a loan or holding funds.</p>
               </div>
             ) : (
@@ -427,14 +427,14 @@ export const ContactDetailModal: React.FC<ContactDetailModalProps> = ({
                             )}
                           </div>
 
-                          <div className="flex items-center gap-3 text-[11px] text-ink/50 mt-1 flex-wrap">
+                          <div className="flex items-center gap-3 text-xs text-muted mt-1 flex-wrap">
                             <span className="flex items-center gap-1">
                               <Calendar className="w-3 h-3" />
                               {formatReadableDate(item.date)}
                             </span>
 
                             {account && (
-                              <span className="flex items-center gap-1 text-ink/60">
+                              <span className="flex items-center gap-1 text-muted">
                                 <Landmark className="w-3 h-3" />
                                 {account.name}
                               </span>
@@ -449,7 +449,7 @@ export const ContactDetailModal: React.FC<ContactDetailModalProps> = ({
                           </div>
 
                           {item.notes && (
-                            <p className="text-[11px] text-ink/60 italic mt-1 bg-moss/60 px-2 py-0.5 rounded-md">
+                            <p className="text-sm text-muted italic mt-1 bg-moss/60 px-2 py-0.5 rounded-md">
                               "{item.notes}"
                             </p>
                           )}
@@ -479,7 +479,7 @@ export const ContactDetailModal: React.FC<ContactDetailModalProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => setEntryToSettle(item.rawEntry)}
-                                  className="px-2 py-0.5 rounded bg-moss hover:bg-pine-50 text-pine-700 text-[10.5px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
+                                  className="px-2 py-0.5 rounded bg-moss hover:bg-pine-50 text-pine-700 text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors"
                                   title="Record Settlement"
                                 >
                                   <CheckCircle2 className="w-3 h-3 text-pine-600" />
@@ -489,7 +489,7 @@ export const ContactDetailModal: React.FC<ContactDetailModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setEntryToEdit(item.rawEntry)}
-                                className="p-1 rounded text-ink/40 hover:text-ink transition-colors cursor-pointer"
+                                className="p-1 rounded text-muted hover:text-ink transition-colors cursor-pointer"
                                 title="Edit entry"
                               >
                                 <Edit2 className="w-3.5 h-3.5" />
@@ -501,7 +501,7 @@ export const ContactDetailModal: React.FC<ContactDetailModalProps> = ({
                                     await deletePeopleEntry(item.rawEntry.id);
                                   }
                                 }}
-                                className="p-1 rounded text-ink/40 hover:text-flare-600 transition-colors cursor-pointer"
+                                className="p-1 rounded text-muted hover:text-flare-600 transition-colors cursor-pointer"
                                 title="Delete entry"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -519,7 +519,7 @@ export const ContactDetailModal: React.FC<ContactDetailModalProps> = ({
                                     });
                                   }
                                 }}
-                                className="p-1 rounded text-ink/40 hover:text-ink transition-colors cursor-pointer"
+                                className="p-1 rounded text-muted hover:text-ink transition-colors cursor-pointer"
                                 title="Edit settlement"
                               >
                                 <Edit2 className="w-3.5 h-3.5" />
@@ -534,7 +534,7 @@ export const ContactDetailModal: React.FC<ContactDetailModalProps> = ({
                                     await deleteSettlement(item.rawEntry.id, item.rawSettlement.id);
                                   }
                                 }}
-                                className="p-1 rounded text-ink/40 hover:text-flare-600 transition-colors cursor-pointer"
+                                className="p-1 rounded text-muted hover:text-flare-600 transition-colors cursor-pointer"
                                 title="Delete settlement"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />

@@ -23,6 +23,8 @@ import type {
   VaultData,
 } from '../types';
 import { useAuth } from './AuthContext';
+import { FEATURES } from '../config/features';
+import { syncDerivedDues, buildDuePayTransaction, advanceDueDate } from '../domain/dues';
 import { db } from '../db';
 import {
   saveEncryptedRecord,
@@ -353,15 +355,26 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
 
     if (isDecoyMode) {
-      if (activeVault.decoyConfig?.encryptedSnapshot) {
+      let encryptedSnapshot = activeVault.decoyConfig?.encryptedSnapshot;
+      try {
+        const opaqueBlob = await db.appConfig.get(`decoy_blob_${activeVault.id}`);
+        if (opaqueBlob?.value) {
+          const parsed = JSON.parse(opaqueBlob.value);
+          if (parsed?.snapshot?.iv && parsed?.snapshot?.ciphertext) {
+            encryptedSnapshot = parsed.snapshot;
+          }
+        }
+      } catch {}
+
+      if (encryptedSnapshot) {
         try {
           const snapshot = await decryptData<{
             accounts: Account[];
             transactions: Transaction[];
             categories: Category[];
           }>(
-            activeVault.decoyConfig.encryptedSnapshot.iv,
-            activeVault.decoyConfig.encryptedSnapshot.ciphertext,
+            encryptedSnapshot.iv,
+            encryptedSnapshot.ciphertext,
             sessionKey
           );
           if (snapshot && snapshot.accounts && snapshot.accounts.length > 0) {
@@ -608,6 +621,7 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       accountsRef.current = accs;
       transactionsRef.current = txs;
       peopleLedgerRef.current = rebalancedPeople;
+      goalsRef.current = gls;
       assetsRef.current = healedAssets;
       liabilitiesRef.current = liabs;
       categoriesRef.current = migratedCats;
@@ -617,6 +631,9 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setCategories(migratedCats);
       setPeopleLedger(rebalancedPeople);
       setBudgets(bdgs);
+      setGoals(gls);
+      setAssets(healedAssets);
+      setLiabilities(liabs);
       const sanitizedDocs = docs.map((d) => {
         let createdAt = d.createdAt;
         if (!createdAt || createdAt === 'Invalid Date' || createdAt === 'undefined' || !parseSafeDate(createdAt)) {
@@ -646,8 +663,22 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       ];
       documentFoldersRef.current = mergedDocFolders;
       setDocumentFolders(mergedDocFolders);
-      setPlannedExpenses(plans);
-      checkAndNotifyUpcomingReminders(plans, gls).catch(() => {});
+
+      // Sync derived Dues (EMIs, Document Expiry, IOU due dates)
+      const { upserted: upsertedDues, allPlans: syncedPlans } = syncDerivedDues({
+        vaultId: activeVault.id,
+        liabilities: liabs,
+        assets: healedAssets,
+        documents: sanitizedDocs,
+        peopleLedger: rebalancedPeople,
+        existingPlans: plans,
+      });
+      if (upsertedDues.length > 0) {
+        await bulkSaveEncryptedRecords('plan', upsertedDues, sessionKey);
+      }
+      plannedExpensesRef.current = syncedPlans;
+      setPlannedExpenses(syncedPlans);
+      checkAndNotifyUpcomingReminders(syncedPlans, gls).catch(() => {});
 
       const loadedNotes = nts;
       let loadedFolders = fldrs;
@@ -704,6 +735,7 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // Auto broadcast to connected sync peers
   const broadcastTimerRef = useRef<any>(null);
   const scheduleBroadcast = useCallback(() => {
+    if (!FEATURES.P2P_SYNC_ENABLED) return;
     if (broadcastTimerRef.current) clearTimeout(broadcastTimerRef.current);
     broadcastTimerRef.current = setTimeout(() => {
       const s = syncEngine.getStatus();
@@ -756,6 +788,7 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const isApplyingRemoteSyncRef = useRef<boolean>(false);
 
   useEffect(() => {
+    if (!FEATURES.P2P_SYNC_ENABLED) return;
     const unsub = syncEngine.onStateApply(async (receivedState) => {
       if (!activeVault || !sessionKey) {
         console.warn('[VaultContext] Peer state received but vault is locked, skipping live apply.');
@@ -783,9 +816,6 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
         const stateToApply = isTwoWay ? mergeFullState(currentState, receivedState) : receivedState;
 
-        // Clear existing records for active vault in db.records and rewrite with stateToApply
-        await db.records.where('vaultId').equals(currentVaultId).delete();
-
         const encryptedRecords: Array<{ id: string; vaultId: string; type: any; iv: string; ciphertext: string; updatedAt: string }> = [];
         const groups: Array<{ type: any; items: any[] }> = [
           { type: 'account', items: stateToApply.accounts || [] },
@@ -797,6 +827,7 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           { type: 'asset', items: stateToApply.assets || [] },
           { type: 'liability', items: stateToApply.liabilities || [] },
           { type: 'document', items: stateToApply.documents || [] },
+          { type: 'doc_folder', items: stateToApply.documentFolders || [] },
           { type: 'plan', items: stateToApply.plannedExpenses || [] },
           { type: 'note', items: stateToApply.notes || [] },
           { type: 'folder', items: stateToApply.folders || [] },
@@ -1075,7 +1106,8 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     transactionsRef.current = [newTx, ...transactionsRef.current].sort((a, b) => b.date.localeCompare(a.date));
     setTransactions(transactionsRef.current);
 
-    // Update connected account balances with precise 2-decimal rounding
+    // Update connected account balances with precise 2-decimal rounding (awaited atomically)
+    const modifiedAccounts: Account[] = [];
     if (newTx.type === 'expense') {
       if (!newTx.paidByContactName && !newTx.paidByContactId) {
         accountsRef.current = accountsRef.current.map((acc) => {
@@ -1087,7 +1119,7 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               balanceAsOfDate: newBaseline,
               updatedAt: new Date().toISOString(),
             };
-            saveEncryptedRecord('account', updated, sessionKey);
+            modifiedAccounts.push(updated);
             return updated;
           }
           return acc;
@@ -1104,7 +1136,7 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             balanceAsOfDate: newBaseline,
             updatedAt: new Date().toISOString(),
           };
-          saveEncryptedRecord('account', updated, sessionKey);
+          modifiedAccounts.push(updated);
           return updated;
         }
         return acc;
@@ -1120,7 +1152,7 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             balanceAsOfDate: newBaseline,
             updatedAt: new Date().toISOString(),
           };
-          saveEncryptedRecord('account', updated, sessionKey);
+          modifiedAccounts.push(updated);
           return updated;
         }
         if (acc.id === newTx.toAccountId) {
@@ -1131,30 +1163,33 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             balanceAsOfDate: newBaseline,
             updatedAt: new Date().toISOString(),
           };
-          saveEncryptedRecord('account', updated, sessionKey);
+          modifiedAccounts.push(updated);
           return updated;
         }
         return acc;
       });
       setAccounts([...accountsRef.current]);
     }
+    if (modifiedAccounts.length > 0) {
+      await Promise.all(modifiedAccounts.map((acc) => saveEncryptedRecord('account', acc, sessionKey)));
+    }
 
     // If linked to an Asset (Investment / SIP / Asset purchase OR Asset Sale / Redemption)
     if (newTx.linkedAssetId) {
-      if ((newTx as any).isSaleTrancheHandled) {
+      if (newTx.isSaleTrancheHandled) {
         // Tranche and asset valuation already updated by sellAsset
       } else {
         const targetAsset = assetsRef.current.find((a) => a.id === newTx.linkedAssetId);
         if (targetAsset) {
           const isSale =
             newTx.type === 'income' ||
-            (newTx as any).subType === 'asset_sale' ||
+            newTx.subType === 'asset_sale' ||
             (newTx.tags && newTx.tags.includes('asset-sale'));
 
           const trancheId = newTx.trancheId || generateUUID();
           newTx.trancheId = trancheId;
-          const trancheUnits = (newTx as any).units || undefined;
-          const trancheUnitPrice = (newTx as any).unitPrice || undefined;
+          const trancheUnits = newTx.units || undefined;
+          const trancheUnitPrice = newTx.unitPrice || undefined;
 
           if (isSale) {
             // Asset Sale / Redemption: DEDUCT from currentValue and purchasePrice
@@ -1280,11 +1315,11 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
     }
 
-    // If transaction has Splits with linked assets or liabilities
+    // If transaction has Splits with linked assets or liabilities (using fresh refs)
     if (newTx.splits && newTx.splits.length > 0) {
       for (const sp of newTx.splits) {
         if (sp.linkedAssetId && sp.amount > 0) {
-          const targetAsset = assets.find((a) => a.id === sp.linkedAssetId);
+          const targetAsset = assetsRef.current.find((a) => a.id === sp.linkedAssetId);
           if (targetAsset) {
             const trancheId = generateUUID();
             const newTranche: AssetTranche = {
@@ -1302,12 +1337,13 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               purchasePrice: round2((targetAsset.purchasePrice || 0) + sp.amount),
               updatedAt: new Date().toISOString(),
             };
-            setAssets((prev) => prev.map((a) => (a.id === updatedAsset.id ? updatedAsset : a)));
+            assetsRef.current = assetsRef.current.map((a) => (a.id === updatedAsset.id ? updatedAsset : a));
+            setAssets(assetsRef.current);
             await saveEncryptedRecord('asset', updatedAsset, sessionKey);
           }
         }
         if (sp.linkedLiabilityId && sp.amount > 0) {
-          const targetLiab = liabilities.find((l) => l.id === sp.linkedLiabilityId);
+          const targetLiab = liabilitiesRef.current.find((l) => l.id === sp.linkedLiabilityId);
           if (targetLiab) {
             const newOutstanding = Math.max(0, round2(targetLiab.outstandingBalance - sp.amount));
             const updatedLiab: Liability = {
@@ -1315,7 +1351,8 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               outstandingBalance: newOutstanding,
               updatedAt: new Date().toISOString(),
             };
-            setLiabilities((prev) => prev.map((l) => (l.id === updatedLiab.id ? updatedLiab : l)));
+            liabilitiesRef.current = liabilitiesRef.current.map((l) => (l.id === updatedLiab.id ? updatedLiab : l));
+            setLiabilities(liabilitiesRef.current);
             await saveEncryptedRecord('liability', updatedLiab, sessionKey);
           }
         }
@@ -2619,43 +2656,28 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const plan = plannedExpenses.find((p) => p.id === planId);
     if (!plan) return;
 
-    // 1. Record expense transaction in ledger
-    await addTransaction({
-      date,
-      amount: plan.amount,
-      type: 'expense',
-      currency: activeVault.currency || 'INR',
-      accountId,
-      categoryId: plan.categoryId || undefined,
-      note: `Paid: ${plan.name}`,
-      accrualMonth: accrualMonth || date.slice(0, 7),
-    });
+    // 1. Record linked transaction in ledger (EMI -> reduces loan, SIP -> adds asset tranche, Bill -> expense)
+    if (plan.linkedPeopleEntryId) {
+      await addSettlement(plan.linkedPeopleEntryId, {
+        date,
+        amount: plan.amount,
+        accountId,
+        note: `Paid: ${plan.name}`,
+      });
+    } else if (plan.amount > 0) {
+      const txPayload = buildDuePayTransaction(
+        plan,
+        accountId,
+        date,
+        activeVault.currency || 'INR',
+        accrualMonth
+      );
+      await addTransaction(txPayload);
+    }
 
     // 2. Advance recurrence or mark paid
-    if (plan.recurrence === 'monthly') {
-      const parts = plan.dueDate.split('-');
-      const y = parseInt(parts[0], 10);
-      const m = parseInt(parts[1], 10); // 1-12
-      const d = parseInt(parts[2], 10);
-      let nextYear = y;
-      let nextMonth = m + 1;
-      if (nextMonth > 12) {
-        nextMonth = 1;
-        nextYear += 1;
-      }
-      const daysInTargetMonth = new Date(nextYear, nextMonth, 0).getDate();
-      const nextDay = Math.min(d, daysInTargetMonth);
-      const nextDue = `${nextYear}-${String(nextMonth).padStart(2, '0')}-${String(nextDay).padStart(2, '0')}`;
-      await updatePlannedExpense(planId, { dueDate: nextDue, paidDate: date });
-    } else if (plan.recurrence === 'yearly') {
-      const parts = plan.dueDate.split('-');
-      const y = parseInt(parts[0], 10);
-      const m = parseInt(parts[1], 10);
-      const d = parseInt(parts[2], 10);
-      const nextYear = y + 1;
-      const daysInTargetMonth = new Date(nextYear, m, 0).getDate();
-      const nextDay = Math.min(d, daysInTargetMonth);
-      const nextDue = `${nextYear}-${String(m).padStart(2, '0')}-${String(nextDay).padStart(2, '0')}`;
+    if (plan.recurrence === 'monthly' || plan.recurrence === 'yearly') {
+      const nextDue = advanceDueDate(plan.dueDate, plan.recurrence);
       await updatePlannedExpense(planId, { dueDate: nextDue, paidDate: date });
     } else {
       await updatePlannedExpense(planId, { status: 'paid', paidDate: date });

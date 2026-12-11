@@ -1,17 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useVault } from '../../context/VaultContext';
 import {
-  Shield,
+  ShieldCheck,
   Sparkles,
   ArrowRight,
-  CheckCircle2,
-  Lock,
+  ArrowLeft,
+  Plus,
+  Search,
+  Wallet,
   TrendingUp,
-  Landmark,
-  EyeOff,
-  Zap,
-  HelpCircle,
+  Users,
+  Calculator,
   X,
+  CheckCircle2,
 } from 'lucide-react';
 
 interface WelcomeModalProps {
@@ -19,205 +20,286 @@ interface WelcomeModalProps {
   onClose: () => void;
 }
 
-export const WelcomeModal: React.FC<WelcomeModalProps> = ({ isOpen, onClose }) => {
-  const { loadDemoData } = useVault();
-  const [isLoadingDemo, setIsLoadingDemo] = useState(false);
-  const [activeTab, setActiveTab] = useState<'features' | 'quickstart'>('features');
+const TOTAL_STEPS = 3;
 
-  if (!isOpen) return null;
+export const WelcomeModal: React.FC<WelcomeModalProps> = ({ isOpen, onClose }) => {
+  const { activeVault, loadDemoData } = useVault();
+  const [step, setStep] = useState(0);
+  const [isLoadingDemo, setIsLoadingDemo] = useState(false);
 
   const handleDismiss = () => {
-    localStorage.setItem('khataghar_welcome_seen', 'true');
+    try {
+      localStorage.setItem('khataghar_welcome_seen', 'true');
+      if (activeVault?.id) {
+        localStorage.setItem(`growledger_welcome_seen_${activeVault.id}`, 'true');
+      }
+    } catch {
+      // ignore
+    }
     onClose();
   };
+
+  useEffect(() => {
+    if (!isOpen) return;
+    setStep(0);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') handleDismiss();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen]);
+
+  if (!isOpen) return null;
 
   const handleLoadDemo = async () => {
     setIsLoadingDemo(true);
     try {
       await loadDemoData();
-      localStorage.setItem('khataghar_welcome_seen', 'true');
-      onClose();
+      handleDismiss();
     } finally {
       setIsLoadingDemo(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-md anim-fade" role="dialog" aria-modal="true">
-      <div className="relative w-full max-w-2xl rounded-3xl bg-card border border-line shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-        {/* Decorative Top Accent Bar */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-pine-500 via-pine-400 to-pine-600" />
+    <div
+      className="fixed inset-0 z-[120] flex items-center justify-center p-4 sm:p-6 bg-black/65 backdrop-blur-md anim-fade"
+      role="dialog"
+      aria-modal="true"
+      aria-label="GrowLedger Quick Tour"
+    >
+      <div className="relative w-full max-w-xl rounded-3xl bg-card border border-line shadow-2xl overflow-hidden flex flex-col max-h-[88vh] anim-pop">
+        {/* Top Progress Bar */}
+        <div className="h-1.5 w-full bg-card2">
+          <div
+            className="h-full bg-pine-600 transition-all duration-300 ease-out"
+            style={{ width: `${((step + 1) / TOTAL_STEPS) * 100}%` }}
+          />
+        </div>
 
-        {/* Modal Header */}
-        <div className="p-6 sm:p-7 pb-4 border-b border-line flex items-start justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-pine-50 dark:bg-pine-950/60 border border-pine-200/80 dark:border-pine-800/60 grid place-items-center text-pine-600 shrink-0 shadow-inner">
-              <Shield className="w-6 h-6 stroke-[2.2]" />
+        {/* Header */}
+        <div className="px-6 pt-5 pb-4 border-b border-line flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-pine-soft border border-pine/20 grid place-items-center text-pine-text shrink-0">
+              <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-display font-black text-xl sm:text-2xl text-ink tracking-tight">
-                Welcome to KhataGHAR
-              </h2>
-              <p className="text-xs sm:text-sm text-ink/55 font-medium mt-0.5">
-                The Sovereign, Zero-Cloud Personal Financial Operating System
+              <div className="flex items-center gap-2">
+                <h2 className="font-display font-black text-lg sm:text-xl text-ink tracking-tight">
+                  GrowLedger Quick Tour
+                </h2>
+                <span className="px-2 py-0.5 rounded-full bg-card2 border border-line text-xs font-mono font-bold text-muted">
+                  {step + 1}/{TOTAL_STEPS}
+                </span>
+              </div>
+              <p className="text-sm text-muted">
+                Count it. Grow it. — 15-second walkthrough
               </p>
             </div>
           </div>
 
-          <button
-            onClick={handleDismiss}
-            className="p-2 rounded-xl text-ink/40 hover:text-ink hover:bg-moss transition-colors cursor-pointer"
-            aria-label="Close welcome screen"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleDismiss}
+              className="px-3 py-1.5 rounded-xl text-xs font-bold text-muted hover:text-ink hover:bg-card2 transition-colors cursor-pointer"
+            >
+              Skip Tour
+            </button>
+            <button
+              type="button"
+              onClick={handleDismiss}
+              className="p-1.5 rounded-xl text-muted hover:text-ink hover:bg-card2 transition-colors cursor-pointer"
+              aria-label="Skip and close tour"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
-        {/* Tab Navigation */}
-        <div className="flex border-b border-line px-6 bg-moss/40">
-          <button
-            onClick={() => setActiveTab('features')}
-            className={`py-3 px-4 text-xs font-bold transition-all border-b-2 cursor-pointer flex items-center gap-1.5 ${
-              activeTab === 'features'
-                ? 'border-pine-600 text-pine-700 dark:text-pine-300'
-                : 'border-transparent text-ink/50 hover:text-ink'
-            }`}
-          >
-            <Zap className="w-3.5 h-3.5" />
-            <span>Core Pillars & Security</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('quickstart')}
-            className={`py-3 px-4 text-xs font-bold transition-all border-b-2 cursor-pointer flex items-center gap-1.5 ${
-              activeTab === 'quickstart'
-                ? 'border-pine-600 text-pine-700 dark:text-pine-300'
-                : 'border-transparent text-ink/50 hover:text-ink'
-            }`}
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>3-Step Quick Start</span>
-          </button>
-        </div>
-
-        {/* Modal Body (Scrollable) */}
-        <div className="flex-1 overflow-y-auto p-6 sm:p-7 space-y-5 custom-scrollbar">
-          {activeTab === 'features' ? (
-            <div className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {/* Pillar 1 */}
-                <div className="p-4 rounded-2xl bg-moss/70 border border-line space-y-1.5">
-                  <div className="flex items-center gap-2 text-pine-600 dark:text-pine-400 font-bold text-xs">
-                    <Lock className="w-4 h-4" />
-                    <span>Zero-Cloud Security</span>
-                  </div>
-                  <p className="text-[12px] text-ink/70 leading-relaxed">
-                    Zero servers, zero analytics, and zero cloud leaks. Everything is encrypted strictly in your device memory with AES-256-GCM.
-                  </p>
-                </div>
-
-                {/* Pillar 2 */}
-                <div className="p-4 rounded-2xl bg-moss/70 border border-line space-y-1.5">
-                  <div className="flex items-center gap-2 text-pine-600 dark:text-pine-400 font-bold text-xs">
-                    <TrendingUp className="w-4 h-4" />
-                    <span>Smart SIP & Asset Merging</span>
-                  </div>
-                  <p className="text-[12px] text-ink/70 leading-relaxed">
-                    Investments transfer equity without burning net worth. Monthly SIPs automatically stack into single holdings with unit NAV tracking.
-                  </p>
-                </div>
-
-                {/* Pillar 3 */}
-                <div className="p-4 rounded-2xl bg-moss/70 border border-line space-y-1.5">
-                  <div className="flex items-center gap-2 text-mari-600 dark:text-mari-400 font-bold text-xs">
-                    <EyeOff className="w-4 h-4" />
-                    <span>Duress Decoy Camouflage</span>
-                  </div>
-                  <p className="text-[12px] text-ink/70 leading-relaxed">
-                    If forced to unlock, enter your Decoy PIN. Opens a believable pocket ledger, hiding high-value real estate, gold, and documents.
-                  </p>
-                </div>
-
-                {/* Pillar 4 */}
-                <div className="p-4 rounded-2xl bg-moss/70 border border-line space-y-1.5">
-                  <div className="flex items-center gap-2 text-pine-600 dark:text-pine-400 font-bold text-xs">
-                    <Landmark className="w-4 h-4" />
-                    <span>Runway & Burn Radar</span>
-                  </div>
-                  <p className="text-[12px] text-ink/70 leading-relaxed">
-                    Unwinds 8-month historical cash flows, calculates household runway, and optimizes debt payoff with opportunity cost modeling.
-                  </p>
-                </div>
+        {/* Step Body */}
+        <div className="p-6 overflow-y-auto space-y-5 flex-1">
+          {step === 0 && (
+            <div className="space-y-4 anim-fade-up">
+              <div>
+                <h3 className="font-display font-extrabold text-lg text-ink">
+                  1. Your Private Money Book
+                </h3>
+                <p className="text-sm text-muted mt-1 leading-relaxed">
+                  Everything you record stays encrypted on your own device — zero cloud servers, zero ads, and zero bank SMS scraping.
+                </p>
               </div>
 
-              {/* Attribution */}
-              <div className="p-3 rounded-xl bg-pine-50/60 dark:bg-pine-950/30 border border-pine-200/50 dark:border-pine-800/40 text-center text-xs text-ink/70">
-                Crafted with precision by <span className="font-bold text-pine-700 dark:text-pine-300">Krish Patel</span> for sovereign wealth independence.
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="p-3.5 rounded-2xl border border-line bg-card2 space-y-1.5">
+                  <Wallet className="w-5 h-5 text-pine-text" />
+                  <div className="text-sm font-bold text-ink">Accounts &amp; Cash</div>
+                  <p className="text-xs text-muted leading-relaxed">
+                    Track bank balances, wallets, cash, and credit cards in one place.
+                  </p>
+                </div>
+                <div className="p-3.5 rounded-2xl border border-line bg-card2 space-y-1.5">
+                  <TrendingUp className="w-5 h-5 text-pine-text" />
+                  <div className="text-sm font-bold text-ink">Assets &amp; Loans</div>
+                  <p className="text-xs text-muted leading-relaxed">
+                    Follow mutual fund SIPs, gold, property, and loan EMIs without fake expense loss.
+                  </p>
+                </div>
+                <div className="p-3.5 rounded-2xl border border-line bg-card2 space-y-1.5">
+                  <Users className="w-5 h-5 text-pine-text" />
+                  <div className="text-sm font-bold text-ink">People &amp; Udhar</div>
+                  <p className="text-xs text-muted leading-relaxed">
+                    Keep clear records of money lent, borrowed, or held for family.
+                  </p>
+                </div>
               </div>
             </div>
-          ) : (
-            <div className="space-y-4">
+          )}
+
+          {step === 1 && (
+            <div className="space-y-4 anim-fade-up">
+              <div>
+                <h3 className="font-display font-extrabold text-lg text-ink">
+                  2. Log Anything in 2 Seconds
+                </h3>
+                <p className="text-sm text-muted mt-1 leading-relaxed">
+                  You don&apos;t need to be a finance expert. Use these two shortcuts anywhere in the app:
+                </p>
+              </div>
+
               <div className="space-y-3">
-                {/* Step 1 */}
-                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-moss/60 border border-line">
-                  <span className="w-6 h-6 rounded-full bg-pine-600 text-white font-bold text-xs grid place-items-center shrink-0">
-                    1
+                <div className="flex items-start gap-3 p-3.5 rounded-2xl border border-line bg-card2">
+                  <span className="w-9 h-9 rounded-xl bg-pine-700 text-white grid place-items-center shrink-0">
+                    <Plus className="w-5 h-5" />
                   </span>
                   <div>
-                    <h4 className="text-xs font-bold text-ink">Add Accounts or Load Demo Data</h4>
-                    <p className="text-[11.5px] text-ink/60 mt-0.5">
-                      Register your daily bank account, credit card, or cash wallet. Or load our 4-month Indian demo dataset to test all charts right away.
+                    <div className="text-sm font-bold text-ink">Floating + Quick Add</div>
+                    <p className="text-sm text-muted mt-0.5">
+                      Pick from your top 4 frequent categories, type math like <code className="font-mono font-bold text-ink">450+120</code> in Amount, and save in 2 taps.
                     </p>
                   </div>
                 </div>
 
-                {/* Step 2 */}
-                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-moss/60 border border-line">
-                  <span className="w-6 h-6 rounded-full bg-pine-600 text-white font-bold text-xs grid place-items-center shrink-0">
-                    2
+                <div className="flex items-start gap-3 p-3.5 rounded-2xl border border-line bg-card2">
+                  <span className="w-9 h-9 rounded-xl bg-pine-soft text-pine-text border border-pine/20 grid place-items-center shrink-0">
+                    <Search className="w-4 h-4" />
                   </span>
                   <div>
-                    <h4 className="text-xs font-bold text-ink">Register Your Existing Assets & Debts</h4>
-                    <p className="text-[11.5px] text-ink/60 mt-0.5">
-                      Add your mutual funds, gold, or home loans. By default, historical holdings do not disturb your current bank balances.
+                    <div className="text-sm font-bold text-ink">Command Palette (Ctrl + K)</div>
+                    <p className="text-sm text-muted mt-0.5">
+                      Jump to any page, search contacts/entries, or calculate expressions like <code className="font-mono font-bold text-ink">150+150</code> instantly.
                     </p>
                   </div>
                 </div>
 
-                {/* Step 3 */}
-                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-moss/60 border border-line">
-                  <span className="w-6 h-6 rounded-full bg-pine-600 text-white font-bold text-xs grid place-items-center shrink-0">
-                    3
+                <div className="flex items-start gap-3 p-3.5 rounded-2xl border border-line bg-card2">
+                  <span className="w-9 h-9 rounded-xl bg-pine-soft text-pine-text border border-pine/20 grid place-items-center shrink-0">
+                    <Calculator className="w-4 h-4" />
                   </span>
                   <div>
-                    <h4 className="text-xs font-bold text-ink">Use Quick Add (Hotkey "N")</h4>
-                    <p className="text-[11.5px] text-ink/60 mt-0.5">
-                      Record everyday spends, monthly SIPs, or loan EMIs with instant double-entry synchronization and 1-click balance reconciliation.
+                    <div className="text-sm font-bold text-ink">Built-in Calculators &amp; Auto-Backup</div>
+                    <p className="text-sm text-muted mt-0.5">
+                      Basic &amp; SIP/Loan calculators remember your numbers across tabs, and encrypted <code className="font-mono font-bold text-ink">.growledger</code> backups auto-save on close.
                     </p>
                   </div>
                 </div>
               </div>
             </div>
           )}
+
+          {step === 2 && (
+            <div className="space-y-4 anim-fade-up">
+              <div>
+                <h3 className="font-display font-extrabold text-lg text-ink">
+                  3. Ready to Start?
+                </h3>
+                <p className="text-sm text-muted mt-1 leading-relaxed">
+                  Start clean with your own accounts, or load our 12-month sample dataset to explore every chart and feature first.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={handleDismiss}
+                  className="p-4 rounded-2xl border-2 border-pine-600 bg-pine-soft/40 hover:bg-pine-soft/70 text-left space-y-1.5 transition-all cursor-pointer"
+                >
+                  <div className="flex items-center gap-2 text-sm font-extrabold text-pine-text">
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>Start Fresh Vault</span>
+                  </div>
+                  <p className="text-xs text-muted leading-relaxed">
+                    Go straight to your clean dashboard and add your first bank account or spend.
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleLoadDemo}
+                  disabled={isLoadingDemo}
+                  className="p-4 rounded-2xl border border-line bg-card2 hover:border-pine/50 text-left space-y-1.5 transition-all cursor-pointer disabled:opacity-60"
+                >
+                  <div className="flex items-center gap-2 text-sm font-extrabold text-ink">
+                    <Sparkles className="w-4 h-4 text-pine-text" />
+                    <span>{isLoadingDemo ? 'Loading Demo…' : 'Load Sample Demo Data'}</span>
+                  </div>
+                  <p className="text-xs text-muted leading-relaxed">
+                    Populate 12 months of realistic accounts, SIPs, assets, loans, and udhar to test everything.
+                  </p>
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* Modal Footer */}
-        <div className="p-5 sm:p-6 border-t border-line bg-card flex flex-col sm:flex-row items-center justify-between gap-3">
-          <button
-            onClick={handleLoadDemo}
-            disabled={isLoadingDemo}
-            className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-line bg-moss hover:bg-pine-50 dark:hover:bg-pine-950/50 text-xs font-bold text-pine-700 dark:text-pine-300 flex items-center justify-center gap-2 cursor-pointer transition-all"
-          >
-            <Sparkles className="w-4 h-4 text-pine-600" />
-            <span>{isLoadingDemo ? 'Loading Demo…' : 'Load Demo Data & Tour'}</span>
-          </button>
+        {/* Footer Navigation */}
+        <div className="px-6 py-4 border-t border-line bg-card flex items-center justify-between gap-3">
+          <div className="flex items-center gap-1.5">
+            {[0, 1, 2].map((i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setStep(i)}
+                aria-label={`Step ${i + 1}`}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  step === i ? 'w-6 bg-pine-600' : 'w-2 bg-line hover:bg-muted'
+                }`}
+              />
+            ))}
+          </div>
 
-          <button
-            onClick={handleDismiss}
-            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-pine-700 hover:bg-pine-600 active:scale-95 text-white text-xs font-bold shadow-md shadow-pine-900/20 flex items-center justify-center gap-1.5 cursor-pointer transition-all"
-          >
-            <span>Proceed to My Vault</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-2">
+            {step > 0 && (
+              <button
+                type="button"
+                onClick={() => setStep((s) => s - 1)}
+                className="px-4 py-2 rounded-xl border border-line bg-card2 hover:bg-moss text-xs font-bold text-ink flex items-center gap-1 cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Back</span>
+              </button>
+            )}
+
+            {step < TOTAL_STEPS - 1 ? (
+              <button
+                type="button"
+                onClick={() => setStep((s) => s + 1)}
+                className="px-5 py-2 rounded-xl bg-pine-700 hover:bg-pine-600 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>Next</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handleDismiss}
+                className="px-5 py-2 rounded-xl bg-pine-700 hover:bg-pine-600 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>Go to Dashboard</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>

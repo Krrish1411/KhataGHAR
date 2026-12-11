@@ -9,6 +9,7 @@ import type {
 } from './syncTypes';
 import { encryptSyncMessage, decryptSyncMessage } from './syncCrypto';
 import { sendNativeNotification } from '../../utils/nativeNotification';
+import { FEATURES } from '../../config/features';
 
 const SYNC_STORAGE_KEY = 'khataghar_sync_activeSession';
 const MASTER_ESTABLISHED_KEY = 'khataghar_sync_masterEstablished';
@@ -243,6 +244,9 @@ export class KhataSyncEngine {
   private localStateGetter: (() => { data: VaultData; meta?: VaultMeta } | null) | null = null;
 
   constructor() {
+    if (!FEATURES.P2P_SYNC_ENABLED) {
+      return;
+    }
     if (typeof window !== 'undefined') {
       // Auto-reconnect once on boot if pairing exists
       setTimeout(() => this.tryAutoReconnect(), 800);
@@ -594,6 +598,9 @@ export class KhataSyncEngine {
     deviceName: string,
     onProgress?: (msg: string) => void
   ): Promise<string> {
+    if (!FEATURES.P2P_SYNC_ENABLED) {
+      throw new Error('P2P device sync is currently disabled. Use encrypted .khataghar backup files.');
+    }
     this.resetMasterStatus();
     this.stopHeartbeat();
     if (this.eventSource) {
@@ -676,6 +683,9 @@ export class KhataSyncEngine {
     deviceName: string,
     onProgress?: (msg: string) => void
   ): Promise<void> {
+    if (!FEATURES.P2P_SYNC_ENABLED) {
+      throw new Error('P2P device sync is currently disabled. Use encrypted .khataghar backup files.');
+    }
     this.resetMasterStatus();
     this.stopHeartbeat();
     if (this.eventSource) {
@@ -1051,6 +1061,7 @@ export class KhataSyncEngine {
   }
 
   public async tryAutoReconnect(): Promise<void> {
+    if (!FEATURES.P2P_SYNC_ENABLED) return;
     if (this.status === 'connected' || this.status === 'syncing') return;
     try {
       const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(SYNC_STORAGE_KEY) : null;

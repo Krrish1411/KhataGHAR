@@ -156,7 +156,7 @@ export const DocumentUploadModal: React.FC<DocumentUploadModalProps> = ({
 
         {/* Compression Quality Mode Toggle */}
         <div className="flex items-center justify-between p-2 rounded-xl bg-moss/70 border border-line text-xs">
-          <span className="font-semibold text-ink/70">Storage Mode:</span>
+          <span className="font-semibold text-muted">Storage Mode:</span>
           <div className="flex items-center gap-1">
             <button
               type="button"
@@ -164,7 +164,7 @@ export const DocumentUploadModal: React.FC<DocumentUploadModalProps> = ({
               className={`px-2.5 py-1 rounded-lg font-semibold flex items-center gap-1 cursor-pointer transition-all ${
                 !isUncompressed
                   ? 'bg-card text-pine-700 dark:text-pine-300 font-bold shadow-2xs'
-                  : 'text-ink/60 hover:text-ink'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               <Zap className="w-3.5 h-3.5 text-pine-600" />
@@ -176,7 +176,7 @@ export const DocumentUploadModal: React.FC<DocumentUploadModalProps> = ({
               className={`px-2.5 py-1 rounded-lg font-semibold flex items-center gap-1 cursor-pointer transition-all ${
                 isUncompressed
                   ? 'bg-card text-amber-700 dark:text-amber-400 font-bold shadow-2xs'
-                  : 'text-ink/60 hover:text-ink'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
@@ -201,7 +201,7 @@ export const DocumentUploadModal: React.FC<DocumentUploadModalProps> = ({
             <div className="text-xs text-ink">
               <span className="font-bold text-pine-600">Click to select</span> or drag and drop
             </div>
-            <p className="text-[11px] text-ink/40">PDF, Images, Documents up to 50MB</p>
+            <p className="text-sm text-muted">PDF, Images, Documents up to 50MB</p>
           </label>
 
           {isProcessingFile && (
@@ -215,7 +215,7 @@ export const DocumentUploadModal: React.FC<DocumentUploadModalProps> = ({
             <div className="mt-3 flex items-center justify-center gap-2 p-2 bg-card rounded-xl text-xs font-medium text-ink border border-line">
               <FileText className="w-4 h-4 text-pine-600" />
               <span className="truncate max-w-[200px]">{fileName}</span>
-              <span className="text-ink/40">({formatFileSize(fileSize)})</span>
+              <span className="text-muted">({formatFileSize(fileSize)})</span>
               <CheckCircle2 className="w-4 h-4 text-emerald-500" />
             </div>
           )}

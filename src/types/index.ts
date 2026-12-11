@@ -91,8 +91,11 @@ export interface Transaction {
   // Linked Asset or Liability for investments and loan paydowns
   linkedAssetId?: string;
   linkedLiabilityId?: string;
+  linkedPeopleEntryId?: string;
+  linkedSettlementId?: string;
   trancheId?: string;
-  subType?: 'investment' | 'debt_payment' | 'regular' | 'asset_sale' | 'loan_received';
+  subType?: 'investment' | 'debt_payment' | 'regular' | 'asset_sale' | 'loan_received' | 'people_settlement';
+  isInitialPurchase?: boolean;
   isSaleTrancheHandled?: boolean;
   // Split Transaction Support
   splits?: TransactionSplit[];
@@ -192,9 +195,12 @@ export interface SavingsGoal {
   icon?: string;
   isCompleted?: boolean;
   deductFromAvailableToSpend?: boolean; // When true, unfulfilled target is deducted from Available to Spend (Hero Green Box)
+  linkedAccountId?: string;
   documentIds?: string[];
   updatedAt: string;
 }
+
+export type DueKind = 'bill' | 'emi' | 'sip' | 'premium' | 'doc_expiry' | 'iou' | 'subscription';
 
 export interface PlannedExpense {
   id: string;
@@ -210,6 +216,13 @@ export interface PlannedExpense {
   notes?: string;
   reminderEnabled?: boolean;
   reminderDaysBefore?: number; // 0 = on due date, 1 = 1 day before, 2 = 2 days before, etc.
+  kind?: DueKind;
+  autoCreated?: boolean;
+  linkedLiabilityId?: string;
+  linkedAssetId?: string;
+  linkedDocumentId?: string;
+  linkedPeopleEntryId?: string;
+  linkedGoalId?: string;
   updatedAt: string;
 }
 
@@ -401,11 +414,27 @@ export interface VaultNote {
   updatedAt: string;
 }
 
+export type RecordType =
+  | 'account'
+  | 'transaction'
+  | 'category'
+  | 'people'
+  | 'budget'
+  | 'goal'
+  | 'asset'
+  | 'liability'
+  | 'document'
+  | 'doc_payload'
+  | 'doc_folder'
+  | 'plan'
+  | 'note'
+  | 'folder';
+
 // Encrypted Row in Dexie IndexedDB
 export interface EncryptedRecord {
   id: string; // Plaintext UUID
   vaultId: string; // Plaintext UUID
-  type: 'account' | 'transaction' | 'category' | 'people' | 'budget' | 'goal' | 'asset' | 'liability' | 'document' | 'doc_payload' | 'doc_folder' | 'plan' | 'note' | 'folder';
+  type: RecordType;
   iv: string; // Hex / Base64 IV
   ciphertext: string; // Base64 encrypted JSON
   updatedAt: string;

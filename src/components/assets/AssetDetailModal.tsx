@@ -275,7 +275,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                     onEditAsset(liveAsset);
                     onClose();
                   }}
-                  className="px-2 py-0.5 rounded-lg border border-line hover:border-pine-300 bg-card hover:bg-moss text-ink/70 hover:text-ink text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors"
+                  className="px-2 py-0.5 rounded-lg border border-line hover:border-pine-300 bg-card hover:bg-moss text-muted hover:text-ink text-xs font-semibold flex items-center gap-1 cursor-pointer transition-colors"
                   title="Edit asset details, units, or NAV"
                 >
                   <Edit2 className="w-3 h-3 text-pine-600" />
@@ -283,7 +283,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                 </button>
               )}
             </div>
-            <p className="text-[11.5px] text-ink/50 font-normal truncate mt-0.5">
+            <p className="text-sm text-muted font-normal truncate mt-0.5">
               Consolidated holding, unit economics & SIP lots
             </p>
           </div>
@@ -318,7 +318,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {/* Current Valuation Card */}
           <div className="p-4 rounded-2xl bg-moss border border-line shadow-xs min-w-0">
-            <span className="text-[10.5px] text-ink/50 font-bold uppercase tracking-wider block truncate">
+            <span className="text-xs text-muted font-bold uppercase tracking-wider block truncate">
               Current Valuation
             </span>
             <div className="font-display font-extrabold text-lg sm:text-xl text-ink mt-1 truncate">
@@ -330,13 +330,13 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
               />
             </div>
             {isFullyLiquidated && (
-              <span className="text-[10.5px] text-ink/40 font-semibold block mt-0.5">Closed Position</span>
+              <span className="text-xs text-muted font-semibold block mt-0.5">Closed Position</span>
             )}
           </div>
 
           {/* Total Invested Card */}
           <div className="p-4 rounded-2xl bg-moss border border-line shadow-xs min-w-0">
-            <span className="text-[10.5px] text-ink/50 font-bold uppercase tracking-wider block truncate">
+            <span className="text-xs text-muted font-bold uppercase tracking-wider block truncate">
               Active Capital Invested
             </span>
             <div className="font-display font-extrabold text-lg sm:text-xl text-ink/80 mt-1 truncate">
@@ -348,7 +348,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
               />
             </div>
             {isFullyLiquidated && (
-              <span className="text-[10.5px] text-ink/40 font-mono block mt-0.5">
+              <span className="text-xs text-muted font-mono block mt-0.5">
                 ({formatCompactCurrency(buyTranchesSum, baseCurrency, numberFormat, isPrivacyMode)} historical)
               </span>
             )}
@@ -356,7 +356,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
 
           {/* Total Gain / Loss Card */}
           <div className="p-4 rounded-2xl bg-moss border border-line shadow-xs min-w-0">
-            <span className="text-[10.5px] text-ink/50 font-bold uppercase tracking-wider block truncate">
+            <span className="text-xs text-muted font-bold uppercase tracking-wider block truncate">
               {isFullyLiquidated ? 'Total Realized Profit' : 'Total Gain / Loss'}
             </span>
             <div
@@ -373,14 +373,14 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                 {overallGain >= 0 ? '+' : ''}{formatPercent(overallGainPct)}
               </span>
             </div>
-            <div className="text-[11px] text-ink/45 font-mono mt-0.5 truncate">
+            <div className="text-xs text-muted font-mono mt-0.5 truncate">
               ({overallGain >= 0 ? '+' : ''}{formatCompactCurrency(overallGain, baseCurrency, numberFormat, isPrivacyMode)})
             </div>
           </div>
 
           {/* Lots & Holdings Card */}
           <div className="p-4 rounded-2xl bg-moss border border-line shadow-xs min-w-0">
-            <span className="text-[10.5px] text-ink/50 font-bold uppercase tracking-wider block truncate">
+            <span className="text-xs text-muted font-bold uppercase tracking-wider block truncate">
               Lots & Holdings
             </span>
             <div className="font-display font-extrabold text-lg sm:text-xl text-ink mt-1 truncate">
@@ -391,7 +391,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                 : '1 Initial Lot'}
             </div>
             {isFullyLiquidated ? (
-              <span className="text-[10.5px] text-ink/45 block mt-0.5">
+              <span className="text-xs text-muted block mt-0.5">
                 {buyTranches.length} bought • {sellTranches.length} sold
               </span>
             ) : null}
@@ -404,19 +404,19 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
             <div className="flex items-center gap-4 flex-wrap">
               {totalUnits > 0 && (
                 <div>
-                  <span className="text-ink/45 block text-[10px] font-bold uppercase">Total Units</span>
+                  <span className="text-muted block text-xs font-bold uppercase">Total Units</span>
                   <span className="font-mono font-bold text-ink">{totalUnits.toFixed(3)}</span>
                 </div>
               )}
               {avgCostPerUnit && (
                 <div>
-                  <span className="text-ink/45 block text-[10px] font-bold uppercase">Avg Cost / NAV</span>
+                  <span className="text-muted block text-xs font-bold uppercase">Avg Cost / NAV</span>
                   <span className="font-mono font-bold text-ink">₹{avgCostPerUnit.toFixed(2)}</span>
                 </div>
               )}
               {liveAsset.currentUnitPrice && (
                 <div>
-                  <span className="text-ink/45 block text-[10px] font-bold uppercase">Latest Market NAV</span>
+                  <span className="text-muted block text-xs font-bold uppercase">Latest Market NAV</span>
                   <span className="font-mono font-bold text-pine-600">₹{liveAsset.currentUnitPrice.toFixed(2)}</span>
                 </div>
               )}
@@ -529,14 +529,14 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                   <Coins className="w-3.5 h-3.5 text-pine-600" />
                   <span>Record Dividend / Payout Inflow (Income Only)</span>
                 </span>
-                <span className="text-[11px] text-ink/45">
+                <span className="text-xs text-muted">
                   Credits your chosen bank account without changing asset units
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
                     Dividend Amount (₹)
                   </label>
                   <input
@@ -552,7 +552,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
                     Destination Bank / Account
                   </label>
                   <select
@@ -570,7 +570,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
                     Date Received
                   </label>
                   <input
@@ -623,14 +623,14 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                   <TrendingDown className="w-3.5 h-3.5 text-flare-600" />
                   <span>Sell Asset / Redeem Holdings</span>
                 </span>
-                <span className="text-[11px] text-ink/45">
+                <span className="text-xs text-muted">
                   Reduces units & cost basis, credits bank account, and books realized capital gain
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
                     Units to Sell
                   </label>
                   <input
@@ -653,7 +653,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
                     Sale Price / NAV (₹)
                   </label>
                   <input
@@ -675,7 +675,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
                     Total Proceeds (₹)
                   </label>
                   <input
@@ -690,7 +690,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
                     Credit to Account
                   </label>
                   <select
@@ -717,7 +717,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                   const gain = proceeds - costBasis;
                   return (
                     <div className="p-2.5 rounded-xl bg-card border border-line flex items-center justify-between text-xs">
-                      <span className="text-ink/60">Estimated Cost Basis: <b>₹{costBasis.toFixed(2)}</b></span>
+                      <span className="text-muted">Estimated Cost Basis: <b>₹{costBasis.toFixed(2)}</b></span>
                       <span className={`font-mono font-bold ${gain >= 0 ? 'text-pine-600' : 'text-flare-600'}`}>
                         {gain >= 0 ? 'Realized Profit: +' : 'Realized Loss: '}₹{Math.abs(gain).toFixed(2)}
                       </span>
@@ -767,14 +767,14 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                   <Coins className="w-3.5 h-3.5 text-pine-600" />
                   <span>Record New SIP Installment or Purchase Tranche</span>
                 </span>
-                <span className="text-[11px] text-ink/45">
+                <span className="text-xs text-muted">
                   Updates total holding value & recalculates returns automatically
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
                     Date
                   </label>
                   <input
@@ -787,7 +787,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
                     Amount (₹)
                   </label>
                   <input
@@ -803,7 +803,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
                     Units (Optional)
                   </label>
                   <input
@@ -817,7 +817,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
                     NAV / Price (Optional)
                   </label>
                   <input
@@ -865,7 +865,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
             <div className="max-h-72 overflow-y-auto no-scrollbar">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-moss/90 border-b border-line text-[10.5px] font-bold text-ink/50 uppercase tracking-wider sticky top-0 backdrop-blur-xs">
+                  <tr className="bg-moss/90 border-b border-line text-xs font-bold text-muted uppercase tracking-wider sticky top-0 backdrop-blur-xs">
                     <th className="py-2.5 px-3.5">Lot / Date</th>
                     <th className="py-2.5 px-3.5">Invested Amount</th>
                     <th className="py-2.5 px-3.5">Units & NAV</th>
@@ -882,7 +882,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                           <Badge tone="pine" size="xs">
                             Lot #1
                           </Badge>
-                          <span className="font-mono text-xs text-ink/70">
+                          <span className="font-mono text-xs text-muted">
                             {liveAsset.purchaseDate || 'Initial'}
                           </span>
                         </div>
@@ -890,17 +890,17 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                       <td className="py-3 px-3.5 font-mono font-bold text-ink">
                         {formatCurrency(initialHoldingCost, baseCurrency, numberFormat, isPrivacyMode)}
                       </td>
-                      <td className="py-3 px-3.5 font-mono text-xs text-ink/70">
+                      <td className="py-3 px-3.5 font-mono text-xs text-muted">
                         {liveAsset.totalUnits && tranches.length === 0 ? (
                           <span>{liveAsset.totalUnits.toFixed(3)} units</span>
                         ) : (
-                          <span className="text-ink/40">Initial Block</span>
+                          <span className="text-muted">Initial Block</span>
                         )}
                       </td>
-                      <td className="py-3 px-3.5 text-xs text-ink/65 italic">
+                      <td className="py-3 px-3.5 text-xs text-muted italic">
                         Initial Portfolio Acquisition Holding
                       </td>
-                      <td className="py-3 px-3.5 text-right text-[11px] text-ink/40">
+                      <td className="py-3 px-3.5 text-right text-xs text-muted">
                         Foundation Lot
                       </td>
                     </tr>
@@ -926,26 +926,26 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                           {t.units ? (
                             <span>
                               <b>{t.units.toFixed(3)}</b> units
-                              {t.unitPrice && <span className="text-ink/45"> @ ₹{t.unitPrice.toFixed(2)}</span>}
+                              {t.unitPrice && <span className="text-muted"> @ ₹{t.unitPrice.toFixed(2)}</span>}
                             </span>
                           ) : liveAsset.totalUnits && buyTranches.length === 1 ? (
                             <span>
                               <b>{liveAsset.totalUnits.toFixed(3)}</b> units
                               {liveAsset.currentUnitPrice && (
-                                <span className="text-ink/45"> @ ₹{liveAsset.currentUnitPrice.toFixed(2)}</span>
+                                <span className="text-muted"> @ ₹{liveAsset.currentUnitPrice.toFixed(2)}</span>
                               )}
                             </span>
                           ) : (
-                            <span className="text-ink/40">—</span>
+                            <span className="text-muted">—</span>
                           )}
                         </td>
-                        <td className="py-3 px-3.5 text-xs text-ink/70">
+                        <td className="py-3 px-3.5 text-xs text-muted">
                           {t.note || <span className="text-ink/30 italic">SIP Installment</span>}
                         </td>
                         <td className="py-3 px-3.5 text-right">
                           <button
                             onClick={() => handleDeleteTranche(t.id, t.amount, false)}
-                            className="p-1.5 rounded-lg text-ink/40 hover:text-flare-600 hover:bg-flare-100/50 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-lg text-muted hover:text-flare-600 hover:bg-flare-100/50 transition-colors cursor-pointer"
                             title="Delete this lot"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -958,10 +958,10 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                   {/* Empty state only if zero initial cost and zero buy tranches */}
                   {initialHoldingCost <= 0 && buyTranches.length === 0 && (
                     <tr>
-                      <td colSpan={5} className="text-center py-8 text-ink/40">
+                      <td colSpan={5} className="text-center py-8 text-muted">
                         <Coins className="w-8 h-8 mx-auto mb-2 text-ink/20" />
-                        <p className="font-semibold text-xs text-ink/60">No purchase lots recorded yet</p>
-                        <p className="text-[11px] text-ink/40 mt-0.5">
+                        <p className="font-semibold text-sm text-muted">No purchase lots recorded yet</p>
+                        <p className="text-sm text-muted mt-0.5">
                           Click "Add Lot" above to record your first SIP installment or purchase tranche.
                         </p>
                       </td>
@@ -993,7 +993,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="bg-moss/80 border-b border-line text-ink/50 font-bold uppercase tracking-wider text-[10px]">
+                    <tr className="bg-moss/80 border-b border-line text-muted font-bold uppercase tracking-wider text-xs">
                       <th className="py-2.5 px-3.5">Redemption Date</th>
                       <th className="py-2.5 px-3.5">Sale Proceeds</th>
                       <th className="py-2.5 px-3.5">Units Redeemed</th>
@@ -1024,18 +1024,18 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                             {t.units ? (
                               <span>
                                 <b>{t.units.toFixed(3)}</b> units
-                                {t.unitPrice && <span className="text-ink/45"> @ ₹{t.unitPrice.toFixed(2)}</span>}
+                                {t.unitPrice && <span className="text-muted"> @ ₹{t.unitPrice.toFixed(2)}</span>}
                               </span>
                             ) : (
-                              <span className="text-ink/40">Full / Lump-sum</span>
+                              <span className="text-muted">Full / Lump-sum</span>
                             )}
                           </td>
-                          <td className="py-3 px-3.5 font-mono text-xs text-ink/70">
+                          <td className="py-3 px-3.5 font-mono text-xs text-muted">
                             {formatCurrency(costBasis, baseCurrency, numberFormat, isPrivacyMode)}
                           </td>
                           <td className="py-3 px-3.5 font-mono text-xs">
                             <span
-                              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold ${
                                 gain >= 0
                                   ? 'bg-pine-100 text-pine-700 dark:bg-pine-900/40 dark:text-pine-300'
                                   : 'bg-flare-100 text-flare-700 dark:bg-flare-900/40 dark:text-flare-300'
@@ -1045,13 +1045,13 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
                               {formatCurrency(gain, baseCurrency, numberFormat, isPrivacyMode)}
                             </span>
                           </td>
-                          <td className="py-3 px-3.5 text-xs text-ink/70">
+                          <td className="py-3 px-3.5 text-xs text-muted">
                             {t.note || <span className="text-ink/30 italic">Redemption</span>}
                           </td>
                           <td className="py-3 px-3.5 text-right">
                             <button
                               onClick={() => handleDeleteTranche(t.id, t.amount, true)}
-                              className="p-1.5 rounded-lg text-ink/40 hover:text-flare-600 hover:bg-flare-100/50 transition-colors cursor-pointer"
+                              className="p-1.5 rounded-lg text-muted hover:text-flare-600 hover:bg-flare-100/50 transition-colors cursor-pointer"
                               title="Undo this sale lot"
                             >
                               <Trash2 className="w-3.5 h-3.5" />

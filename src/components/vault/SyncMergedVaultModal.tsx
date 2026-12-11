@@ -222,7 +222,7 @@ export const SyncMergedVaultModal: React.FC<SyncMergedVaultModalProps> = ({
             <span className="text-xs font-bold text-ink uppercase tracking-wider">
               Constituent Source Vaults ({constituentVaults.length})
             </span>
-            <span className="text-[11px] text-ink/45">
+            <span className="text-xs text-muted">
               Zero-knowledge authorization
             </span>
           </div>

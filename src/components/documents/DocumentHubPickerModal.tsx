@@ -71,7 +71,7 @@ export const DocumentHubPickerModal: React.FC<DocumentHubPickerModalProps> = ({
         {/* Search & Folder Filters */}
         <div className="flex flex-col sm:flex-row gap-2">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 absolute left-3 top-2.5 text-ink/40" />
+            <Search className="w-4 h-4 absolute left-3 top-2.5 text-muted" />
             <input
               type="text"
               placeholder="Search documents by title, tag, or note..."
@@ -98,7 +98,7 @@ export const DocumentHubPickerModal: React.FC<DocumentHubPickerModalProps> = ({
         {/* Documents Grid */}
         <div className="max-h-[380px] overflow-y-auto custom-scrollbar border border-line/60 rounded-2xl p-2 bg-moss/30 space-y-1.5">
           {filteredDocs.length === 0 ? (
-            <div className="text-center py-10 text-xs text-ink/40">
+            <div className="text-center py-10 text-xs text-muted">
               No documents found matching your filter.
             </div>
           ) : (
@@ -130,13 +130,13 @@ export const DocumentHubPickerModal: React.FC<DocumentHubPickerModalProps> = ({
                       ) : isImage ? (
                         <ImageIcon className="w-4 h-4 text-pine-600" />
                       ) : (
-                        <FileText className="w-4 h-4 text-ink/50" />
+                        <FileText className="w-4 h-4 text-muted" />
                       )}
                     </div>
 
                     <div className="min-w-0">
                       <p className="text-xs font-bold text-ink truncate">{doc.name}</p>
-                      <div className="flex items-center gap-2 text-[11px] text-ink/45 mt-0.5">
+                      <div className="flex items-center gap-2 text-xs text-muted mt-0.5">
                         <span>{formatFileSize(doc.fileSize)}</span>
                         {doc.folderId && folderLookup.has(doc.folderId) && (
                           <>
@@ -147,7 +147,7 @@ export const DocumentHubPickerModal: React.FC<DocumentHubPickerModalProps> = ({
                           </>
                         )}
                         {doc.isUncompressed && (
-                          <span className="px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 font-mono text-[9px] uppercase font-bold">
+                          <span className="px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 font-mono text-xs uppercase font-bold">
                             RAW
                           </span>
                         )}
@@ -157,7 +157,7 @@ export const DocumentHubPickerModal: React.FC<DocumentHubPickerModalProps> = ({
 
                   <div className="shrink-0 ml-2">
                     {isAlreadyAttached ? (
-                      <span className="text-[10px] font-bold text-ink/40 uppercase">Attached</span>
+                      <span className="text-xs font-bold text-muted uppercase">Attached</span>
                     ) : (
                       <div
                         className={`w-5 h-5 rounded-lg border grid place-items-center transition-all ${
@@ -178,7 +178,7 @@ export const DocumentHubPickerModal: React.FC<DocumentHubPickerModalProps> = ({
 
         {/* Footer Actions */}
         <div className="flex items-center justify-between pt-2">
-          <span className="text-xs font-medium text-ink/50">
+          <span className="text-xs font-medium text-muted">
             {selectedCount > 0 ? `${selectedCount} document(s) selected` : 'Select items to link'}
           </span>
 

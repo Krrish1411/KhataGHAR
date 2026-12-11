@@ -234,7 +234,7 @@ export const WelcomeP2PSyncModal: React.FC<WelcomeP2PSyncModalProps> = ({
       setStatusMessage('Connected! Requesting master vault payload...');
       await syncEngine.requestFullSync();
     } catch (err: any) {
-      setErrorMsg(err?.message || 'Could not connect to host device. Verify PIN and ensure KhataGHAR is open.');
+      setErrorMsg(err?.message || 'Could not connect to host device. Verify PIN and ensure GrowLedger is open.');
       setIsProcessing(false);
     }
   };
@@ -290,19 +290,19 @@ export const WelcomeP2PSyncModal: React.FC<WelcomeP2PSyncModalProps> = ({
                 <h3 className="font-display text-sm sm:text-base font-extrabold tracking-tight truncate text-ink">
                   Direct P2P Device Sync
                 </h3>
-                <span className="rounded-full border border-pine-500/30 bg-pine-500/10 px-2 py-0.5 text-[9.5px] font-bold text-pine-700 dark:text-pine-300 shrink-0">
+                <span className="rounded-full border border-pine-500/30 bg-pine-500/10 px-2 py-0.5 text-xs font-bold text-pine-700 dark:text-pine-300 shrink-0">
                   Zero Cloud
                 </span>
               </div>
-              <p className="text-[11px] text-ink/55 truncate">
-                Instantly link this device to your existing KhataGHAR vault
+              <p className="text-sm text-muted truncate">
+                Instantly link this device to your existing GrowLedger vault
               </p>
             </div>
           </div>
 
           <button
             onClick={onClose}
-            className="rounded-xl border border-line p-1.5 text-ink/40 hover:text-ink hover:bg-card transition cursor-pointer shrink-0 ml-2"
+            className="rounded-xl border border-line p-1.5 text-muted hover:text-ink hover:bg-card transition cursor-pointer shrink-0 ml-2"
             aria-label="Close sync modal"
           >
             <X size={16} />
@@ -320,7 +320,7 @@ export const WelcomeP2PSyncModal: React.FC<WelcomeP2PSyncModalProps> = ({
             className={`pb-2.5 px-3 text-xs font-bold transition-all border-b-2 cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'join'
                 ? 'border-pine-600 text-pine-700 dark:text-pine-300'
-                : 'border-transparent text-ink/50 hover:text-ink'
+                : 'border-transparent text-muted hover:text-ink'
             }`}
           >
             <Smartphone className="w-3.5 h-3.5" />
@@ -336,7 +336,7 @@ export const WelcomeP2PSyncModal: React.FC<WelcomeP2PSyncModalProps> = ({
             className={`pb-2.5 px-3 text-xs font-bold transition-all border-b-2 cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'host'
                 ? 'border-pine-600 text-pine-700 dark:text-pine-300'
-                : 'border-transparent text-ink/50 hover:text-ink'
+                : 'border-transparent text-muted hover:text-ink'
             }`}
           >
             <Laptop className="w-3.5 h-3.5" />
@@ -367,8 +367,8 @@ export const WelcomeP2PSyncModal: React.FC<WelcomeP2PSyncModalProps> = ({
                 <label className="block text-xs font-bold text-ink">
                   1. Enter 6-Digit Pairing PIN
                 </label>
-                <p className="text-[11.5px] text-ink/55">
-                  Open KhataGHAR on your other device &gt; click <b>P2P Sync</b> in the top bar or sidebar, and enter the displayed PIN.
+                <p className="text-sm text-muted">
+                  Open GrowLedger on your other device &gt; click <b>P2P Sync</b> in the top bar or sidebar, and enter the displayed PIN.
                 </p>
                 <div className="relative pt-1">
                   <input
@@ -393,8 +393,8 @@ export const WelcomeP2PSyncModal: React.FC<WelcomeP2PSyncModalProps> = ({
                 <label className="block text-xs font-bold text-ink">
                   2. Master Vault Password
                 </label>
-                <p className="text-[11.5px] text-ink/55">
-                  Enter your existing vault password. KhataGHAR will derive a local AES-256 key to secure your records on this device.
+                <p className="text-sm text-muted">
+                  Enter your existing vault password. GrowLedger will derive a local AES-256 key to secure your records on this device.
                 </p>
                 <div className="relative">
                   <input
@@ -408,7 +408,7 @@ export const WelcomeP2PSyncModal: React.FC<WelcomeP2PSyncModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ink/40 hover:text-ink cursor-pointer p-1"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-ink cursor-pointer p-1"
                   >
                     {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                   </button>
@@ -440,7 +440,7 @@ export const WelcomeP2PSyncModal: React.FC<WelcomeP2PSyncModalProps> = ({
           {activeTab === 'host' && (
             <div className="space-y-4">
               <div className="text-center space-y-2 py-2">
-                <span className="text-[11.5px] font-bold text-ink/60 uppercase tracking-wider block">
+                <span className="text-xs font-bold text-muted uppercase tracking-wider block">
                   Pairing PIN for other device
                 </span>
 
@@ -469,7 +469,7 @@ export const WelcomeP2PSyncModal: React.FC<WelcomeP2PSyncModalProps> = ({
                   </button>
                 )}
 
-                <p className="text-[11px] text-ink/50 max-w-sm mx-auto pt-1">
+                <p className="text-sm text-muted max-w-sm mx-auto pt-1">
                   On your other device, go to P2P Sync &gt; Join Session, and enter this 6-digit code.
                 </p>
               </div>
@@ -491,7 +491,7 @@ export const WelcomeP2PSyncModal: React.FC<WelcomeP2PSyncModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ink/40 hover:text-ink cursor-pointer p-1"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-ink cursor-pointer p-1"
                   >
                     {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                   </button>
@@ -519,7 +519,7 @@ export const WelcomeP2PSyncModal: React.FC<WelcomeP2PSyncModalProps> = ({
           )}
 
           {/* Zero Cloud Guarantee Badge */}
-          <div className="p-3 rounded-2xl bg-moss/60 border border-line flex items-start gap-2.5 text-xs text-ink/65 leading-relaxed">
+          <div className="p-3 rounded-2xl bg-moss/60 border border-line flex items-start gap-2.5 text-xs text-muted leading-relaxed">
             <ShieldCheck className="w-4 h-4 text-pine-600 dark:text-pine-400 shrink-0 mt-0.5" />
             <span>
               End-to-end encrypted wire (AES-256-GCM) with random 50,000-iteration PBKDF2 keys derived directly from the numeric PIN. Zero cloud storage or intermediary logs.
@@ -529,8 +529,8 @@ export const WelcomeP2PSyncModal: React.FC<WelcomeP2PSyncModalProps> = ({
 
         {/* Footer */}
         <div className="flex items-center justify-between border-t border-line px-5 py-3 text-xs shrink-0 bg-moss/40">
-          <span className="text-[11px] text-ink/45">
-            This Device: <b className="text-ink/70">{localDeviceName}</b>
+          <span className="text-xs text-muted">
+            This Device: <b className="text-muted">{localDeviceName}</b>
           </span>
 
           <button

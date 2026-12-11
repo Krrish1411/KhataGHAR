@@ -161,7 +161,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-ink/75 mb-1.5">
+          <label className="block text-xs font-semibold text-muted mb-1.5">
             Notes / Details (Optional)
           </label>
           <textarea

@@ -252,19 +252,19 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
       ───────────────────────────────────────────────────────────── */}
       <div className="flex items-center gap-2">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink/40 pointer-events-none" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
           <input
             type="text"
             placeholder={activeFolder ? `Search in ${activeFolder.name}...` : 'Search files, receipts, deeds...'}
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full pl-9 pr-8 py-2.5 bg-surface-2/70 border border-line rounded-2xl text-xs text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-brand-500/20 shadow-xs"
+            className="w-full pl-9 pr-8 py-2.5 bg-surface-2/70 border border-line rounded-2xl text-xs text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-brand-500/20 shadow-xs"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => onSearchChange('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-ink/40 hover:text-ink"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-muted hover:text-ink"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -274,7 +274,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
         <button
           type="button"
           onClick={onToggleViewMode}
-          className="p-2.5 rounded-2xl border border-line bg-surface hover:bg-moss text-ink/70 hover:text-ink transition-colors shrink-0 shadow-xs"
+          className="p-2.5 rounded-2xl border border-line bg-surface hover:bg-moss text-muted hover:text-ink transition-colors shrink-0 shadow-xs"
           title={`Switch to ${viewMode === 'grid' ? 'List' : 'Grid'}`}
         >
           {viewMode === 'grid' ? <List className="w-4 h-4" /> : <Grid className="w-4 h-4" />}
@@ -283,7 +283,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
         <select
           value={sortBy}
           onChange={(e) => onSortChange(e.target.value as any)}
-          className="p-2.5 rounded-2xl border border-line bg-surface text-xs text-ink/70 hover:text-ink cursor-pointer focus:outline-none shrink-0 shadow-xs"
+          className="p-2.5 rounded-2xl border border-line bg-surface text-xs text-muted hover:text-ink cursor-pointer focus:outline-none shrink-0 shadow-xs"
         >
           <option value="newest">Recent</option>
           <option value="name">Name</option>
@@ -300,7 +300,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
             <button
               type="button"
               onClick={() => onSelectFolder('all')}
-              className="p-2 rounded-xl hover:bg-moss text-ink/70 hover:text-ink transition-colors"
+              className="p-2 rounded-xl hover:bg-moss text-muted hover:text-ink transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
@@ -308,7 +308,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
               <FolderIconBadge folder={activeFolder} size="sm" isOpen={true} />
               <div>
                 <h2 className="text-sm font-bold text-ink leading-tight">{activeFolder.name}</h2>
-                <span className="text-[11px] text-ink/50">
+                <span className="text-xs text-muted">
                   {filteredDocs.length} {filteredDocs.length === 1 ? 'file' : 'files'}
                 </span>
               </div>
@@ -338,12 +338,12 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
                   <h3 className="text-xs font-bold text-ink flex items-center gap-1.5">
                     Sovereign Vault Storage
                   </h3>
-                  <span className="text-[11px] text-ink/50 font-mono">
+                  <span className="text-xs text-muted font-mono">
                     {formatFileSize(totalStorageBytes)} encrypted locally
                   </span>
                 </div>
               </div>
-              <span className="px-2.5 py-1 bg-surface-2 rounded-full border border-line text-[10px] font-bold text-ink/70">
+              <span className="px-2.5 py-1 bg-surface-2 rounded-full border border-line text-xs font-bold text-muted">
                 {documents.length} Files
               </span>
             </div>
@@ -381,7 +381,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
             </div>
 
             {/* Storage breakdown legend */}
-            <div className="flex items-center justify-between text-[10px] text-ink/60 pt-0.5 flex-wrap gap-1">
+            <div className="flex items-center justify-between text-xs text-muted pt-0.5 flex-wrap gap-1">
               <div className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-brand-500" />
                 <span>Images ({formatFileSize(storageCategories.images)})</span>
@@ -410,7 +410,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
               className={`px-3 py-1.5 rounded-xl border transition-all whitespace-nowrap font-semibold ${
                 fileTypeFilter === 'all' && selectedEntityFilter === 'all'
                   ? 'border-brand-500 bg-brand-500/10 text-brand-600 font-bold'
-                  : 'border-line bg-surface text-ink/70 hover:text-ink'
+                  : 'border-line bg-surface text-muted hover:text-ink'
               }`}
             >
               All Files
@@ -422,7 +422,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
               className={`px-3 py-1.5 rounded-xl border transition-all whitespace-nowrap font-semibold flex items-center gap-1.5 ${
                 fileTypeFilter === 'image'
                   ? 'border-brand-500 bg-brand-500/10 text-brand-600 font-bold'
-                  : 'border-line bg-surface text-ink/70 hover:text-ink'
+                  : 'border-line bg-surface text-muted hover:text-ink'
               }`}
             >
               <ImageIcon className="w-3.5 h-3.5 text-brand-500" />
@@ -435,7 +435,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
               className={`px-3 py-1.5 rounded-xl border transition-all whitespace-nowrap font-semibold flex items-center gap-1.5 ${
                 fileTypeFilter === 'pdf'
                   ? 'border-rose-500 bg-rose-500/10 text-rose-600 font-bold'
-                  : 'border-line bg-surface text-ink/70 hover:text-ink'
+                  : 'border-line bg-surface text-muted hover:text-ink'
               }`}
             >
               <FileText className="w-3.5 h-3.5 text-rose-500" />
@@ -448,7 +448,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
               className={`px-3 py-1.5 rounded-xl border transition-all whitespace-nowrap font-semibold flex items-center gap-1.5 ${
                 selectedEntityFilter === 'transaction'
                   ? 'border-amber-500 bg-amber-500/10 text-amber-600 font-bold'
-                  : 'border-line bg-surface text-ink/70 hover:text-ink'
+                  : 'border-line bg-surface text-muted hover:text-ink'
               }`}
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
@@ -461,7 +461,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
               className={`px-3 py-1.5 rounded-xl border transition-all whitespace-nowrap font-semibold flex items-center gap-1.5 ${
                 selectedEntityFilter === 'asset'
                   ? 'border-pine-500 bg-pine-500/10 text-pine-600 font-bold'
-                  : 'border-line bg-surface text-ink/70 hover:text-ink'
+                  : 'border-line bg-surface text-muted hover:text-ink'
               }`}
             >
               <ShieldCheck className="w-3.5 h-3.5 text-pine-500" />
@@ -475,7 +475,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
           {recentDocs.length > 0 && searchQuery === '' && (
             <div className="space-y-2">
               <div className="flex items-center justify-between px-1">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-ink/40">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-muted">
                   Recent Files
                 </h4>
               </div>
@@ -494,7 +494,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
                       <span className="block text-xs font-bold text-ink truncate leading-tight">
                         {doc.name}
                       </span>
-                      <span className="block text-[10px] text-ink/40 font-mono mt-0.5">
+                      <span className="block text-xs text-muted font-mono mt-0.5">
                         {formatFileSize(doc.fileSize || 0)}
                       </span>
                     </div>
@@ -510,7 +510,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
           {folders.length > 0 && (
             <div className="space-y-2">
               <div className="flex items-center justify-between px-1">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-ink/40">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-muted">
                   Folders ({folders.length})
                 </h4>
                 <button
@@ -537,7 +537,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
                           <span className="block text-xs font-bold text-ink truncate group-hover:text-brand-600">
                             {f.name}
                           </span>
-                          <span className="block text-[10px] text-ink/40 font-mono">
+                          <span className="block text-xs text-muted font-mono">
                             {count} {count === 1 ? 'file' : 'files'}
                           </span>
                         </div>
@@ -549,7 +549,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
                           e.stopPropagation();
                           setActiveFolderMenu(f);
                         }}
-                        className="p-1 rounded-lg text-ink/40 hover:text-ink ml-1"
+                        className="p-1 rounded-lg text-muted hover:text-ink ml-1"
                       >
                         <MoreVertical className="w-3.5 h-3.5" />
                       </button>
@@ -567,7 +567,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
       ───────────────────────────────────────────────────────────── */}
       <div className="space-y-2 pt-1">
         <div className="flex items-center justify-between px-1">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-ink/40">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-muted">
             Files ({filteredDocs.length})
           </h4>
         </div>
@@ -576,7 +576,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
           <div className="py-12 text-center bg-surface border border-dashed border-line rounded-3xl p-6 space-y-2">
             <FileText className="w-8 h-8 text-ink/30 mx-auto" />
             <h4 className="text-xs font-bold text-ink">No files in this view</h4>
-            <p className="text-[11px] text-ink/50">Tap the + button to upload documents</p>
+            <p className="text-sm text-muted">Tap the + button to upload documents</p>
           </div>
         ) : viewMode === 'grid' ? (
           /* Grid View */
@@ -596,7 +596,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
                       e.stopPropagation();
                       setActiveBottomSheetDoc(doc);
                     }}
-                    className="absolute top-2 right-2 p-1 rounded-lg bg-surface/80 backdrop-blur-xs text-ink/60 hover:text-ink z-10"
+                    className="absolute top-2 right-2 p-1 rounded-lg bg-surface/80 backdrop-blur-xs text-muted hover:text-ink z-10"
                   >
                     <MoreVertical className="w-3.5 h-3.5" />
                   </button>
@@ -606,7 +606,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
                   <span className="block text-xs font-bold text-ink truncate leading-tight">
                     {doc.name}
                   </span>
-                  <div className="flex items-center justify-between text-[10px] text-ink/40 font-mono mt-1">
+                  <div className="flex items-center justify-between text-xs text-muted font-mono mt-1">
                     <span>{formatFileSize(doc.fileSize || 0)}</span>
                     <span>{formatReadableDate(doc.createdAt) || 'Recent'}</span>
                   </div>
@@ -629,7 +629,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
                   </div>
                   <div className="min-w-0">
                     <span className="block text-xs font-bold text-ink truncate">{doc.name}</span>
-                    <div className="flex items-center gap-2 text-[10px] text-ink/40 font-mono mt-0.5">
+                    <div className="flex items-center gap-2 text-xs text-muted font-mono mt-0.5">
                       <span>{formatFileSize(doc.fileSize || 0)}</span>
                       <span>•</span>
                       <span>{formatReadableDate(doc.createdAt) || 'Recent'}</span>
@@ -650,7 +650,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
                       e.stopPropagation();
                       setActiveBottomSheetDoc(doc);
                     }}
-                    className="p-2 rounded-xl hover:bg-moss text-ink/40 hover:text-ink"
+                    className="p-2 rounded-xl hover:bg-moss text-muted hover:text-ink"
                   >
                     <MoreVertical className="w-4 h-4" />
                   </button>
@@ -723,7 +723,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
                 <h3 className="text-sm font-bold text-ink truncate leading-tight">
                   {activeBottomSheetDoc.name}
                 </h3>
-                <p className="text-[11px] text-ink/50 font-mono mt-0.5">
+                <p className="text-sm text-muted font-mono mt-0.5">
                   {formatFileSize(activeBottomSheetDoc.fileSize || 0)} • {formatReadableDate(activeBottomSheetDoc.createdAt) || 'Recent'}
                 </p>
               </div>
@@ -815,7 +815,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
               <button
                 type="button"
                 onClick={() => setIsMoveFolderModalOpen(false)}
-                className="p-1 rounded-lg hover:bg-moss text-ink/40 hover:text-ink"
+                className="p-1 rounded-lg hover:bg-moss text-muted hover:text-ink"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -827,7 +827,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
                 onClick={() => handleMoveDoc(activeBottomSheetDoc.id, 'unfiled')}
                 className="w-full p-2.5 rounded-xl hover:bg-moss text-left text-xs font-semibold text-ink flex items-center gap-2"
               >
-                <Folder className="w-4 h-4 text-ink/40" /> Unfiled
+                <Folder className="w-4 h-4 text-muted" /> Unfiled
               </button>
               {folders.map((f) => (
                 <button
@@ -863,7 +863,7 @@ export const AndroidFileManagerView: React.FC<AndroidFileManagerViewProps> = ({
               <FolderIconBadge folder={activeFolderMenu} size="md" />
               <div className="min-w-0 flex-1">
                 <h3 className="text-sm font-bold text-ink truncate">{activeFolderMenu.name}</h3>
-                <p className="text-[11px] text-ink/50">Folder</p>
+                <p className="text-sm text-muted">Folder</p>
               </div>
             </div>
 

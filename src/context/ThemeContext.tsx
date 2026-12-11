@@ -1,7 +1,11 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
+export type CuratedPalette = 'pine' | 'neel' | 'gulal';
+export type ColorMode = 'light' | 'dark' | 'system';
+
+// Backward-compatible union for legacy callers
 export type ThemePalette =
-  | 'pine'
+  | CuratedPalette
   | 'ember'
   | 'night'
   | 'ocean'
@@ -17,72 +21,130 @@ interface ThemeContextType {
   theme: Theme;
   effectiveTheme: 'dark' | 'light';
   currentPalette: ThemePalette;
+  palette: CuratedPalette;
+  mode: ColorMode;
   setTheme: (theme: Theme) => void;
+  setPalette: (palette: CuratedPalette) => void;
+  setMode: (mode: ColorMode) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-const DARK_PALETTES: ThemePalette[] = ['night', 'dusk', 'berry', 'graphite', 'tokyo-oled'];
+function mapLegacyTheme(saved: string | null): { palette: CuratedPalette; mode: ColorMode } {
+  if (!saved || saved === 'pine' || saved === 'light' || saved === 'sand' || saved === 'ember') {
+    return { palette: 'pine', mode: 'light' };
+  }
+  if (saved === 'night' || saved === 'dark' || saved === 'graphite' || saved === 'tokyo-oled') {
+    return { palette: 'pine', mode: 'dark' };
+  }
+  if (saved === 'ocean') return { palette: 'neel', mode: 'light' };
+  if (saved === 'dusk') return { palette: 'neel', mode: 'dark' };
+  if (saved === 'berry') return { palette: 'gulal', mode: 'dark' };
+  if (saved === 'system') return { palette: 'pine', mode: 'system' };
+  if (saved === 'neel' || saved === 'gulal') return { palette: saved, mode: 'light' };
+  return { palette: 'pine', mode: 'light' };
+}
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    const saved = localStorage.getItem('khata_ghar_theme') as Theme;
-    return saved || 'pine'; // Default to PaisaBook signature pine
+  const [palette, setPaletteState] = useState<CuratedPalette>(() => {
+    const savedPal = localStorage.getItem('khata_ghar_palette') as CuratedPalette | null;
+    if (savedPal === 'pine' || savedPal === 'neel' || savedPal === 'gulal') return savedPal;
+    return mapLegacyTheme(localStorage.getItem('khata_ghar_theme')).palette;
+  });
+
+  const [mode, setModeState] = useState<ColorMode>(() => {
+    const savedMode = localStorage.getItem('khata_ghar_mode') as ColorMode | null;
+    if (savedMode === 'light' || savedMode === 'dark' || savedMode === 'system') return savedMode;
+    return mapLegacyTheme(localStorage.getItem('khata_ghar_theme')).mode;
   });
 
   const [effectiveTheme, setEffectiveTheme] = useState<'dark' | 'light'>('light');
-  const [currentPalette, setCurrentPalette] = useState<ThemePalette>('pine');
 
   useEffect(() => {
     const root = document.documentElement;
 
-    const applyTheme = () => {
-      let resolvedPalette: ThemePalette = 'pine';
+    const apply = () => {
+      const resolvedDark =
+        mode === 'system'
+          ? window.matchMedia('(prefers-color-scheme: dark)').matches
+          : mode === 'dark';
 
-      if (theme === 'system') {
-        const isSystemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        resolvedPalette = isSystemDark ? 'night' : 'pine';
-      } else if (theme === 'dark') {
-        resolvedPalette = 'night';
-      } else if (theme === 'light') {
-        resolvedPalette = 'pine';
+      setEffectiveTheme(resolvedDark ? 'dark' : 'light');
+      root.setAttribute('data-mode', resolvedDark ? 'dark' : 'light');
+      root.setAttribute('data-theme', resolvedDark ? 'night' : palette);
+
+      if (palette === 'pine') {
+        root.removeAttribute('data-ui');
       } else {
-        resolvedPalette = theme;
+        root.setAttribute('data-ui', palette);
       }
 
-      const isDark = DARK_PALETTES.includes(resolvedPalette);
-      setEffectiveTheme(isDark ? 'dark' : 'light');
-      setCurrentPalette(resolvedPalette);
-
-      root.setAttribute('data-theme', resolvedPalette);
-
-      if (isDark) {
+      if (resolvedDark) {
         root.classList.add('dark');
-        const metaColor = resolvedPalette === 'tokyo-oled' ? '#000000' : '#0a0f0c';
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', metaColor);
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#0a0f0c');
       } else {
         root.classList.remove('dark');
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#0e5138');
+        const meta = palette === 'neel' ? '#4338CA' : palette === 'gulal' ? '#962069' : '#0E5138';
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', meta);
       }
     };
 
-    applyTheme();
+    apply();
 
-    if (theme === 'system') {
-      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-      const listener = () => applyTheme();
-      mediaQuery.addEventListener('change', listener);
-      return () => mediaQuery.removeEventListener('change', listener);
+    if (mode === 'system') {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      mq.addEventListener('change', apply);
+      return () => mq.removeEventListener('change', apply);
     }
-  }, [theme]);
+  }, [palette, mode]);
+
+  const runWithTransition = (fn: () => void) => {
+    const doc = document as any;
+    if (typeof doc.startViewTransition === 'function') {
+      doc.startViewTransition(fn);
+    } else {
+      fn();
+    }
+  };
+
+  const setPalette = (next: CuratedPalette) => {
+    runWithTransition(() => {
+      setPaletteState(next);
+      localStorage.setItem('khata_ghar_palette', next);
+    });
+  };
+
+  const setMode = (next: ColorMode) => {
+    runWithTransition(() => {
+      setModeState(next);
+      localStorage.setItem('khata_ghar_mode', next);
+    });
+  };
 
   const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
     localStorage.setItem('khata_ghar_theme', newTheme);
+    const mapped = mapLegacyTheme(newTheme);
+    runWithTransition(() => {
+      setPaletteState(mapped.palette);
+      setModeState(mapped.mode);
+      localStorage.setItem('khata_ghar_palette', mapped.palette);
+      localStorage.setItem('khata_ghar_mode', mapped.mode);
+    });
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, effectiveTheme, currentPalette, setTheme }}>
+    <ThemeContext.Provider
+      value={{
+        theme: mode === 'dark' ? 'night' : palette,
+        effectiveTheme,
+        currentPalette: palette,
+        palette,
+        mode,
+        setTheme,
+        setPalette,
+        setMode,
+      }}
+    >
       {children}
     </ThemeContext.Provider>
   );

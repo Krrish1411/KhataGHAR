@@ -17,7 +17,6 @@ export interface StatCardProps {
     isNeutral?: boolean;
     label?: string;
   };
-  /** 'sm' = compact KPI | 'md' = standard (default) | 'lg' = hero metric */
   size?: 'sm' | 'md' | 'lg';
   onClick?: () => void;
   className?: string;
@@ -47,14 +46,13 @@ export const StatCard: React.FC<StatCardProps> = ({
         className
       )}
     >
-      {/* Top row: label + icon */}
       <div className="flex items-start justify-between gap-2">
         <div className="space-y-1 min-w-0 flex-1">
           <span
             className={cn(
-              'block font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate',
-              size === 'sm' && 'text-[10px]',
-              size === 'md' && 'text-[11px]',
+              'block font-bold uppercase tracking-wider text-muted truncate',
+              size === 'sm' && 'text-xs',
+              size === 'md' && 'text-xs',
               size === 'lg' && 'text-xs',
             )}
           >
@@ -62,7 +60,7 @@ export const StatCard: React.FC<StatCardProps> = ({
           </span>
           <div
             className={cn(
-              'font-extrabold tracking-tight text-slate-900 dark:text-white tabular-nums font-mono leading-none',
+              'font-semibold tracking-tight text-ink tabular-nums font-mono leading-none',
               size === 'sm' && 'text-xl',
               size === 'md' && 'text-2xl sm:text-[1.625rem]',
               size === 'lg' && 'text-3xl sm:text-4xl',
@@ -75,10 +73,10 @@ export const StatCard: React.FC<StatCardProps> = ({
         {icon && (
           <div
             className={cn(
-              'rounded-xl flex-shrink-0 flex items-center justify-center',
-              size === 'sm' && 'p-1.5 bg-slate-100 dark:bg-white/[0.05] w-7 h-7',
-              size === 'md' && 'p-2 bg-slate-100 dark:bg-white/[0.04] border border-slate-200/60 dark:border-white/[0.06] w-9 h-9',
-              size === 'lg' && 'p-2.5 bg-slate-100 dark:bg-white/[0.04] border border-slate-200/60 dark:border-white/[0.06] w-10 h-10',
+              'rounded-inner flex-shrink-0 flex items-center justify-center bg-card2 border border-line',
+              size === 'sm' && 'p-1.5 w-7 h-7',
+              size === 'md' && 'p-2 w-9 h-9',
+              size === 'lg' && 'p-2.5 w-10 h-10',
               iconColor,
             )}
           >
@@ -87,18 +85,17 @@ export const StatCard: React.FC<StatCardProps> = ({
         )}
       </div>
 
-      {/* Bottom row: sparkline + trend or subtext */}
       <div className="flex items-center justify-between gap-2 pt-1">
         <div className="flex items-center gap-2 text-xs min-w-0">
           {trend && (
             <span
               className={cn(
-                'inline-flex items-center gap-1 font-semibold px-1.5 py-0.5 rounded-md text-[11px] tabular-nums font-mono flex-shrink-0',
+                'inline-flex items-center gap-1 font-bold px-2 py-0.5 rounded-full text-xs tabular-nums font-mono flex-shrink-0',
                 trend.isNeutral
-                  ? 'bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/[0.06]'
+                  ? 'bg-card2 text-muted'
                   : trend.isPositive
-                  ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20'
-                  : 'bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/20'
+                  ? 'bg-pine-soft text-pine-text'
+                  : 'bg-flare-soft text-flare-text'
               )}
             >
               {trend.isNeutral ? (
@@ -112,14 +109,13 @@ export const StatCard: React.FC<StatCardProps> = ({
             </span>
           )}
           {trend?.label && (
-            <span className="text-slate-500 dark:text-slate-400 text-[11px] truncate">{trend.label}</span>
+            <span className="text-muted text-xs truncate">{trend.label}</span>
           )}
           {subtext && !trend && (
-            <span className="text-slate-500 dark:text-slate-400 text-[11px] truncate">{subtext}</span>
+            <span className="text-muted text-xs truncate">{subtext}</span>
           )}
         </div>
 
-        {/* Micro-sparkline if provided */}
         {sparkline && sparkline.length > 1 && (
           <div className="flex-shrink-0">
             <Sparkline

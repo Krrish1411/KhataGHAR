@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useVault } from '../../context/VaultContext';
 import { syncEngine } from '../../services/sync/syncEngine';
 import { P2PSyncModal } from '../sync/P2PSyncModal';
+import { FEATURES } from '../../config/features';
 import {
   Smartphone,
   Laptop,
@@ -20,6 +21,13 @@ import {
 } from 'lucide-react';
 
 export const P2PSyncCard: React.FC = () => {
+  if (!FEATURES.P2P_SYNC_ENABLED) {
+    return null;
+  }
+  return <P2PSyncCardInner />;
+};
+
+const P2PSyncCardInner: React.FC = () => {
   const { activeVault } = useAuth();
   const { accounts, transactions } = useVault();
 
@@ -44,7 +52,7 @@ export const P2PSyncCard: React.FC = () => {
         <h3 className="font-display font-bold text-base sm:text-lg text-ink">
           P2P Encrypted Device Sync (6-Digit PIN)
         </h3>
-        <p className="text-xs text-ink/60 mt-0.5">
+        <p className="text-sm text-muted mt-0.5">
           Synchronize your entire financial vault directly between your PC and Android phone over an end-to-end encrypted channel. Zero cloud servers, zero tracking.
         </p>
       </div>
@@ -60,11 +68,11 @@ export const P2PSyncCard: React.FC = () => {
             <div>
               <div className="font-display font-bold text-sm text-ink flex items-center gap-2">
                 <span>End-to-End Encrypted Wire (AES-256-GCM)</span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pine-600 text-white">
+                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-pine-600 text-white">
                   Zero-Knowledge
                 </span>
               </div>
-              <p className="text-xs text-ink/60 mt-0.5">
+              <p className="text-sm text-muted mt-0.5">
                 The 6-digit PIN securely derives a one-time encryption key via PBKDF2. No third party can read your data.
               </p>
             </div>
@@ -97,7 +105,7 @@ export const P2PSyncCard: React.FC = () => {
                   ? 'Waiting for device to connect...'
                   : 'No active device pair linked'}
               </span>
-              <span className="text-[11px] text-ink/50 block">
+              <span className="text-sm text-muted block">
                 {isMasterEstablished
                   ? 'Primary master established: vaults mirror cleanly with zero duplication.'
                   : 'First-time setup: select which device is master to avoid clutter.'}
@@ -116,13 +124,13 @@ export const P2PSyncCard: React.FC = () => {
         </div>
 
         {/* Feature Points */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-xs text-ink/70">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-xs text-muted">
           <div className="p-3 rounded-xl border border-line bg-card/60 space-y-1">
             <div className="font-bold text-ink flex items-center gap-1.5">
               <Crown className="w-3.5 h-3.5 text-amber-500" />
               <span>Master Device Selection</span>
             </div>
-            <p className="text-[11px] text-ink/50">
+            <p className="text-sm text-muted">
               Pick which device holds verified data so initial sync clones cleanly without duplicates.
             </p>
           </div>
@@ -132,7 +140,7 @@ export const P2PSyncCard: React.FC = () => {
               <ArrowLeftRight className="w-3.5 h-3.5 text-pine-600" />
               <span>Instant Local Relay</span>
             </div>
-            <p className="text-[11px] text-ink/50">
+            <p className="text-sm text-muted">
               Zero open ports, zero port-forwarding. Works seamlessly across Wi-Fi and mobile networks.
             </p>
           </div>
@@ -142,7 +150,7 @@ export const P2PSyncCard: React.FC = () => {
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
               <span>Native Notifications</span>
             </div>
-            <p className="text-[11px] text-ink/50">
+            <p className="text-sm text-muted">
               Get immediate alerts on desktop & Android when a sync completes or pairing links.
             </p>
           </div>

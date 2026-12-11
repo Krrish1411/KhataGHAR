@@ -300,17 +300,17 @@ export const AccountModal: React.FC<AccountModalProps> = ({
 
         {accountToEdit && (
           <div className="p-3.5 rounded-xl bg-moss/70 border border-line text-xs space-y-1.5">
-            <div className="flex items-center gap-1.5 text-pine-700 dark:text-pine-400 font-bold text-[11px] mb-1">
+            <div className="flex items-center gap-1.5 text-pine-700 dark:text-pine-400 font-bold text-xs mb-1">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Baseline Protection Active</span>
             </div>
-            <div className="flex justify-between items-center text-ink/70">
+            <div className="flex justify-between items-center text-muted">
               <span>Opening / Initial Balance (Fixed):</span>
               <span className="font-mono font-bold text-ink">
                 {formatCurrency(parseFloat(initialBalance || '0') || 0, currency)}
               </span>
             </div>
-            <div className="flex justify-between items-center text-ink/70">
+            <div className="flex justify-between items-center text-muted">
               <span>Ledger Activity (Post-{balanceAsOfDate}):</span>
               <span className={`font-mono font-bold ${ledgerActivity >= 0 ? 'text-pine-700 dark:text-pine-400' : 'text-flare-600'}`}>
                 {ledgerActivity >= 0 ? '+' : ''}{formatCurrency(ledgerActivity, currency)}

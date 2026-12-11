@@ -33,18 +33,18 @@ jobs:
       - name: Zip dist for release
         run: |
           cd dist
-          zip -r ../khata-ghar-${{ github.ref_name }}.zip .
+          zip -r ../growledger-${{ github.ref_name }}.zip .
           cd ..
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: khata-ghar-${{ github.ref_name }}.zip
+          files: growledger-${{ github.ref_name }}.zip
           prerelease: false
           body: |
-            # 🏛️ KhataGHAR ${{ github.ref_name }} — Sovereign Wealth Operating System (Official Release)
+            # 🏛️ GrowLedger ${{ github.ref_name }} — Count it. Grow it.
 
-            **KhataGHAR (खाताघर)** is a sovereign, zero-cloud, institutional-grade personal wealth operating system. Built for individuals and families who demand absolute financial privacy: **100% offline, zero telemetry, and client-side AES-256-GCM encryption at rest.**
+            **GrowLedger** is the personal finance ledger that tracks every rupee and grows your wealth — accounts, investments, loans and udhar, all in one place. **100% offline, zero telemetry, and client-side AES-256-GCM encryption at rest.**
 
             ---
 

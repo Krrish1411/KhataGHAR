@@ -356,7 +356,7 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
             <span className="text-base sm:text-lg font-bold text-ink">
               Advanced Multi-Loan Debt Payoff Simulator
             </span>
-            <span className="block text-xs text-ink/50">
+            <span className="block text-xs text-muted">
               Multi-loan selection, custom APR tuning, snowball rollover & opportunity cost intelligence
             </span>
           </div>
@@ -383,7 +383,7 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
               </span>
               <Badge tone="pine">Max ₹ Savings</Badge>
             </div>
-            <p className="text-[11.5px] text-ink/65 mt-1.5 leading-relaxed">
+            <p className="text-sm text-muted mt-1.5 leading-relaxed">
               Attacks high-interest loans first. Mathematically guarantees the lowest possible total interest paid across all loans.
             </p>
           </button>
@@ -404,7 +404,7 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
               </span>
               <Badge tone="sky">Psychological Wins</Badge>
             </div>
-            <p className="text-[11.5px] text-ink/65 mt-1.5 leading-relaxed">
+            <p className="text-sm text-muted mt-1.5 leading-relaxed">
               Knocks out smallest balances first to eliminate loan accounts rapidly, building massive momentum and freeing up cash flow.
             </p>
           </button>
@@ -423,7 +423,7 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
               <button
                 type="button"
                 onClick={handleSelectAll}
-                className="text-[11px] font-semibold text-pine-600 hover:text-pine-700 cursor-pointer underline"
+                className="text-xs font-semibold text-pine-600 hover:text-pine-700 cursor-pointer underline"
               >
                 Select All
               </button>
@@ -431,7 +431,7 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
               <button
                 type="button"
                 onClick={handleDeselectAll}
-                className="text-[11px] font-semibold text-ink/60 hover:text-ink cursor-pointer underline"
+                className="text-xs font-semibold text-muted hover:text-ink cursor-pointer underline"
               >
                 Clear All
               </button>
@@ -439,8 +439,8 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
               <button
                 type="button"
                 onClick={() => setIncludeCustomLoan(!includeCustomLoan)}
-                className={`text-[11px] font-semibold flex items-center gap-1 cursor-pointer ${
-                  includeCustomLoan ? 'text-amber-600 font-bold' : 'text-ink/70 hover:text-ink'
+                className={`text-xs font-semibold flex items-center gap-1 cursor-pointer ${
+                  includeCustomLoan ? 'text-amber-600 font-bold' : 'text-muted hover:text-ink'
                 }`}
               >
                 <Plus className="w-3 h-3" />
@@ -476,17 +476,17 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
                         {isSelected ? (
                           <CheckSquare className="w-4 h-4 text-pine-600" />
                         ) : (
-                          <Square className="w-4 h-4 text-ink/40" />
+                          <Square className="w-4 h-4 text-muted" />
                         )}
                       </button>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 truncate">
                           <span className="font-bold text-xs text-ink truncate">{loan.name}</span>
                           {loan.lender && (
-                            <span className="text-[10px] text-ink/45 truncate">({loan.lender})</span>
+                            <span className="text-xs text-muted truncate">({loan.lender})</span>
                           )}
                         </div>
-                        <div className="flex items-center gap-2 text-[11px] text-ink/60 mt-0.5">
+                        <div className="flex items-center gap-2 text-xs text-muted mt-0.5">
                           <span>
                             Bal: <b className="text-ink font-mono">{formatCurrency(loan.outstandingBalance, baseCurrency, numberFormat)}</b>
                           </span>
@@ -501,7 +501,7 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
                     {/* Interest Rate Tuning */}
                     <div className="flex items-center gap-2 shrink-0">
                       <div className="flex items-center gap-1.5 bg-card px-2.5 py-1 rounded-lg border border-line">
-                        <span className="text-[10.5px] text-ink/50 uppercase font-bold">APR:</span>
+                        <span className="text-xs text-muted uppercase font-bold">APR:</span>
                         <input
                           type="number"
                           step={0.1}
@@ -511,14 +511,14 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
                           onChange={(e) => handleRateChange(loan.id, parseFloat(e.target.value) || 0.1)}
                           className="w-14 text-right text-xs font-bold font-mono text-ink bg-transparent focus:outline-none"
                         />
-                        <span className="text-xs font-semibold text-ink/60">%</span>
+                        <span className="text-xs font-semibold text-muted">%</span>
                       </div>
 
                       {isModified && (
                         <button
                           type="button"
                           onClick={() => handleResetRate(loan.id)}
-                          className="p-1 rounded-md text-ink/45 hover:text-ink hover:bg-moss/80 transition-colors cursor-pointer"
+                          className="p-1 rounded-md text-muted hover:text-ink hover:bg-moss/80 transition-colors cursor-pointer"
                           title={`Reset to original ${loan.interestRate}%`}
                         >
                           <RotateCcw className="w-3.5 h-3.5" />
@@ -543,7 +543,7 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setIncludeCustomLoan(false)}
-                    className="text-xs text-ink/50 hover:text-flare-600 cursor-pointer"
+                    className="text-xs text-muted hover:text-flare-600 cursor-pointer"
                   >
                     Remove
                   </button>
@@ -551,7 +551,7 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
                   <div>
-                    <label className="text-[10px] text-ink/60 block font-semibold mb-0.5">Loan Label</label>
+                    <label className="text-xs text-muted block font-semibold mb-0.5">Loan Label</label>
                     <input
                       type="text"
                       value={customName}
@@ -560,7 +560,7 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] text-ink/60 block font-semibold mb-0.5">Principal (₹)</label>
+                    <label className="text-xs text-muted block font-semibold mb-0.5">Principal (₹)</label>
                     <input
                       type="number"
                       step={50000}
@@ -570,7 +570,7 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] text-ink/60 block font-semibold mb-0.5">APR Rate (%)</label>
+                    <label className="text-xs text-muted block font-semibold mb-0.5">APR Rate (%)</label>
                     <input
                       type="number"
                       step={0.25}
@@ -580,7 +580,7 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] text-ink/60 block font-semibold mb-0.5">Tenure (Mos)</label>
+                    <label className="text-xs text-muted block font-semibold mb-0.5">Tenure (Mos)</label>
                     <input
                       type="number"
                       step={12}
@@ -591,7 +591,7 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
                   </div>
                 </div>
 
-                <div className="flex justify-between items-center text-[11px] text-amber-800 dark:text-amber-300/90 pt-1">
+                <div className="flex justify-between items-center text-xs text-amber-800 dark:text-amber-300/90 pt-1">
                   <span>Calculated Monthly EMI: <b>{formatCurrency(calculatedCustomEmi, baseCurrency, numberFormat)}</b></span>
                   <span>Total Loan: <b>{formatCurrency(customBal, baseCurrency, numberFormat)}</b></span>
                 </div>
@@ -602,19 +602,19 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
           {/* Consolidated Selected Roster Overview */}
           <div className="p-3 rounded-xl bg-moss/70 border border-line flex flex-wrap items-center justify-between gap-3 text-xs">
             <div>
-              <span className="text-[10.5px] text-ink/50 block font-bold uppercase">Consolidated Debt</span>
+              <span className="text-xs text-muted block font-bold uppercase">Consolidated Debt</span>
               <span className="font-display font-extrabold text-sm text-ink font-mono">
                 {formatCurrency(baselineStats.totalBalance, baseCurrency, numberFormat)}
               </span>
             </div>
             <div>
-              <span className="text-[10.5px] text-ink/50 block font-bold uppercase">Total Monthly EMI</span>
+              <span className="text-xs text-muted block font-bold uppercase">Total Monthly EMI</span>
               <span className="font-display font-extrabold text-sm text-ink font-mono">
                 {formatCurrency(baselineStats.totalMonthlyEmi, baseCurrency, numberFormat)}/mo
               </span>
             </div>
             <div>
-              <span className="text-[10.5px] text-ink/50 block font-bold uppercase">Blended Weighted APR</span>
+              <span className="text-xs text-muted block font-bold uppercase">Blended Weighted APR</span>
               <span className="font-display font-extrabold text-sm text-pine-600 font-mono">
                 {baselineStats.weightedApr.toFixed(2)}% p.a.
               </span>
@@ -641,7 +641,7 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
                 onChange={(e) => setExtraMonthly(Number(e.target.value))}
                 className="w-full accent-pine-600 cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-ink/40 mt-0.5">
+              <div className="flex justify-between text-xs text-muted mt-0.5">
                 <span>₹0</span>
                 <span>₹50,000</span>
                 <span>₹1 Lakh/mo</span>
@@ -664,7 +664,7 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
                 onChange={(e) => setAnnualBonus(Number(e.target.value))}
                 className="w-full accent-mari-600 cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-ink/40 mt-0.5">
+              <div className="flex justify-between text-xs text-muted mt-0.5">
                 <span>₹0</span>
                 <span>₹2.5 Lakh</span>
                 <span>₹5 Lakh/yr</span>
@@ -687,7 +687,7 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
                 onChange={(e) => setInvestmentCagr(Number(e.target.value))}
                 className="w-full accent-pine-600 cursor-pointer"
               />
-              <div className="flex justify-between text-[10.5px] text-ink/50 mt-0.5">
+              <div className="flex justify-between text-xs text-muted mt-0.5">
                 <span>0% (Zero Opportunity Cost)</span>
                 <span>{investmentCagr === 0 ? '✓ Pure Debt Mode' : 'Assumed equity index CAGR'}</span>
                 <span>25%</span>
@@ -708,7 +708,7 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
                 onChange={(e) => setInflationRate(Number(e.target.value))}
                 className="w-full accent-flare-600 cursor-pointer"
               />
-              <div className="flex justify-between text-[10.5px] text-ink/50 mt-0.5">
+              <div className="flex justify-between text-xs text-muted mt-0.5">
                 <span>0% (Zero Inflation)</span>
                 <span>{inflationRate === 0 ? '✓ Absolute nominal' : 'Erodes purchasing power'}</span>
                 <span>15%</span>
@@ -744,25 +744,25 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
             <div className="p-3 rounded-xl bg-card border border-line">
-              <span className="text-[10.5px] text-ink/50 uppercase font-bold block">New Payoff Time</span>
+              <span className="text-xs text-muted uppercase font-bold block">New Payoff Time</span>
               <span className="font-display font-extrabold text-lg sm:text-xl text-ink font-mono">
                 {simulation.acceleratedMonths} mos
               </span>
-              <span className="text-[11px] text-pine-600 block mt-0.5">
+              <span className="text-xs text-pine-600 block mt-0.5">
                 −{simulation.monthsSaved} months saved
               </span>
             </div>
 
             <div className="p-3 rounded-xl bg-card border border-line">
-              <span className="text-[10.5px] text-ink/50 uppercase font-bold block">Interest Saved</span>
+              <span className="text-xs text-muted uppercase font-bold block">Interest Saved</span>
               <span className="font-display font-extrabold text-lg sm:text-xl text-pine-700 dark:text-pine-400 font-mono">
                 {formatCompactCurrency(simulation.interestSaved, baseCurrency, numberFormat, false)}
               </span>
-              <span className="text-[11px] text-ink/50 block mt-0.5">Direct cash saved</span>
+              <span className="text-xs text-muted block mt-0.5">Direct cash saved</span>
             </div>
 
             <div className="p-3 rounded-xl bg-card border border-line">
-              <span className="text-[10.5px] text-ink/50 uppercase font-bold block">Total Outflow</span>
+              <span className="text-xs text-muted uppercase font-bold block">Total Outflow</span>
               <span className="font-display font-extrabold text-lg sm:text-xl text-ink font-mono">
                 {formatCompactCurrency(
                   baselineStats.totalBalance + simulation.acceleratedTotalInterest,
@@ -771,17 +771,17 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
                   false
                 )}
               </span>
-              <span className="text-[11px] text-ink/50 block mt-0.5">Principal + Interest</span>
+              <span className="text-xs text-muted block mt-0.5">Principal + Interest</span>
             </div>
 
             <div className="p-3 rounded-xl bg-card border border-line">
-              <span className="text-[10.5px] text-ink/50 uppercase font-bold block">Debt Free Date</span>
+              <span className="text-xs text-muted uppercase font-bold block">Debt Free Date</span>
               <span className="font-display font-extrabold text-base sm:text-lg text-ink font-mono">
                 {new Intl.DateTimeFormat('en-IN', { month: 'short', year: 'numeric' }).format(
                   new Date(Date.now() + simulation.acceleratedMonths * 30 * 86400000)
                 )}
               </span>
-              <span className="text-[11px] text-pine-600 block mt-0.5">Target Horizon</span>
+              <span className="text-xs text-pine-600 block mt-0.5">Target Horizon</span>
             </div>
           </div>
         </div>
@@ -802,12 +802,12 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
                     className="flex items-center justify-between p-2.5 rounded-xl bg-moss/40 border border-line text-xs"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-pine-100 dark:bg-pine-950 text-pine-700 dark:text-pine-300 font-bold text-[10px] grid place-items-center">
+                      <span className="w-5 h-5 rounded-full bg-pine-100 dark:bg-pine-950 text-pine-700 dark:text-pine-300 font-bold text-xs grid place-items-center">
                         {idx + 1}
                       </span>
                       <div>
                         <span className="font-bold text-ink">{m.name}</span>
-                        <span className="text-[11px] text-ink/50 block">
+                        <span className="text-xs text-muted block">
                           Freed up EMI: +{formatCurrency(m.freedEmi, baseCurrency, numberFormat)}/mo redirected
                         </span>
                       </div>
@@ -830,12 +830,12 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
               <TrendingUp className="w-4 h-4 text-pine-600" />
               Opportunity Cost vs. Equity SIP
             </span>
-            <p className="text-[11.5px] text-ink/65 leading-relaxed">
+            <p className="text-sm text-muted leading-relaxed">
               If you instead invested that extra <b>{formatCurrency(extraMonthly, baseCurrency, numberFormat, false)}/mo</b> into an Equity Index SIP compounding at <b>{investmentCagr}%</b>:
             </p>
             <div className="p-3 rounded-xl bg-moss/70 border border-line flex items-center justify-between">
               <div>
-                <span className="text-[10.5px] text-ink/50 block uppercase font-bold">Projected Investment Corpus</span>
+                <span className="text-xs text-muted block uppercase font-bold">Projected Investment Corpus</span>
                 <span className="font-display font-extrabold text-lg text-pine-700 dark:text-pine-400 font-mono">
                   {formatCompactCurrency(simulation.futureInvestmentWealth, baseCurrency, numberFormat, false)}
                 </span>
@@ -844,7 +844,7 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
                 {simulation.futureInvestmentWealth > simulation.interestSaved ? 'SIP Yields More' : 'Payoff Yields More'}
               </Badge>
             </div>
-            <span className="text-[10.5px] text-ink/50 block">
+            <span className="text-xs text-muted block">
               Rule of thumb: Pre-paying loans with interest &gt;10% is guaranteed wealth; for cheap home loans &lt;8.5%, investing often yields higher net worth.
             </span>
           </div>
@@ -855,26 +855,26 @@ export const DebtSimulatorModal: React.FC<DebtSimulatorModalProps> = ({
               <TrendingDown className="w-4 h-4 text-mari-600" />
               Inflation Erosion of Fixed Debt
             </span>
-            <p className="text-[11.5px] text-ink/65 leading-relaxed">
+            <p className="text-sm text-muted leading-relaxed">
               At <b>{inflationRate}% annual inflation</b>, the real purchasing power burden of your fixed EMI shrinks significantly over time:
             </p>
             <div className="space-y-1.5 text-xs">
               <div className="flex justify-between p-2 rounded-lg bg-moss/50 border border-line">
-                <span className="text-ink/70">Current Monthly EMI:</span>
+                <span className="text-muted">Current Monthly EMI:</span>
                 <span className="font-bold text-ink font-mono">{formatCurrency(baselineStats.totalMonthlyEmi, baseCurrency, numberFormat, false)}</span>
               </div>
               <div className="flex justify-between p-2 rounded-lg bg-moss/50 border border-line">
-                <span className="text-ink/70">Real Value in Year 5:</span>
+                <span className="text-muted">Real Value in Year 5:</span>
                 <span className="font-bold text-pine-600 font-mono">
                   {formatCurrency(simulation.realBurden5Y, baseCurrency, numberFormat, false)}{' '}
-                  <span className="text-[10px] text-ink/50">({Math.round((1 - simulation.realBurden5Y / (baselineStats.totalMonthlyEmi || 1)) * 100)}% lighter)</span>
+                  <span className="text-xs text-muted">({Math.round((1 - simulation.realBurden5Y / (baselineStats.totalMonthlyEmi || 1)) * 100)}% lighter)</span>
                 </span>
               </div>
               <div className="flex justify-between p-2 rounded-lg bg-moss/50 border border-line">
-                <span className="text-ink/70">Real Value in Year 10:</span>
+                <span className="text-muted">Real Value in Year 10:</span>
                 <span className="font-bold text-pine-600 font-mono">
                   {formatCurrency(simulation.realBurden10Y, baseCurrency, numberFormat, false)}{' '}
-                  <span className="text-[10px] text-ink/50">({Math.round((1 - simulation.realBurden10Y / (baselineStats.totalMonthlyEmi || 1)) * 100)}% lighter)</span>
+                  <span className="text-xs text-muted">({Math.round((1 - simulation.realBurden10Y / (baselineStats.totalMonthlyEmi || 1)) * 100)}% lighter)</span>
                 </span>
               </div>
             </div>

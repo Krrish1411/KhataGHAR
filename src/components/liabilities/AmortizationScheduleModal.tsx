@@ -218,7 +218,7 @@ export const AmortizationScheduleModal: React.FC<AmortizationScheduleModalProps>
                 </Badge>
               )}
             </div>
-            <p className="text-[11.5px] text-ink/50 mt-0.5">
+            <p className="text-sm text-muted mt-0.5">
               Reducing balance amortization schedule, tenure curves & prepayment accelerator
             </p>
           </div>
@@ -230,47 +230,47 @@ export const AmortizationScheduleModal: React.FC<AmortizationScheduleModalProps>
         {/* KPI Metrics Banner */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="p-3.5 rounded-2xl bg-card border border-line shadow-xs">
-            <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/50 block truncate">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted block truncate">
               Outstanding Debt
             </span>
             <span className="font-display font-extrabold text-base sm:text-lg text-ink font-mono mt-1 block">
               {formatCurrency(principal, baseCurrency, numberFormat)}
             </span>
-            <span className="text-[10px] text-ink/40 block mt-0.5">Principal to clear</span>
+            <span className="text-xs text-muted block mt-0.5">Principal to clear</span>
           </div>
 
           <div className="p-3.5 rounded-2xl bg-card border border-line shadow-xs">
-            <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/50 block truncate">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted block truncate">
               Monthly EMI
             </span>
             <span className="font-display font-extrabold text-base sm:text-lg text-ink font-mono mt-1 block">
               {formatCurrency(standardEmi, baseCurrency, numberFormat)}
             </span>
-            <span className="text-[10px] text-ink/40 block mt-0.5">
+            <span className="text-xs text-muted block mt-0.5">
               At {apr.toFixed(2)}% annual APR
             </span>
           </div>
 
           <div className="p-3.5 rounded-2xl bg-card border border-line shadow-xs">
-            <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/50 block truncate">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted block truncate">
               Total Interest
             </span>
             <span className="font-display font-extrabold text-base sm:text-lg text-flare-600 font-mono mt-1 block">
               {formatCurrency(totalInterestPaid, baseCurrency, numberFormat)}
             </span>
-            <span className="text-[10px] text-ink/40 block mt-0.5">
+            <span className="text-xs text-muted block mt-0.5">
               Cost of borrowing
             </span>
           </div>
 
           <div className="p-3.5 rounded-2xl bg-card border border-line shadow-xs">
-            <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/50 block truncate">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted block truncate">
               Total Payoff Cost
             </span>
             <span className="font-display font-extrabold text-base sm:text-lg text-ink font-mono mt-1 block">
               {formatCurrency(totalPrincipalPaid + totalInterestPaid, baseCurrency, numberFormat)}
             </span>
-            <span className="text-[10px] text-ink/40 block mt-0.5">
+            <span className="text-xs text-muted block mt-0.5">
               Principal + Interest
             </span>
           </div>
@@ -287,7 +287,7 @@ export const AmortizationScheduleModal: React.FC<AmortizationScheduleModalProps>
               <button
                 type="button"
                 onClick={() => setSimRate(liability.interestRate || 8.5)}
-                className="text-[10.5px] text-ink/50 hover:text-ink flex items-center gap-1 cursor-pointer underline ml-1"
+                className="text-xs text-muted hover:text-ink flex items-center gap-1 cursor-pointer underline ml-1"
                 title="Reset to actual loan interest rate"
               >
                 <RotateCcw className="w-3 h-3" />
@@ -296,7 +296,7 @@ export const AmortizationScheduleModal: React.FC<AmortizationScheduleModalProps>
             )}
           </div>
           <div className="flex items-center gap-2 flex-1 max-w-xs">
-            <span className="text-[10px] text-ink/40">4%</span>
+            <span className="text-xs text-muted">4%</span>
             <input
               type="range"
               min={4}
@@ -306,7 +306,7 @@ export const AmortizationScheduleModal: React.FC<AmortizationScheduleModalProps>
               onChange={(e) => setSimRate(Number(e.target.value))}
               className="w-full accent-pine-600 cursor-pointer"
             />
-            <span className="text-[10px] text-ink/40">24%</span>
+            <span className="text-xs text-muted">24%</span>
           </div>
         </div>
 
@@ -341,7 +341,7 @@ export const AmortizationScheduleModal: React.FC<AmortizationScheduleModalProps>
                 onChange={(e) => setExtraMonthly(Number(e.target.value))}
                 className="w-full accent-pine-600 cursor-pointer"
               />
-              <span className="text-[10.5px] text-ink/50 block mt-0.5">
+              <span className="text-xs text-muted block mt-0.5">
                 Goes directly towards reducing loan principal
               </span>
             </div>
@@ -362,7 +362,7 @@ export const AmortizationScheduleModal: React.FC<AmortizationScheduleModalProps>
                 onChange={(e) => setLumpSumPrepayment(Number(e.target.value))}
                 className="w-full accent-pine-600 cursor-pointer"
               />
-              <span className="text-[10.5px] text-ink/50 block mt-0.5">
+              <span className="text-xs text-muted block mt-0.5">
                 Immediate principal reduction in Month 1
               </span>
             </div>
@@ -376,7 +376,7 @@ export const AmortizationScheduleModal: React.FC<AmortizationScheduleModalProps>
                   Total Interest Saved: <b className="text-pine-600">{formatCurrency(interestSaved, baseCurrency, numberFormat)}</b>
                 </span>
               </div>
-              <span className="text-[11px] text-ink/60 font-medium">
+              <span className="text-xs text-muted font-medium">
                 New Tenure: <b className="text-ink">{schedule.length} months</b> (was {baselineMonths} months)
               </span>
             </div>
@@ -391,7 +391,7 @@ export const AmortizationScheduleModal: React.FC<AmortizationScheduleModalProps>
               className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
                 viewMode === 'monthly'
                   ? 'bg-card text-ink font-bold shadow-xs border border-line'
-                  : 'text-ink/60 hover:text-ink'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               Month-by-Month Schedule
@@ -401,7 +401,7 @@ export const AmortizationScheduleModal: React.FC<AmortizationScheduleModalProps>
               className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
                 viewMode === 'yearly'
                   ? 'bg-card text-ink font-bold shadow-xs border border-line'
-                  : 'text-ink/60 hover:text-ink'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               Yearly Summary
@@ -420,7 +420,7 @@ export const AmortizationScheduleModal: React.FC<AmortizationScheduleModalProps>
             {viewMode === 'monthly' ? (
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-moss/90 border-b border-line text-[10px] font-bold text-ink/50 uppercase tracking-wider sticky top-0 backdrop-blur-xs">
+                  <tr className="bg-moss/90 border-b border-line text-xs font-bold text-muted uppercase tracking-wider sticky top-0 backdrop-blur-xs">
                     <th className="py-2.5 px-3">Month</th>
                     <th className="py-2.5 px-3">Date</th>
                     <th className="py-2.5 px-3 text-right">Beginning Bal</th>
@@ -430,11 +430,11 @@ export const AmortizationScheduleModal: React.FC<AmortizationScheduleModalProps>
                     <th className="py-2.5 px-3 text-right">Ending Bal</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-line/60 font-mono text-[11px] text-ink">
+                <tbody className="divide-y divide-line/60 font-mono text-xs text-ink">
                   {schedule.map((r) => (
                     <tr key={r.monthIndex} className="hover:bg-moss/40 transition-colors">
-                      <td className="py-2 px-3 text-ink/50 font-sans">#{r.monthIndex}</td>
-                      <td className="py-2 px-3 text-ink/70 font-sans whitespace-nowrap">{r.dateStr}</td>
+                      <td className="py-2 px-3 text-muted font-sans">#{r.monthIndex}</td>
+                      <td className="py-2 px-3 text-muted font-sans whitespace-nowrap">{r.dateStr}</td>
                       <td className="py-2 px-3 text-right text-ink/80">
                         {formatCurrency(r.openingBalance, baseCurrency, numberFormat)}
                       </td>
@@ -457,7 +457,7 @@ export const AmortizationScheduleModal: React.FC<AmortizationScheduleModalProps>
             ) : (
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-moss/90 border-b border-line text-[10px] font-bold text-ink/50 uppercase tracking-wider sticky top-0 backdrop-blur-xs">
+                  <tr className="bg-moss/90 border-b border-line text-xs font-bold text-muted uppercase tracking-wider sticky top-0 backdrop-blur-xs">
                     <th className="py-2.5 px-3">Year</th>
                     <th className="py-2.5 px-3 text-right">Principal Cleared</th>
                     <th className="py-2.5 px-3 text-right">Interest Paid</th>

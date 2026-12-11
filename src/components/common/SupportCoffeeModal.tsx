@@ -75,11 +75,11 @@ export const SupportCoffeeModal: React.FC<SupportCoffeeModalProps> = ({
                 <h3 className="font-display text-sm sm:text-[15px] font-extrabold tracking-tight truncate text-ink">
                   Milestone Reached!
                 </h3>
-                <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.2 text-[9px] font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 shrink-0">
+                <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.2 text-xs font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 shrink-0">
                   Supporter
                 </span>
               </div>
-              <p className="text-[11px] text-ink/50 truncate">
+              <p className="text-sm text-muted truncate">
                 Honoring your financial momentum & sovereign software
               </p>
             </div>
@@ -87,7 +87,7 @@ export const SupportCoffeeModal: React.FC<SupportCoffeeModalProps> = ({
 
           <button
             onClick={onClose}
-            className="rounded-xl border border-line p-1.5 text-ink/40 hover:text-ink hover:bg-card transition cursor-pointer shrink-0 ml-2"
+            className="rounded-xl border border-line p-1.5 text-muted hover:text-ink hover:bg-card transition cursor-pointer shrink-0 ml-2"
             aria-label="Close supporter prompt"
           >
             <X size={15} />
@@ -99,7 +99,7 @@ export const SupportCoffeeModal: React.FC<SupportCoffeeModalProps> = ({
           {/* Milestone Stat Chips */}
           <div className="rounded-2xl border border-line bg-moss/50 p-3 flex items-center justify-around gap-2 text-center">
             <div className="flex flex-col items-center">
-              <div className="flex items-center gap-1 text-[10.5px] font-bold text-ink/55">
+              <div className="flex items-center gap-1 text-xs font-bold text-muted">
                 <CheckCircle2 size={12} className="text-emerald-500" /> Tracked
               </div>
               <div className="font-mono text-[16px] font-extrabold text-ink mt-0.5">
@@ -110,7 +110,7 @@ export const SupportCoffeeModal: React.FC<SupportCoffeeModalProps> = ({
             <div className="h-8 w-px bg-line" />
 
             <div className="flex flex-col items-center">
-              <div className="flex items-center gap-1 text-[10.5px] font-bold text-ink/55">
+              <div className="flex items-center gap-1 text-xs font-bold text-muted">
                 <Wallet size={12} className="text-pine-600 dark:text-pine-400" /> Portfolios
               </div>
               <div className="font-mono text-[16px] font-extrabold text-ink mt-0.5">
@@ -120,12 +120,12 @@ export const SupportCoffeeModal: React.FC<SupportCoffeeModalProps> = ({
           </div>
 
           {/* Warm Message */}
-          <div className="space-y-2 text-xs leading-relaxed text-ink/70">
+          <div className="space-y-2 text-xs leading-relaxed text-muted">
             <p>
-              You've built genuine financial discipline. <b className="text-ink">KhataGHAR</b> is 100% free, client-side encrypted, and local-first with zero tracking cookies, zero ads, and zero monthly subscriptions.
+              You've built genuine financial discipline. <b className="text-ink">GrowLedger</b> is 100% free, client-side encrypted, and local-first with zero tracking cookies, zero ads, and zero monthly subscriptions.
             </p>
             <p>
-              If KhataGHAR brings honest clarity and peace of mind to your wealth journey, consider buying a coffee to support independent development and keep our zero-cloud P2P sync relays running.
+              If GrowLedger brings honest clarity and peace of mind to your wealth journey, consider buying a coffee to support independent development and keep our zero-cloud P2P sync relays running.
             </p>
           </div>
 
@@ -153,7 +153,7 @@ export const SupportCoffeeModal: React.FC<SupportCoffeeModalProps> = ({
           <button
             type="button"
             onClick={onPermanentOptOut}
-            className="text-[11px] font-semibold text-ink/40 hover:text-ink transition cursor-pointer"
+            className="text-xs font-semibold text-muted hover:text-ink transition cursor-pointer"
             title="Permanently disable this prompt"
           >
             Don't show again

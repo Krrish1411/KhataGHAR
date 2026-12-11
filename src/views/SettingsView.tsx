@@ -12,7 +12,8 @@ import { PasswordStrengthMeter } from '../components/security/PasswordStrengthMe
 import { OnboardingModal } from '../components/security/OnboardingModal';
 import { SyncMergedVaultModal } from '../components/vault/SyncMergedVaultModal';
 import { changeVaultPassword, deleteVaultCompletely } from '../services/storage';
-import { isAcceptablePassword, hashStringSHA256, deriveKey, encryptData } from '../services/crypto';
+import { isAcceptablePassword, deriveKey, encryptData, generateVerifier, DEFAULT_PBKDF2_ITERATIONS } from '../services/crypto';
+import { db } from '../db';
 import { NotificationSettingsCard } from '../components/settings/NotificationSettingsCard';
 import type { CurrencyCode, NumberFormatType, Account, Transaction, Category } from '../types';
 import {
@@ -51,7 +52,6 @@ import { IconRenderer, suggestCategoryIcon } from '../components/common/IconRend
 import { CategoryModal } from '../components/categories/CategoryModal';
 import { APP_SHORTCUTS, formatKeyDisplay } from '../services/shortcuts';
 import { UniversalBackupCard } from '../components/settings/UniversalBackupCard';
-import { P2PSyncCard } from '../components/settings/P2PSyncCard';
 import { StorageDiagnosticsCard } from '../components/settings/StorageDiagnosticsCard';
 import { SupportSettingsCard } from '../components/settings/SupportSettingsCard';
 import { UpdateSettingsCard } from '../components/settings/UpdateSettingsCard';
@@ -81,7 +81,7 @@ export const SettingsView: React.FC = () => {
     loadDemoData,
     reconcileAccounts,
   } = useVault();
-  const { theme, setTheme } = useTheme();
+  const { palette, setPalette, mode, setMode } = useTheme();
   const confirm = useConfirm();
 
   const [vaultNameInput, setVaultNameInput] = useState(activeVault?.name || '');
@@ -279,12 +279,11 @@ export const SettingsView: React.FC = () => {
     setDecoyMsg('');
 
     if (decoyEnabled) {
-      if (!decoyPin && !activeVault.decoyConfig?.pinHash) {
+      const existingBlob = await db.appConfig.get(`decoy_blob_${activeVault.id}`);
+      if (!decoyPin && !existingBlob && !activeVault.decoyConfig?.pinHash) {
         setDecoyErr('Please choose a 4-8 digit Decoy PIN.');
         return;
       }
-      let pinHash = activeVault.decoyConfig?.pinHash || '';
-      let encryptedSnapshot = activeVault.decoyConfig?.encryptedSnapshot;
 
       if (decoyPin) {
         if (decoyPin.length < 4) {
@@ -295,97 +294,111 @@ export const SettingsView: React.FC = () => {
           setDecoyErr('Decoy PINs do not match.');
           return;
         }
-        pinHash = await hashStringSHA256(decoyPin);
 
         try {
-          const decoyKey = await deriveKey(decoyPin, activeVault.salt);
-          const scaledAccs: Account[] = (accounts.length > 0 ? accounts : [
+          const decoyKey = await deriveKey(decoyPin, activeVault.salt, DEFAULT_PBKDF2_ITERATIONS);
+          const decoyVerifier = await generateVerifier(decoyKey);
+          const cur = activeVault.currency || 'INR';
+          const todayStr = new Date().toISOString().split('T')[0];
+
+          const dummyAccs: Account[] = [
             {
               id: 'decoy-acc-1',
               vaultId: activeVault.id,
               name: 'Daily Wallet / Pocket Cash',
-              type: 'wallet' as const,
-              currency: activeVault.currency || 'INR',
+              type: 'wallet',
+              currency: cur,
               balance: 1850,
               isVisibleOnDashboard: true,
-              tag: 'personal' as const,
-              updatedAt: new Date().toISOString(),
+              tag: 'personal',
+              updatedAt: todayStr,
             },
             {
               id: 'decoy-acc-2',
               vaultId: activeVault.id,
               name: 'Primary Savings Bank',
-              type: 'bank' as const,
-              currency: activeVault.currency || 'INR',
+              type: 'bank',
+              currency: cur,
               balance: 4200,
               isVisibleOnDashboard: true,
-              tag: 'personal' as const,
-              updatedAt: new Date().toISOString(),
+              tag: 'personal',
+              updatedAt: todayStr,
             },
-          ]).map((a) => ({
-            ...a,
-            balance: Math.min(4800, Math.max(240, Math.round(a.balance / decoyScaleFactor))),
-          }));
+          ];
 
-          const scaledTxs: Transaction[] = (transactions.length > 0 ? transactions.slice(0, 40) : [
+          const dummyTxs: Transaction[] = [
             {
               id: 'decoy-tx-1',
               vaultId: activeVault.id,
-              date: new Date().toISOString().split('T')[0],
+              date: todayStr,
               amount: 45,
-              type: 'expense' as const,
-              currency: activeVault.currency || 'INR',
-              accountId: scaledAccs[0].id,
-              categoryId: categories[0]?.id || 'decoy-cat-1',
+              type: 'expense',
+              currency: cur,
+              accountId: dummyAccs[0].id,
+              categoryId: 'decoy-cat-1',
               note: 'Chai & snacks',
-              updatedAt: new Date().toISOString(),
+              updatedAt: todayStr,
             },
             {
               id: 'decoy-tx-2',
               vaultId: activeVault.id,
-              date: new Date().toISOString().split('T')[0],
+              date: todayStr,
               amount: 180,
-              type: 'expense' as const,
-              currency: activeVault.currency || 'INR',
-              accountId: scaledAccs[0].id,
-              categoryId: categories[0]?.id || 'decoy-cat-1',
+              type: 'expense',
+              currency: cur,
+              accountId: dummyAccs[0].id,
+              categoryId: 'decoy-cat-1',
               note: 'Groceries & milk',
-              updatedAt: new Date().toISOString(),
+              updatedAt: todayStr,
             },
-          ]).map((t) => ({
-            ...t,
-            amount: Math.max(20, Math.round(t.amount / decoyScaleFactor)),
-          }));
+          ];
 
-          encryptedSnapshot = await encryptData(
-            { accounts: scaledAccs, transactions: scaledTxs, categories },
+          const useFullDummy = decoyMode === 'full_dummy' || accounts.length === 0;
+          const decoyAccs: Account[] = useFullDummy
+            ? dummyAccs
+            : accounts.map((a) => ({
+                ...a,
+                balance: Math.min(4800, Math.max(240, Math.round(a.balance / decoyScaleFactor))),
+              }));
+
+          const decoyTxs: Transaction[] = useFullDummy
+            ? dummyTxs
+            : (transactions.length > 0 ? transactions.slice(0, 40) : dummyTxs).map((t) => ({
+                ...t,
+                amount: Math.max(20, Math.round(t.amount / decoyScaleFactor)),
+              }));
+
+          const snapshot = await encryptData(
+            {
+              accounts: decoyAccs,
+              transactions: decoyTxs,
+              categories: useFullDummy ? [] : categories,
+            },
             decoyKey
           );
+
+          await db.appConfig.put({
+            key: `decoy_blob_${activeVault.id}`,
+            value: JSON.stringify({ verifier: decoyVerifier, snapshot }),
+          });
         } catch (encErr) {
           console.warn('Failed to pre-encrypt decoy snapshot:', encErr);
+          setDecoyErr('Failed to save encrypted decoy vault.');
+          return;
         }
       }
 
+      // Strip plaintext pinHash & enabled flag from VaultMeta
       await updateVaultSettings({
-        decoyConfig: {
-          enabled: true,
-          pinHash,
-          mode: decoyMode,
-          scaleFactor: decoyScaleFactor,
-          encryptedSnapshot,
-        },
+        decoyConfig: undefined,
       });
-      setDecoyMsg('Decoy Vault configuration saved! Entering this PIN on the lock screen will trigger the decoy vault.');
+      setDecoyMsg('Decoy Vault saved securely! No plaintext PIN hash is stored in vault metadata.');
       setDecoyPin('');
       setConfirmDecoyPin('');
     } else {
+      await db.appConfig.delete(`decoy_blob_${activeVault.id}`);
       await updateVaultSettings({
-        decoyConfig: {
-          enabled: false,
-          pinHash: '',
-          mode: decoyMode,
-          scaleFactor: decoyScaleFactor,
-        },
+        decoyConfig: undefined,
       });
       setDecoyMsg('Decoy Vault disabled.');
     }
@@ -423,28 +436,27 @@ export const SettingsView: React.FC = () => {
   return (
     <div className="space-y-8 w-full max-w-[1600px] mx-auto px-1 sm:px-2 pb-20 anim-fade">
       {/* Header */}
-      <div className="flex items-center gap-2">
-        <span className="w-8 h-8 rounded-xl bg-pine-50 dark:bg-pine-950/40 border border-pine-200/60 dark:border-pine-800/40 grid place-items-center text-pine-600">
+      <div className="flex items-center gap-3">
+        <span className="w-9 h-9 rounded-btn bg-pine-soft border border-line grid place-items-center text-pine-text">
           <Settings className="w-4 h-4" />
         </span>
         <div>
           <h1 className="font-display font-extrabold text-[22px] sm:text-[24px] tracking-tight text-ink">
-            Vault Settings & Enclave Control
+            Vault Settings &amp; Backups
           </h1>
-          <p className="text-xs text-ink/50 mt-0.5">
-            Configure currency formatting, automatic timeouts, master keys, and encrypted backups
+          <p className="text-sm text-muted mt-0.5">
+            Currency formatting, auto-lock, decoy vault protection, and encrypted backups
           </p>
         </div>
       </div>
 
-      {/* 5-Tab Navigation Bar */}
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 border-b border-line">
+      {/* 4-Tab Navigation Bar */}
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 border-b border-line">
         {[
           { id: 'general', label: 'General & Preferences', icon: Settings },
-          { id: 'security', label: 'Security & Camouflage', icon: ShieldCheck },
-          { id: 'storage', label: 'Storage & SQLite', icon: Database },
-          { id: 'backups', label: 'Backups & Migration', icon: Download },
-          { id: 'sync', label: 'P2P Device Sync', icon: ArrowLeftRight },
+          { id: 'security', label: 'Security & Decoy', icon: ShieldCheck },
+          { id: 'storage', label: 'Local Storage', icon: Database },
+          { id: 'backups', label: 'Backups & Restore', icon: Download },
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -452,13 +464,13 @@ export const SettingsView: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
+              className={`px-4 py-2.5 rounded-btn text-xs font-bold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
                 isActive
-                  ? 'bg-pine-700 text-white shadow-xs'
-                  : 'text-ink/65 hover:text-ink hover:bg-moss'
+                  ? 'bg-pine text-white shadow-btn'
+                  : 'text-muted hover:text-ink hover:bg-card2'
               }`}
             >
-              <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-pine-600'}`} />
+              <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-pine-text'}`} />
               <span>{tab.label}</span>
             </button>
           );
@@ -470,19 +482,19 @@ export const SettingsView: React.FC = () => {
         <div className="space-y-8">
           {/* General & Formatting Preferences */}
           <div className="space-y-3">
-            <h3 className="font-display font-bold text-xs uppercase tracking-wider text-ink/75 px-1">
+            <h3 className="font-display font-bold text-xs uppercase tracking-wider text-muted px-1">
               General & Formatting Preferences
             </h3>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* Vault Name / Renaming */}
-          <div className="rounded-2xl border border-line bg-card p-4 sm:p-5 space-y-2.5 shadow-sm lift sm:col-span-2 xl:col-span-4">
+          <div className="rounded-card border border-line bg-card p-5 sm:p-6 space-y-3 shadow-card lift lg:col-span-2">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span className="block text-xs font-bold text-ink">
+                <span className="block text-sm font-bold text-ink">
                   Vault Name & Identification
                 </span>
-                <span className="block text-[11.5px] text-ink/55 mt-0.5">
+                <span className="block text-sm text-muted mt-0.5">
                   Customize the display name for this encrypted financial enclave.
                 </span>
               </div>
@@ -511,21 +523,21 @@ export const SettingsView: React.FC = () => {
 
           {/* Merged Vault Re-Sync (if this active vault is a merged enclave) */}
           {activeVault?.isMerged && (
-            <div className="rounded-2xl border border-mari-200/80 dark:border-mari-800/60 bg-mari-50/30 dark:bg-mari-950/20 p-4 sm:p-5 space-y-3 shadow-sm lift sm:col-span-2 xl:col-span-4">
+            <div className="rounded-card border border-mari/40 bg-mari-soft/40 p-5 sm:p-6 space-y-3 shadow-card lift lg:col-span-2">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="w-6 h-6 rounded-lg bg-mari-500/10 text-mari-600 border border-mari-500/20 grid place-items-center">
                       <Layers className="w-3.5 h-3.5" />
                     </span>
-                    <span className="text-xs font-bold text-ink">
+                    <span className="text-sm font-bold text-ink">
                       Merged Enclave Synchronization
                     </span>
-                    <span className="px-2 py-0.5 rounded-md bg-mari-100 dark:bg-mari-900/50 text-mari-700 dark:text-mari-300 text-[10.5px] font-bold">
+                    <span className="px-2 py-0.5 rounded-md bg-mari-100 dark:bg-mari-900/50 text-mari-700 dark:text-mari-300 text-xs font-bold">
                       Multi-Source
                     </span>
                   </div>
-                  <p className="text-[11.5px] text-ink/65 max-w-2xl leading-relaxed">
+                  <p className="text-sm text-muted max-w-2xl leading-relaxed">
                     This vault is a consolidated enclave that aggregates financial records from multiple independent vaults. Whenever new transactions, account balance changes, or asset additions occur in source vaults, you can pull the latest encrypted records into this vault.
                   </p>
                 </div>
@@ -543,85 +555,88 @@ export const SettingsView: React.FC = () => {
           )}
 
           {/* Notifications & Sound Reminders */}
-          <NotificationSettingsCard />
+          <div className="lg:col-span-2">
+            <NotificationSettingsCard />
+          </div>
 
           {/* Theme Mode & Palettes */}
-          <div className="rounded-2xl border border-line bg-card p-4 sm:p-5 space-y-4 shadow-sm lift">
-            <div>
-              <label className="block text-xs font-semibold text-ink">
-                Theme Mode
-              </label>
-              <div className="grid grid-cols-3 gap-2 mt-2">
-                {[
-                  { id: 'dark', label: 'Dark', icon: Moon },
-                  { id: 'light', label: 'Light', icon: Sun },
-                  { id: 'system', label: 'System', icon: RefreshCw },
-                ].map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => setTheme(t.id as any)}
-                    className={`flex flex-col items-center justify-center p-2 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
-                      theme === t.id
-                        ? 'border-pine-500 bg-pine-50/80 dark:bg-pine-950/60 text-pine-700 dark:text-pine-300 font-bold ring-2 ring-pine-500 ring-offset-1 ring-offset-card shadow-xs scale-[1.02]'
-                        : 'border-line bg-moss/50 text-ink/70 hover:text-ink'
-                    }`}
-                  >
-                    <t.icon className="w-3.5 h-3.5 mb-1" />
-                    <span>{t.label}</span>
-                  </button>
-                ))}
+          <div className="rounded-card border border-line bg-card p-5 sm:p-6 space-y-4 shadow-card lift lg:col-span-2">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span className="block text-sm font-display font-bold text-ink">
+                  Appearance &amp; Calm Money Theme
+                </span>
+                <span className="block text-sm text-muted mt-0.5">
+                  Choose Light/Dark mode and your signature accent palette
+                </span>
               </div>
             </div>
 
-            {/* Curated Color Palettes */}
-            <div className="pt-3 border-t border-line/60 space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-ink">
-                  Aesthetic Theme Palettes
-                </span>
-                <span className="text-[10px] text-ink/50">
-                  Select colorway
-                </span>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-2">
+                  Color Mode
+                </label>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { id: 'light', label: 'Light', icon: Sun },
+                    { id: 'dark', label: 'Dark', icon: Moon },
+                    { id: 'system', label: 'System', icon: RefreshCw },
+                  ].map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setMode(t.id as any)}
+                      className={`flex flex-col items-center justify-center p-2.5 rounded-btn border text-xs font-bold transition-all cursor-pointer ${
+                        mode === t.id
+                          ? 'border-pine bg-pine-soft text-pine-text ring-2 ring-pine/30'
+                          : 'border-line bg-card2 text-muted hover:text-ink'
+                      }`}
+                    >
+                      <t.icon className="w-4 h-4 mb-1" />
+                      <span>{t.label}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {[
-                  { id: 'tokyo-oled', label: 'Tokyo OLED', preview: '#000000', badge: '100% OLED Black' },
-                  { id: 'pine', label: 'PaisaBook Pine', preview: '#0e5138', badge: 'Signature Emerald' },
-                  { id: 'night', label: 'Night Enclave', preview: '#16201a', badge: 'Deep Forest' },
-                  { id: 'ocean', label: 'Pacific Ocean', preview: '#175573', badge: 'Deep Blue' },
-                  { id: 'dusk', label: 'Midnight Dusk', preview: '#22335c', badge: 'Slate Indigo' },
-                  { id: 'ember', label: 'Warm Ember', preview: '#6b4a20', badge: 'Terracotta' },
-                  { id: 'sand', label: 'Sahara Sand', preview: '#55702a', badge: 'Warm Gold' },
-                  { id: 'berry', label: 'Velvet Berry', preview: '#4a1730', badge: 'Plum Wine' },
-                  { id: 'graphite', label: 'Graphite Carbon', preview: '#262c28', badge: 'Neutral Charcoal' },
-                ].map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => setTheme(p.id as any)}
-                    className={`p-2 rounded-xl border text-left flex items-center gap-2.5 transition-all cursor-pointer ${
-                      theme === p.id
-                        ? 'border-pine-500 bg-pine-50/80 dark:bg-pine-950/60 ring-2 ring-pine-500 ring-offset-1 ring-offset-card font-bold shadow-xs'
-                        : 'border-line bg-moss/40 hover:bg-moss text-ink/80 hover:text-ink'
-                    }`}
-                  >
-                    <span
-                      className="w-4 h-4 rounded-full shrink-0 border border-white/20 shadow-2xs"
-                      style={{ backgroundColor: p.preview }}
-                    />
-                    <div className="min-w-0 flex-1">
-                      <div className="text-xs font-semibold truncate leading-tight">{p.label}</div>
-                      <div className="text-[9.5px] text-ink/50 truncate leading-tight">{p.badge}</div>
-                    </div>
-                  </button>
-                ))}
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-2">
+                  Curated Palette
+                </label>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { id: 'pine', label: 'Pine', preview: '#12855A', badge: 'Warm Paper' },
+                    { id: 'neel', label: 'Neel', preview: '#4F46E5', badge: 'Indigo' },
+                    { id: 'gulal', label: 'Gulal', preview: '#A21D6B', badge: 'Plum' },
+                  ].map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setPalette(p.id as any)}
+                      className={`p-2.5 rounded-btn border text-left flex items-center gap-2 transition-all cursor-pointer ${
+                        palette === p.id
+                          ? 'border-pine bg-pine-soft text-pine-text ring-2 ring-pine/30 font-bold'
+                          : 'border-line bg-card2 text-ink hover:border-pine/50'
+                      }`}
+                    >
+                      <span
+                        className="w-4 h-4 rounded-full shrink-0 border border-white/30"
+                        style={{ backgroundColor: p.preview }}
+                      />
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold truncate leading-tight">{p.label}</div>
+                        <div className="text-xs text-muted truncate leading-tight">{p.badge}</div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
 
           {/* Number System */}
-          <div className="rounded-2xl border border-line bg-card p-4 sm:p-5 space-y-2 shadow-sm lift">
+          <div className="rounded-card border border-line bg-card p-5 sm:p-6 space-y-2 shadow-card lift">
             <Select
               label="Numbering Format"
               value={activeVault?.numberFormat || 'indian'}
@@ -674,13 +689,13 @@ export const SettingsView: React.FC = () => {
           </div>
 
           {/* Tab Switch Auto-Lock */}
-          <div className="rounded-2xl border border-line bg-card p-4 sm:p-5 space-y-2.5 shadow-sm lift sm:col-span-2 xl:col-span-4">
+          <div className="rounded-card border border-line bg-card p-5 sm:p-6 space-y-2.5 shadow-card lift">
             <div className="flex items-center justify-between">
               <div>
-                <span className="block text-xs font-bold text-ink">
+                <span className="block text-sm font-bold text-ink">
                   Lock on Tab Switch or Minimizing Browser
                 </span>
-                <span className="block text-[11.5px] text-ink/55 mt-0.5">
+                <span className="block text-sm text-muted mt-0.5">
                   Instantly wipes session key from browser memory whenever you switch tabs or minimize the window.
                 </span>
               </div>
@@ -707,7 +722,7 @@ export const SettingsView: React.FC = () => {
           <div className="flex items-center gap-2">
             <Tags className="w-4 h-4 text-pine-600" />
             <h3 className="font-display font-bold text-sm text-ink">Category Management</h3>
-            <span className="text-[11px] text-ink/50 bg-moss px-2 py-0.5 rounded-full font-medium">
+            <span className="text-sm text-muted bg-moss px-2 py-0.5 rounded-full font-medium">
               {categories.filter((c) => !c.parentId && !c.hidden).length} active ({categories.filter((c) => !c.parentId).length} total)
             </span>
           </div>
@@ -724,7 +739,7 @@ export const SettingsView: React.FC = () => {
                 await resetCategoriesToDefault();
               }
             }}
-            className="px-2.5 py-1 rounded-lg bg-moss hover:bg-pine-100 dark:hover:bg-pine-950/40 text-pine-700 dark:text-pine-300 border border-line text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-all"
+            className="px-2.5 py-1 rounded-lg bg-moss hover:bg-pine-100 dark:hover:bg-pine-950/40 text-pine-700 dark:text-pine-300 border border-line text-xs font-semibold flex items-center gap-1 cursor-pointer transition-all"
             title="Reset to clean standard categories"
           >
             <RefreshCw className="w-3 h-3" />
@@ -735,7 +750,7 @@ export const SettingsView: React.FC = () => {
         {/* Add New Category */}
         <div className="p-3.5 rounded-2xl bg-moss/50 border border-line space-y-2.5">
           <div className="flex items-center justify-between">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-ink/50">Add Custom Category</p>
+            <p className="text-sm font-bold uppercase tracking-wider text-muted">Add Custom Category</p>
             <button
               type="button"
               onClick={() => {
@@ -769,7 +784,7 @@ export const SettingsView: React.FC = () => {
                 className={`px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all shrink-0 cursor-pointer ${
                   catNewEssential
                     ? 'bg-pine-100 border-pine-300 text-pine-800 dark:bg-pine-950/60 dark:border-pine-700 dark:text-pine-300'
-                    : 'bg-moss border-line text-ink/60 hover:text-ink'
+                    : 'bg-moss border-line text-muted hover:text-ink'
                 }`}
                 title="Toggle Essential (Need) vs Discretionary (Want)"
               >
@@ -822,7 +837,7 @@ export const SettingsView: React.FC = () => {
               key={f}
               type="button"
               onClick={() => setCatFilter(f)}
-              className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer capitalize ${catFilter === f ? 'bg-pine-700 text-white' : 'bg-moss text-ink/60 hover:text-ink'}`}
+              className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer capitalize ${catFilter === f ? 'bg-pine-700 text-white' : 'bg-moss text-muted hover:text-ink'}`}
             >
               {f === 'all' ? 'All' : f === 'expense' ? 'Expense' : 'Income'}
             </button>
@@ -841,11 +856,11 @@ export const SettingsView: React.FC = () => {
                   className="p-3.5 rounded-2xl border-2 border-pine-500/80 bg-card shadow-sm space-y-3 anim-fade"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-pine-700 dark:text-pine-300">
+                    <span className="text-xs font-bold uppercase tracking-wider text-pine-700 dark:text-pine-300">
                       Editing Category
                     </span>
                     <span
-                      className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${
+                      className={`text-xs px-2 py-0.5 rounded-full font-bold uppercase ${
                         cat.type === 'expense'
                           ? 'bg-flare-100 text-flare-700 dark:bg-flare-900/30 dark:text-flare-300'
                           : 'bg-pine-100 text-pine-700 dark:bg-pine-900/30 dark:text-pine-300'
@@ -856,7 +871,7 @@ export const SettingsView: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="text-[10.5px] font-bold uppercase text-ink/50 block mb-1">
+                    <label className="text-xs font-bold uppercase text-muted block mb-1">
                       Category Name
                     </label>
                     <input
@@ -881,7 +896,7 @@ export const SettingsView: React.FC = () => {
 
                   {cat.type === 'expense' && (
                     <div className="space-y-1.5">
-                      <label className="text-[10.5px] font-bold uppercase text-ink/50 block">
+                      <label className="text-xs font-bold uppercase text-muted block">
                         Classification (50/30/20 Rule)
                       </label>
                       <div className="grid grid-cols-2 gap-2">
@@ -891,14 +906,14 @@ export const SettingsView: React.FC = () => {
                           className={`p-2.5 rounded-xl border text-left cursor-pointer transition-all ${
                             catEditIsEssential
                               ? 'bg-pine-100/70 border-pine-500 text-pine-800 dark:bg-pine-950/60 dark:text-pine-200 shadow-xs'
-                              : 'bg-moss/40 border-line text-ink/60 hover:text-ink'
+                              : 'bg-moss/40 border-line text-muted hover:text-ink'
                           }`}
                         >
                           <div className="flex items-center gap-1.5 font-bold text-xs">
                             <span>⭐</span>
                             <span>Essential Need</span>
                           </div>
-                          <p className="text-[10px] text-ink/50 mt-0.5">Rent, Groceries, Healthcare, Utility</p>
+                          <p className="text-sm text-muted mt-0.5">Rent, Groceries, Healthcare, Utility</p>
                         </button>
 
                         <button
@@ -907,14 +922,14 @@ export const SettingsView: React.FC = () => {
                           className={`p-2.5 rounded-xl border text-left cursor-pointer transition-all ${
                             !catEditIsEssential
                               ? 'bg-amber-100/70 border-amber-500 text-amber-800 dark:bg-amber-950/60 dark:text-amber-200 shadow-xs'
-                              : 'bg-moss/40 border-line text-ink/60 hover:text-ink'
+                              : 'bg-moss/40 border-line text-muted hover:text-ink'
                           }`}
                         >
                           <div className="flex items-center gap-1.5 font-bold text-xs">
                             <span>🎯</span>
                             <span>Discretionary Want</span>
                           </div>
-                          <p className="text-[10px] text-ink/50 mt-0.5">Dining, Shopping, Travel, Entertainment</p>
+                          <p className="text-sm text-muted mt-0.5">Dining, Shopping, Travel, Entertainment</p>
                         </button>
                       </div>
                     </div>
@@ -974,10 +989,10 @@ export const SettingsView: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => updateCategory({ ...cat, isEssential: !cat.isEssential })}
-                      className={`text-[10px] px-2 py-0.5 rounded-full font-bold shrink-0 transition-all cursor-pointer border ${
+                      className={`text-xs px-2 py-0.5 rounded-full font-bold shrink-0 transition-all cursor-pointer border ${
                         cat.isEssential
                           ? 'bg-pine-100 border-pine-300 text-pine-700 dark:bg-pine-900/40 dark:border-pine-800 dark:text-pine-300 hover:bg-pine-200'
-                          : 'bg-moss border-line text-ink/60 hover:text-ink'
+                          : 'bg-moss border-line text-muted hover:text-ink'
                       }`}
                       title="Click to toggle Essential (Need) vs Discretionary (Want)"
                     >
@@ -986,7 +1001,7 @@ export const SettingsView: React.FC = () => {
                   )}
 
                   <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold shrink-0 ${
+                    className={`text-xs px-1.5 py-0.5 rounded-full font-bold shrink-0 ${
                       cat.type === 'expense'
                         ? 'bg-flare-100 text-flare-700 dark:bg-flare-900/30 dark:text-flare-300'
                         : 'bg-pine-100 text-pine-700 dark:bg-pine-900/30 dark:text-pine-300'
@@ -1002,7 +1017,7 @@ export const SettingsView: React.FC = () => {
                         setCategoryModalEditTarget(cat);
                         setIsCategoryModalOpen(true);
                       }}
-                      className="p-1 rounded-lg text-ink/40 hover:text-pine-600 hover:bg-moss transition-all cursor-pointer"
+                      className="p-1 rounded-lg text-muted hover:text-pine-600 hover:bg-moss transition-all cursor-pointer"
                       title="Customize Icon & Color"
                     >
                       <Palette className="w-3.5 h-3.5" />
@@ -1014,7 +1029,7 @@ export const SettingsView: React.FC = () => {
                         setCatEditName(cat.name);
                         setCatEditIsEssential(Boolean(cat.isEssential));
                       }}
-                      className="p-1 rounded-lg text-ink/40 hover:text-ink hover:bg-moss transition-all cursor-pointer"
+                      className="p-1 rounded-lg text-muted hover:text-ink hover:bg-moss transition-all cursor-pointer"
                       title="Rename Category"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
@@ -1022,7 +1037,7 @@ export const SettingsView: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => updateCategory({ ...cat, hidden: !cat.hidden })}
-                      className="p-1 rounded-lg text-ink/40 hover:text-ink hover:bg-moss transition-all cursor-pointer"
+                      className="p-1 rounded-lg text-muted hover:text-ink hover:bg-moss transition-all cursor-pointer"
                       title={cat.hidden ? 'Show in dropdowns' : 'Hide from dropdowns'}
                     >
                       {cat.hidden ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -1040,7 +1055,7 @@ export const SettingsView: React.FC = () => {
                           deleteCategory(cat.id);
                         }
                       }}
-                      className="p-1 rounded-lg text-ink/40 hover:text-flare-600 hover:bg-flare-50 dark:hover:bg-flare-900/20 transition-all cursor-pointer"
+                      className="p-1 rounded-lg text-muted hover:text-flare-600 hover:bg-flare-50 dark:hover:bg-flare-900/20 transition-all cursor-pointer"
                       title="Delete category"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -1050,11 +1065,11 @@ export const SettingsView: React.FC = () => {
               )
             ))}
           {categories.filter((c) => !c.parentId && (catFilter === 'all' || c.type === catFilter)).length === 0 && (
-            <p className="text-xs text-ink/40 text-center py-4">No categories found for this filter.</p>
+            <p className="text-sm text-muted text-center py-4">No categories found for this filter.</p>
           )}
         </div>
 
-        <p className="text-[11px] text-ink/40">
+        <p className="text-sm text-muted">
           👁 Hidden categories are invisible in dropdowns but existing transactions keep their category. Deleted categories cascade to subcategories.
         </p>
 
@@ -1084,14 +1099,14 @@ export const SettingsView: React.FC = () => {
           <div className="flex items-center gap-2">
             <Keyboard className="w-4 h-4 text-pine-600" />
             <h3 className="font-display font-bold text-sm text-ink">Keyboard Shortcuts</h3>
-            <span className="text-[11px] text-ink/50 bg-moss px-2 py-0.5 rounded-full font-medium">
+            <span className="text-sm text-muted bg-moss px-2 py-0.5 rounded-full font-medium">
               Customizable Hotkeys
             </span>
           </div>
           <button
             type="button"
             onClick={handleResetAllShortcuts}
-            className="px-2.5 py-1 rounded-lg bg-moss hover:bg-pine-100 dark:hover:bg-pine-950/40 text-pine-700 dark:text-pine-300 border border-line text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-all"
+            className="px-2.5 py-1 rounded-lg bg-moss hover:bg-pine-100 dark:hover:bg-pine-950/40 text-pine-700 dark:text-pine-300 border border-line text-xs font-semibold flex items-center gap-1 cursor-pointer transition-all"
             title="Reset all shortcuts to defaults"
           >
             <RotateCcw className="w-3 h-3" />
@@ -1099,8 +1114,8 @@ export const SettingsView: React.FC = () => {
           </button>
         </div>
 
-        <p className="text-xs text-ink/60 leading-relaxed">
-          Navigate and record entries at lightning speed across KhataGHAR. Click any shortcut badge to rebind it to your preferred key.
+        <p className="text-sm text-muted leading-relaxed">
+          Navigate and record entries at lightning speed across GrowLedger. Click any shortcut badge to rebind it to your preferred key.
         </p>
 
         {recordingActionId && (
@@ -1128,7 +1143,7 @@ export const SettingsView: React.FC = () => {
 
             return (
               <div key={cat} className="space-y-2">
-                <h4 className="text-[11px] font-bold uppercase tracking-wider text-ink/45 px-1">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-muted px-1">
                   {cat === 'Actions' ? '⚡ Quick Actions' : cat === 'Navigation' ? '🧭 View Navigation' : '🛠️ General'}
                 </h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -1148,10 +1163,10 @@ export const SettingsView: React.FC = () => {
                         }`}
                       >
                         <div className="min-w-0 pr-2">
-                          <span className="block text-xs font-bold text-ink truncate">
+                          <span className="block text-sm font-bold text-ink truncate">
                             {s.name}
                           </span>
-                          <span className="block text-[10.5px] text-ink/50 truncate">
+                          <span className="block text-sm text-muted truncate">
                             {s.description}
                           </span>
                         </div>
@@ -1176,7 +1191,7 @@ export const SettingsView: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => handleResetShortcut(s.id)}
-                              className="p-1 rounded-lg text-ink/40 hover:text-pine-600 hover:bg-moss transition-colors cursor-pointer"
+                              className="p-1 rounded-lg text-muted hover:text-pine-600 hover:bg-moss transition-colors cursor-pointer"
                               title="Reset to default key"
                             >
                               <RotateCcw className="w-3 h-3" />
@@ -1202,13 +1217,13 @@ export const SettingsView: React.FC = () => {
         <div className="space-y-6">
           {/* Master Password Re-Encryption */}
           <div className="space-y-3">
-            <h3 className="font-display font-bold text-xs uppercase tracking-wider text-ink/75 px-1 flex items-center gap-2">
+            <h3 className="font-display font-bold text-xs uppercase tracking-wider text-muted px-1 flex items-center gap-2">
               <KeyRound className="w-4 h-4 text-pine-600" />
               <span>Change Master Password (Re-encrypt Vault)</span>
             </h3>
 
             <div className="rounded-2xl border border-line bg-card w-full p-5 sm:p-6 space-y-4 shadow-sm lift">
-              <p className="text-xs text-ink/60 leading-relaxed">
+              <p className="text-sm text-muted leading-relaxed">
                 Changing your password derives a new PBKDF2-SHA256 key and re-encrypts every single record in this vault atomically.
               </p>
 
@@ -1259,7 +1274,7 @@ export const SettingsView: React.FC = () => {
 
           {/* Duress PIN & Decoy Vault */}
           <div className="space-y-3">
-            <h3 className="font-display font-bold text-xs uppercase tracking-wider text-ink/75 px-1 flex items-center gap-2">
+            <h3 className="font-display font-bold text-xs uppercase tracking-wider text-muted px-1 flex items-center gap-2">
               <EyeOff className="w-4 h-4 text-mari-600" />
               <span>Duress PIN & Decoy Vault (Physical Coercion Shield)</span>
             </h3>
@@ -1270,7 +1285,7 @@ export const SettingsView: React.FC = () => {
                   <Shield className="w-3.5 h-3.5" />
                   What is a Duress PIN & Decoy Vault?
                 </span>
-                <p className="text-ink/75 leading-relaxed">
+                <p className="text-muted leading-relaxed">
                   If an attacker, thief, or hostile party forces you to unlock your phone, enter your <b>Decoy PIN</b> instead of your master password.
                   The app opens seamlessly into a harmless, believable decoy ledger without any warning banner.
                 </p>
@@ -1291,10 +1306,10 @@ export const SettingsView: React.FC = () => {
               <form onSubmit={handleSaveDecoy} className="space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-line">
                   <div>
-                    <span className="block text-xs font-bold text-ink">
+                    <span className="block text-sm font-bold text-ink">
                       Enable Decoy Vault Protection
                     </span>
-                    <span className="block text-[11px] text-ink/50">
+                    <span className="block text-sm text-muted">
                       {activeVault?.decoyConfig?.enabled ? 'Active — protected by Decoy PIN' : 'Currently disabled'}
                     </span>
                   </div>
@@ -1319,11 +1334,11 @@ export const SettingsView: React.FC = () => {
                           className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                             decoyMode === 'mirror_scaled'
                               ? 'border-pine-500 bg-pine-50/80 dark:bg-pine-950/60 text-ink ring-2 ring-pine-500 ring-offset-1 ring-offset-card shadow-sm scale-[1.01]'
-                              : 'border-line bg-moss/50 text-ink/65 hover:text-ink'
+                              : 'border-line bg-moss/50 text-muted hover:text-ink'
                           }`}
                         >
                           <span className="block text-xs font-bold">1. Mirror Camouflage (Recommended)</span>
-                          <span className="block text-[11px] text-ink/60 mt-0.5">
+                          <span className="block text-sm text-muted mt-0.5">
                             Shows your real merchants and dates, but scaled down to small pocket balances (₹1k–₹4k). Completely strips properties, gold, and documents!
                           </span>
                         </button>
@@ -1334,11 +1349,11 @@ export const SettingsView: React.FC = () => {
                           className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                             decoyMode === 'full_dummy'
                               ? 'border-pine-500 bg-pine-50/80 dark:bg-pine-950/60 text-ink ring-2 ring-pine-500 ring-offset-1 ring-offset-card shadow-sm scale-[1.01]'
-                              : 'border-line bg-moss/50 text-ink/65 hover:text-ink'
+                              : 'border-line bg-moss/50 text-muted hover:text-ink'
                           }`}
                         >
                           <span className="block text-xs font-bold">2. Full Innocent Dummy</span>
-                          <span className="block text-[11px] text-ink/60 mt-0.5">
+                          <span className="block text-sm text-muted mt-0.5">
                             Loads an independent preset ledger with harmless mundane expenses (milk, vegetables, chai) and tiny pocket cash.
                           </span>
                         </button>
@@ -1387,7 +1402,7 @@ export const SettingsView: React.FC = () => {
                 <h4 className="font-display font-bold text-sm text-ink">
                   Delete This Vault Irreversibly
                 </h4>
-                <p className="text-xs text-ink/50 mt-0.5">
+                <p className="text-sm text-muted mt-0.5">
                   Permanently wipes every encrypted record in "{activeVault?.name}" from this device's storage.
                 </p>
               </div>
@@ -1419,7 +1434,7 @@ export const SettingsView: React.FC = () => {
 
             <div className="rounded-2xl border border-line bg-card w-full p-5 sm:p-6 space-y-4 shadow-sm lift">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-ink/70">Current Ledger Size</span>
+                <span className="text-muted">Current Ledger Size</span>
                 <span className="font-mono font-bold text-ink num">
                   {transactions.length} entries · {accounts.length} accounts · {peopleLedger.length} people records
                 </span>
@@ -1433,7 +1448,7 @@ export const SettingsView: React.FC = () => {
                       <RefreshCw className="w-3.5 h-3.5 text-pine-600" />
                       <span>Reconcile Account Balances</span>
                     </div>
-                    <p className="text-[11px] text-ink/50 leading-relaxed">
+                    <p className="text-sm text-muted leading-relaxed">
                       Recalculates all balances from the complete double-entry transaction ledger and people records, preserving opening balances.
                     </p>
                   </div>
@@ -1464,7 +1479,7 @@ export const SettingsView: React.FC = () => {
                       <Sparkles className="w-3.5 h-3.5 text-pine-600" />
                       <span>Load Realistic Indian Demo Data</span>
                     </div>
-                    <p className="text-[11px] text-ink/50 leading-relaxed">
+                    <p className="text-sm text-muted leading-relaxed">
                       Populates 4 accounts (HDFC, Cash, Paytm, SBI Credit Card), 4 months of transactions, custodial funds, budgets & goals.
                     </p>
                   </div>
@@ -1491,17 +1506,10 @@ export const SettingsView: React.FC = () => {
         </div>
       )}
 
-      {/* TAB 4: Backups & Migration */}
+      {/* TAB 4: Backups & Restore */}
       {activeTab === 'backups' && (
         <div className="space-y-6">
           <UniversalBackupCard />
-        </div>
-      )}
-
-      {/* TAB 5: P2P Device Sync */}
-      {activeTab === "sync" && (
-        <div className="space-y-6">
-          <P2PSyncCard />
         </div>
       )}
 

@@ -103,7 +103,7 @@ export const FamilyOverviewView: React.FC = () => {
               Vault Hub & Multi-Enclave Manager
             </h1>
           </div>
-          <p className="text-xs text-ink/50 mt-1">
+          <p className="text-sm text-muted mt-1">
             Maintain independent encrypted vaults for personal, family, business, or joint accounts with distinct master passwords
           </p>
         </div>
@@ -134,7 +134,7 @@ export const FamilyOverviewView: React.FC = () => {
           <Sparkles className="w-4 h-4 text-pine-600" />
           <span>Multi-Vault Architecture (Zero-Sync & 100% Cryptographic Segregation)</span>
         </div>
-        <p className="text-[12px] text-ink/65 leading-relaxed">
+        <p className="text-[12px] text-muted leading-relaxed">
           Each vault (e.g. "Personal Finances", "Family Household", "Business Petty Cash") has its own unique master password and AES-256-GCM encryption key. They remain isolated on your device and can be seamlessly switched via the top header or unlocked below.
         </p>
       </div>
@@ -143,7 +143,7 @@ export const FamilyOverviewView: React.FC = () => {
       <div className="rounded-2xl border border-line bg-card p-5 sm:p-6 space-y-4 shadow-sm lift">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/45 block">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted block">
               Active Vault Net Worth ({activeVault?.name})
             </span>
             <div className="font-display font-extrabold text-3xl sm:text-4xl num text-ink mt-1 tracking-tight">
@@ -164,7 +164,7 @@ export const FamilyOverviewView: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-line text-xs">
           <div className="p-3.5 rounded-xl bg-moss/70 border border-line">
-            <span className="text-ink/45 text-[10px] font-bold uppercase tracking-wider block">
+            <span className="text-muted text-xs font-bold uppercase tracking-wider block">
               Liquid Accounts
             </span>
             <span className="font-display font-extrabold text-lg num text-pine-700 dark:text-pine-400 block mt-0.5">
@@ -178,7 +178,7 @@ export const FamilyOverviewView: React.FC = () => {
           </div>
 
           <div className="p-3.5 rounded-xl bg-moss/70 border border-line">
-            <span className="text-ink/45 text-[10px] font-bold uppercase tracking-wider block">
+            <span className="text-muted text-xs font-bold uppercase tracking-wider block">
               Real Estate & Assets
             </span>
             <span className="font-display font-extrabold text-lg num text-ink block mt-0.5">
@@ -192,7 +192,7 @@ export const FamilyOverviewView: React.FC = () => {
           </div>
 
           <div className="p-3.5 rounded-xl bg-moss/70 border border-line">
-            <span className="text-ink/45 text-[10px] font-bold uppercase tracking-wider block">
+            <span className="text-muted text-xs font-bold uppercase tracking-wider block">
               Debt & Loans
             </span>
             <span className="font-display font-extrabold text-lg num text-flare-600 block mt-0.5">
@@ -210,12 +210,12 @@ export const FamilyOverviewView: React.FC = () => {
       {/* Vault List & Settings */}
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
-          <h3 className="font-display font-bold text-xs uppercase tracking-wider text-ink/75">
+          <h3 className="font-display font-bold text-xs uppercase tracking-wider text-muted">
             Managed Vaults ({allVaults.length})
           </h3>
           <button
             onClick={() => setIsCreateVaultOpen(true)}
-            className="text-[11.5px] font-semibold text-pine-700 hover:underline flex items-center gap-1 cursor-pointer"
+            className="text-xs font-semibold text-pine-700 hover:underline flex items-center gap-1 cursor-pointer"
           >
             + add another vault
           </button>
@@ -240,7 +240,7 @@ export const FamilyOverviewView: React.FC = () => {
                         {vault.isMerged && <Badge tone="sky">Merged Enclave</Badge>}
                         {isActive && <Badge tone="pine">Active</Badge>}
                       </div>
-                      <span className="text-[11px] text-ink/45 block mt-1">
+                      <span className="text-xs text-muted block mt-1">
                         Currency: {vault.currency} • Format: {vault.numberFormat}
                       </span>
                     </div>
@@ -253,11 +253,11 @@ export const FamilyOverviewView: React.FC = () => {
                           setRenameVaultName(vault.name);
                         }}
                         title={`Rename "${vault.name}"`}
-                        className="w-7 h-7 rounded-lg bg-moss hover:bg-moss/80 border border-line grid place-items-center text-ink/50 hover:text-ink cursor-pointer transition-all"
+                        className="w-7 h-7 rounded-lg bg-moss hover:bg-moss/80 border border-line grid place-items-center text-muted hover:text-ink cursor-pointer transition-all"
                       >
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
-                      <div className="w-8 h-8 rounded-xl bg-moss border border-line grid place-items-center text-ink/40 shrink-0">
+                      <div className="w-8 h-8 rounded-xl bg-moss border border-line grid place-items-center text-muted shrink-0">
                         <Lock className="w-3.5 h-3.5" />
                       </div>
                     </div>
@@ -283,7 +283,7 @@ export const FamilyOverviewView: React.FC = () => {
                           setSwitchPassword('');
                           setSwitchError('');
                         }}
-                        className="px-2.5 py-1 rounded-lg bg-pine-50 hover:bg-pine-100 dark:bg-pine-950/40 dark:hover:bg-pine-900/50 text-pine-700 dark:text-pine-300 font-bold text-[11px] border border-pine-200/60 dark:border-pine-800/40 flex items-center gap-1 cursor-pointer transition-colors"
+                        className="px-2.5 py-1 rounded-lg bg-pine-50 hover:bg-pine-100 dark:bg-pine-950/40 dark:hover:bg-pine-900/50 text-pine-700 dark:text-pine-300 font-bold text-xs border border-pine-200/60 dark:border-pine-800/40 flex items-center gap-1 cursor-pointer transition-colors"
                       >
                         <Lock className="w-3 h-3" />
                         <span>Unlock & Switch</span>
@@ -297,7 +297,7 @@ export const FamilyOverviewView: React.FC = () => {
                         e.stopPropagation();
                         setVaultToSync(vault);
                       }}
-                      className="px-2.5 py-1 rounded-lg bg-mari-50 hover:bg-mari-100 dark:bg-mari-950/40 dark:hover:bg-mari-900/50 text-mari-700 dark:text-mari-300 font-bold text-[11px] border border-mari-200/60 dark:border-mari-800/40 flex items-center gap-1 cursor-pointer transition-colors"
+                      className="px-2.5 py-1 rounded-lg bg-mari-50 hover:bg-mari-100 dark:bg-mari-950/40 dark:hover:bg-mari-900/50 text-mari-700 dark:text-mari-300 font-bold text-xs border border-mari-200/60 dark:border-mari-800/40 flex items-center gap-1 cursor-pointer transition-colors"
                       title="Sync & update this merged enclave with latest entries from source vaults"
                     >
                       <RefreshCw className="w-3 h-3" />

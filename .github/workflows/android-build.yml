@@ -71,13 +71,13 @@ jobs:
             TAG_NAME="v1.0.0-beta.1"
           fi
           mkdir -p release-apk
-          cp android/app/build/outputs/apk/release/*-release.apk release-apk/KhataGHAR-Android-${TAG_NAME}.apk 2>/dev/null || cp android/app/build/outputs/apk/release/*.apk release-apk/KhataGHAR-Android-${TAG_NAME}.apk
-          cp release-apk/KhataGHAR-Android-${TAG_NAME}.apk release-apk/KhataGHAR-Android.apk
+          cp android/app/build/outputs/apk/release/*-release.apk release-apk/GrowLedger-Android-${TAG_NAME}.apk 2>/dev/null || cp android/app/build/outputs/apk/release/*.apk release-apk/GrowLedger-Android-${TAG_NAME}.apk
+          cp release-apk/GrowLedger-Android-${TAG_NAME}.apk release-apk/GrowLedger-Android.apk
 
       - name: Upload Android APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: KhataGHAR-Android-Release-APK
+          name: GrowLedger-Android-Release-APK
           path: release-apk/*.apk
           retention-days: 1
 

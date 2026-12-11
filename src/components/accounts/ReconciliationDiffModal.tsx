@@ -159,7 +159,7 @@ export const ReconciliationDiffModal: React.FC<ReconciliationDiffModalProps> = (
                   ? `${discrepancyCount} account(s) have drift between stored and ledger balance`
                   : 'All account balances are currently in sync with the ledger'}
               </p>
-              <p className="text-[11px] text-ink/60">
+              <p className="text-sm text-muted">
                 {discrepancyCount > 0
                   ? `Total cumulative discrepancy: ${formatCurrency(
                       totalAbsoluteDelta,
@@ -175,7 +175,7 @@ export const ReconciliationDiffModal: React.FC<ReconciliationDiffModalProps> = (
           <button
             type="button"
             onClick={toggleSelectAll}
-            className="px-2.5 py-1 rounded-lg border border-line bg-card hover:bg-moss text-ink/70 text-xs font-semibold shrink-0 cursor-pointer transition-all"
+            className="px-2.5 py-1 rounded-lg border border-line bg-card hover:bg-moss text-muted text-xs font-semibold shrink-0 cursor-pointer transition-all"
           >
             {selectedAccountIds.size === previewData.length
               ? 'Deselect All'
@@ -223,7 +223,7 @@ export const ReconciliationDiffModal: React.FC<ReconciliationDiffModalProps> = (
                         {item.account.type}
                       </Badge>
                     </div>
-                    <span className="text-[10.5px] text-ink/45 block font-mono">
+                    <span className="text-xs text-muted block font-mono">
                       Baseline: {formatCurrency(item.initialBalance, baseCurrency, numberFormat, isPrivacyMode)}
                       {item.account.balanceAsOfDate ? ` as of ${item.account.balanceAsOfDate}` : ''}
                     </span>
@@ -233,7 +233,7 @@ export const ReconciliationDiffModal: React.FC<ReconciliationDiffModalProps> = (
                 {/* Right: Balances & Delta */}
                 <div className="flex items-center gap-3 shrink-0 text-right">
                   <div className="space-y-0.5">
-                    <div className="text-[11px] text-ink/50">
+                    <div className="text-xs text-muted">
                       Stored:{' '}
                       <span className="font-mono font-semibold text-ink">
                         {formatCurrency(item.currentBalance, baseCurrency, numberFormat, isPrivacyMode)}
@@ -251,7 +251,7 @@ export const ReconciliationDiffModal: React.FC<ReconciliationDiffModalProps> = (
                   <div className="w-24 text-right">
                     {item.hasDiscrepancy ? (
                       <span
-                        className={`inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-mono font-extrabold border ${
+                        className={`inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-mono font-extrabold border ${
                           item.delta > 0
                             ? 'bg-pine-100 dark:bg-pine-950/60 text-pine-700 dark:text-pine-300 border-pine-300/40'
                             : 'bg-flare-100 dark:bg-flare-950/60 text-flare-700 dark:text-flare-300 border-flare-300/40'
@@ -260,7 +260,7 @@ export const ReconciliationDiffModal: React.FC<ReconciliationDiffModalProps> = (
                         {item.delta > 0 ? `+${item.delta.toFixed(2)}` : item.delta.toFixed(2)}
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink/40">
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-muted">
                         <Check className="w-3 h-3 text-pine-600" />
                         <span>Matched</span>
                       </span>
@@ -273,7 +273,7 @@ export const ReconciliationDiffModal: React.FC<ReconciliationDiffModalProps> = (
         </div>
 
         {/* Note on Ledger Calculation */}
-        <p className="text-[11px] text-ink/50 leading-relaxed px-1">
+        <p className="text-sm text-muted leading-relaxed px-1">
           Reconciliation keeps your fixed opening baseline balance safe and recalculates current balances
           by summing all recorded expenses, deposits, transfers, and settled loans occurring after the opening date.
         </p>

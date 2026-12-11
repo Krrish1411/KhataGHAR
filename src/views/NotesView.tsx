@@ -634,23 +634,23 @@ export const NotesView: React.FC = () => {
       >
         {/* Search Notes Bar */}
         <div className="relative mb-3">
-          <Search className="w-4 h-4 text-ink/40 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             placeholder="Search notes..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 bg-moss/70 dark:bg-navy-900/70 rounded-xl border border-line text-xs font-medium text-ink placeholder:text-ink/40 outline-none focus:border-pine-600/60 transition-colors"
+            className="w-full pl-9 pr-3 py-2 bg-moss/70 dark:bg-navy-900/70 rounded-xl border border-line text-xs font-medium text-ink placeholder:text-muted outline-none focus:border-pine-600/60 transition-colors"
           />
         </div>
 
         {/* Header Label: FOLDERS & NOTES */}
-        <div className="flex items-center justify-between px-1.5 pb-2 text-[10px] font-bold text-ink/45 uppercase tracking-wider">
+        <div className="flex items-center justify-between px-1.5 pb-2 text-xs font-bold text-muted uppercase tracking-wider">
           <span>Folders & Notes</span>
           <div className="flex items-center gap-1">
             <button
               onClick={() => setIsNewFolderOpen(true)}
-              className="p-1 rounded-md text-ink/40 hover:text-pine-600 hover:bg-moss transition-colors cursor-pointer"
+              className="p-1 rounded-md text-muted hover:text-pine-600 hover:bg-moss transition-colors cursor-pointer"
               title="New Folder"
             >
               <FolderPlus className="w-3.5 h-3.5" />
@@ -672,14 +672,14 @@ export const NotesView: React.FC = () => {
             className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
               selectedFolderId === 'all'
                 ? 'bg-pine-50/90 dark:bg-pine-950/60 text-pine-900 dark:text-pine-200 font-bold border border-pine-200/80 dark:border-pine-800/60 shadow-2xs'
-                : 'text-ink/75 hover:bg-moss hover:text-ink border border-transparent'
+                : 'text-muted hover:bg-moss hover:text-ink border border-transparent'
             }`}
           >
             <div className="flex items-center gap-2 truncate">
               <span className="text-sm">📁</span>
               <span className="truncate">All notes</span>
             </div>
-            <span className="text-[11px] font-mono text-ink/40 tabular-nums">
+            <span className="text-xs font-mono text-muted tabular-nums">
               {notes.length}
             </span>
           </button>
@@ -701,18 +701,18 @@ export const NotesView: React.FC = () => {
                   className={`group flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                     isSelected && selectedFolderId !== 'all'
                       ? 'bg-pine-50/90 dark:bg-pine-950/60 text-pine-900 dark:text-pine-200 font-bold border border-pine-200/80 dark:border-pine-800/60 shadow-2xs'
-                      : 'text-ink/75 hover:bg-moss hover:text-ink border border-transparent'
+                      : 'text-muted hover:bg-moss hover:text-ink border border-transparent'
                   }`}
                 >
                   <div className="flex items-center gap-1.5 truncate">
                     <button
                       type="button"
                       onClick={(e) => toggleFolderExpand(f.id, e)}
-                      className="p-0.5 rounded text-ink/40 hover:text-ink cursor-pointer"
+                      className="p-0.5 rounded text-muted hover:text-ink cursor-pointer"
                     >
                       <ChevronRight
                         className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                          isExpanded ? 'rotate-90 text-ink/70' : ''
+                          isExpanded ? 'rotate-90 text-muted' : ''
                         }`}
                       />
                     </button>
@@ -721,7 +721,7 @@ export const NotesView: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[11px] font-mono text-ink/40 tabular-nums">
+                    <span className="text-xs font-mono text-muted tabular-nums">
                       {folderNotes.length}
                     </span>
                     {!f.isDefault && (
@@ -756,14 +756,14 @@ export const NotesView: React.FC = () => {
                           className={`flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
                             isNoteActive
                               ? 'bg-pine-50/90 dark:bg-pine-950/70 border border-pine-200 dark:border-pine-800/80 text-pine-950 dark:text-pine-100 font-bold shadow-2xs'
-                              : 'text-ink/70 hover:bg-moss hover:text-ink border border-transparent'
+                              : 'text-muted hover:bg-moss hover:text-ink border border-transparent'
                           }`}
                         >
                           <div className="flex items-center gap-1.5 min-w-0 pr-1 truncate">
                             <FileText className="w-3.5 h-3.5 shrink-0 opacity-50" />
                             <span className="truncate">{note.title || 'Untitled Note'}</span>
                           </div>
-                          <span className="text-[10px] font-mono text-ink/40 shrink-0 tabular-nums">
+                          <span className="text-xs font-mono text-muted shrink-0 tabular-nums">
                             {formatCompactDate(note.updatedAt)}
                           </span>
                         </div>
@@ -777,7 +777,7 @@ export const NotesView: React.FC = () => {
 
           {/* If All Notes is selected and no notes found */}
           {filteredNotes.length === 0 && (
-            <div className="p-4 text-center text-xs text-ink/40">
+            <div className="p-4 text-center text-xs text-muted">
               No notes found
             </div>
           )}
@@ -812,11 +812,11 @@ export const NotesView: React.FC = () => {
               {selectedFolderId === 'all' ? 'All Notes' : currentFolder?.name || 'Notes'}
             </span>
 
-            <span className="text-[10px] sm:text-[11px] font-semibold text-ink/60 bg-moss/80 dark:bg-navy-900 px-1.5 sm:px-2 py-0.5 rounded-full font-mono border border-line/50 shrink-0">
+            <span className="text-xs sm:text-xs font-semibold text-muted bg-moss/80 dark:bg-navy-900 px-1.5 sm:px-2 py-0.5 rounded-full font-mono border border-line/50 shrink-0">
               {selectedFolderId === 'all' ? notes.length : notes.filter((n) => n.folderId === folderId).length}
             </span>
 
-            <span className="hidden sm:flex items-center gap-1 text-[11px] font-mono text-ink/45 ml-1 shrink-0">
+            <span className="hidden sm:flex items-center gap-1 text-xs font-mono text-muted ml-1 shrink-0">
               <Lock className="w-3 h-3 text-pine-600 dark:text-pine-400" />
               <span>{isSaved ? 'Saved' : 'Saving…'}</span>
             </span>
@@ -832,7 +832,7 @@ export const NotesView: React.FC = () => {
                 className={`px-2.5 sm:px-3 py-1 rounded-md text-xs font-bold transition-all cursor-pointer ${
                   mode === 'write'
                     ? 'bg-pine-700 dark:bg-pine-600 text-white shadow-2xs'
-                    : 'text-ink/60 hover:text-ink'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 Write
@@ -843,7 +843,7 @@ export const NotesView: React.FC = () => {
                 className={`px-2.5 sm:px-3 py-1 rounded-md text-xs font-bold transition-all cursor-pointer ${
                   mode === 'preview'
                     ? 'bg-pine-700 dark:bg-pine-600 text-white shadow-2xs'
-                    : 'text-ink/60 hover:text-ink'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 Preview
@@ -860,7 +860,7 @@ export const NotesView: React.FC = () => {
               className={`p-1.5 rounded-lg border cursor-pointer transition-colors ${
                 isPinned
                   ? 'border-amber-400 bg-amber-50 text-amber-600 dark:bg-amber-950/60'
-                  : 'border-line text-ink/40 hover:text-ink hover:bg-moss'
+                  : 'border-line text-muted hover:text-ink hover:bg-moss'
               }`}
               title={isPinned ? 'Unpin note' : 'Pin note to top'}
             >
@@ -870,7 +870,7 @@ export const NotesView: React.FC = () => {
             {/* Fullscreen Action (Desktop only) */}
             <button
               onClick={() => setIsFullscreen(!isFullscreen)}
-              className="hidden sm:inline-flex p-1.5 rounded-lg border border-line text-ink/40 hover:text-ink hover:bg-moss cursor-pointer transition-colors"
+              className="hidden sm:inline-flex p-1.5 rounded-lg border border-line text-muted hover:text-ink hover:bg-moss cursor-pointer transition-colors"
               title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
             >
               {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -879,7 +879,7 @@ export const NotesView: React.FC = () => {
             {/* Delete Note */}
             <button
               onClick={handleDeleteCurrentNote}
-              className="p-1.5 rounded-lg border border-line text-ink/40 hover:text-flare-600 hover:bg-moss cursor-pointer transition-colors"
+              className="p-1.5 rounded-lg border border-line text-muted hover:text-flare-600 hover:bg-moss cursor-pointer transition-colors"
               title="Delete Note"
             >
               <Trash2 className="w-3.5 h-3.5" />
@@ -953,12 +953,12 @@ export const NotesView: React.FC = () => {
                 >
                   <IconRenderer name={currentFolder.icon || 'Folder'} className="w-3.5 h-3.5 text-pine-600 dark:text-pine-400 shrink-0" />
                   <span className="truncate">{currentFolder.name}</span>
-                  <ChevronDown className="w-3 h-3 text-ink/40 shrink-0 ml-0.5" />
+                  <ChevronDown className="w-3 h-3 text-muted shrink-0 ml-0.5" />
                 </button>
 
                 {isFolderMenuOpen && (
                   <div className="absolute left-0 top-full mt-1.5 w-56 rounded-2xl bg-card border border-line shadow-card py-1.5 z-50 animate-in fade-in zoom-in-95 duration-100">
-                    <div className="px-3 py-1 text-[10px] font-bold text-ink/40 uppercase tracking-wider">
+                    <div className="px-3 py-1 text-xs font-bold text-muted uppercase tracking-wider">
                       Assign Folder
                     </div>
                     <div className="max-h-56 overflow-y-auto py-0.5 space-y-0.5 custom-scrollbar">
@@ -1008,13 +1008,13 @@ export const NotesView: React.FC = () => {
               </div>
 
               {/* Timestamp Pill */}
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-moss/80 dark:bg-navy-900/60 text-xs font-medium text-ink/65 border border-line/50">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-moss/80 dark:bg-navy-900/60 text-xs font-medium text-muted border border-line/50">
                 <span className="text-xs">📅</span>
                 <span>{formattedDate}</span>
               </div>
 
               {/* Words & Reading Time Pill */}
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-moss/80 dark:bg-navy-900/60 text-xs font-medium text-ink/65 border border-line/50">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-moss/80 dark:bg-navy-900/60 text-xs font-medium text-muted border border-line/50">
                 <span className="text-xs">📖</span>
                 <span>{stats.words} words • {stats.readTime}m read</span>
               </div>
@@ -1030,7 +1030,7 @@ export const NotesView: React.FC = () => {
             <div className="flex-1 min-h-[350px] flex flex-col">
               {mode === 'preview' ? (
                 <div className="w-full max-w-full overflow-x-hidden break-words text-sm text-ink leading-relaxed font-sans p-1">
-                  {content ? renderMarkdown(content) : <span className="italic text-ink/40">No content to preview</span>}
+                  {content ? renderMarkdown(content) : <span className="italic text-muted">No content to preview</span>}
                 </div>
               ) : (
                 <textarea
@@ -1049,7 +1049,7 @@ export const NotesView: React.FC = () => {
             {/* Attached media / documents section */}
             {attachments.length > 0 && (
               <div className="pt-3 border-t border-line space-y-2">
-                <div className="text-xs font-bold text-ink/70">
+                <div className="text-xs font-bold text-muted">
                   Attachments ({attachments.length})
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
@@ -1077,11 +1077,11 @@ export const NotesView: React.FC = () => {
                             <Mic className="w-4 h-4" />
                           </div>
                         ) : (
-                          <FileText className="w-5 h-5 text-ink/50 shrink-0" />
+                          <FileText className="w-5 h-5 text-muted shrink-0" />
                         )}
                         <div className="min-w-0">
-                          <div className="font-bold text-[11px] text-ink truncate">{att.name}</div>
-                          <div className="text-[9.5px] text-ink/40 font-mono">
+                          <div className="font-bold text-xs text-ink truncate">{att.name}</div>
+                          <div className="text-xs text-muted font-mono">
                             {(att.size / 1024).toFixed(0)} KB
                           </div>
                         </div>
@@ -1090,14 +1090,14 @@ export const NotesView: React.FC = () => {
                         <a
                           href={att.dataUrl}
                           download={att.name}
-                          className="p-1 rounded hover:bg-card text-ink/40 hover:text-ink cursor-pointer"
+                          className="p-1 rounded hover:bg-card text-muted hover:text-ink cursor-pointer"
                           title="Download"
                         >
                           <Download className="w-3 h-3" />
                         </a>
                         <button
                           onClick={() => setAttachmentToDelete(att)}
-                          className="p-1 rounded hover:bg-card text-ink/40 hover:text-flare-600 cursor-pointer"
+                          className="p-1 rounded hover:bg-card text-muted hover:text-flare-600 cursor-pointer"
                           title="Remove attachment"
                         >
                           <Trash2 className="w-3 h-3" />
@@ -1113,7 +1113,7 @@ export const NotesView: React.FC = () => {
           <div className="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-3">
             <div className="text-4xl select-none">📝</div>
             <div className="text-sm font-bold text-ink">No note selected</div>
-            <p className="text-xs text-ink/50 max-w-xs">
+            <p className="text-sm text-muted max-w-xs">
               Select a note from the left navigator or create a new encrypted note to begin writing.
             </p>
             <Button onClick={handleCreateNewNote} variant="primary" size="sm">
@@ -1126,13 +1126,13 @@ export const NotesView: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* BOTTOM TOOLBAR / FORMATTING STRIP (Exact Screenshot) */}
         {/* ---------------------------------------------------- */}
-        <div className="border-t border-line/70 px-4 py-2 bg-card/90 backdrop-blur-xs flex items-center justify-between gap-1 sm:gap-2 overflow-x-auto shrink-0 text-xs text-ink/75">
+        <div className="border-t border-line/70 px-4 py-2 bg-card/90 backdrop-blur-xs flex items-center justify-between gap-1 sm:gap-2 overflow-x-auto shrink-0 text-xs text-muted">
           {/* Text Styling & List Actions */}
           <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => applyFormatting('h1')}
-              className="px-2 py-1 rounded-lg hover:bg-moss font-bold text-[11px] cursor-pointer"
+              className="px-2 py-1 rounded-lg hover:bg-moss font-bold text-xs cursor-pointer"
               title="Heading 1"
             >
               H1
@@ -1140,7 +1140,7 @@ export const NotesView: React.FC = () => {
             <button
               type="button"
               onClick={() => applyFormatting('h2')}
-              className="px-2 py-1 rounded-lg hover:bg-moss font-bold text-[11px] cursor-pointer"
+              className="px-2 py-1 rounded-lg hover:bg-moss font-bold text-xs cursor-pointer"
               title="Heading 2"
             >
               H2
@@ -1183,7 +1183,7 @@ export const NotesView: React.FC = () => {
             <button
               type="button"
               onClick={() => applyFormatting('code')}
-              className="p-1.5 rounded-lg hover:bg-moss cursor-pointer font-mono text-[11px]"
+              className="p-1.5 rounded-lg hover:bg-moss cursor-pointer font-mono text-xs"
               title="Inline Code (`code`)"
             >
               <Code className="w-3.5 h-3.5" />
@@ -1347,7 +1347,7 @@ export const NotesView: React.FC = () => {
             />
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-ink/70">Folder Icon</label>
+              <label className="text-xs font-bold text-muted">Folder Icon</label>
               <div className="flex items-center gap-1.5 flex-wrap p-2 bg-moss/70 dark:bg-navy-900/60 rounded-xl border border-line">
                 {['📁', '💼', '🏡', '🛡️', '📊', '📜', '🏷️', '🔐', '🏦', '💎', '📅', '📝'].map((ic) => (
                   <button
@@ -1356,8 +1356,8 @@ export const NotesView: React.FC = () => {
                     onClick={() => setNewFolderIcon(ic)}
                     className={`w-8 h-8 rounded-lg text-base grid place-items-center cursor-pointer transition-all ${
                       newFolderIcon === ic
-                        ? 'bg-white dark:bg-navy-700 shadow-xs ring-2 ring-pine-500 scale-110'
-                        : 'hover:bg-white/60'
+                        ? 'bg-card2 shadow-xs ring-2 ring-pine scale-110'
+                        : 'hover:bg-card2/70'
                     }`}
                   >
                     {ic}
@@ -1415,7 +1415,7 @@ export const NotesView: React.FC = () => {
               )}
             </div>
             <div className="flex justify-between items-center text-xs">
-              <span className="text-ink/60 font-mono">{(viewingAttachment.size / 1024).toFixed(0)} KB</span>
+              <span className="text-muted font-mono">{(viewingAttachment.size / 1024).toFixed(0)} KB</span>
               <a
                 href={viewingAttachment.dataUrl}
                 download={viewingAttachment.name}
@@ -1446,7 +1446,7 @@ export const NotesView: React.FC = () => {
                 <div className="font-bold text-xs text-ink truncate">
                   {activeNote.title || 'Untitled Note'}
                 </div>
-                <div className="text-[11px] text-ink/50 font-mono truncate">
+                <div className="text-xs text-muted font-mono truncate">
                   {currentFolder.name} • {stats.words} words
                 </div>
               </div>
@@ -1471,7 +1471,7 @@ export const NotesView: React.FC = () => {
                 <IconRenderer name={folderToDelete.icon || 'Folder'} className="w-4 h-4 text-pine-600 dark:text-pine-400 shrink-0" />
                 <span className="font-bold text-xs text-ink truncate">{folderToDelete.name}</span>
               </div>
-              <span className="text-[11px] font-mono text-ink/50 tabular-nums shrink-0">
+              <span className="text-xs font-mono text-muted tabular-nums shrink-0">
                 {notes.filter((n) => n.folderId === folderToDelete.id).length} notes inside
               </span>
             </div>
@@ -1498,11 +1498,11 @@ export const NotesView: React.FC = () => {
                   className="w-8 h-8 rounded-lg object-cover border border-line shrink-0"
                 />
               ) : (
-                <FileText className="w-5 h-5 text-ink/50 shrink-0" />
+                <FileText className="w-5 h-5 text-muted shrink-0" />
               )}
               <div className="min-w-0 flex-1">
                 <div className="font-bold text-xs text-ink truncate">{attachmentToDelete.name}</div>
-                <div className="text-[10px] text-ink/50 font-mono">
+                <div className="text-xs text-muted font-mono">
                   {(attachmentToDelete.size / 1024).toFixed(0)} KB
                 </div>
               </div>

@@ -202,7 +202,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
       key: 'includeLedger',
       title: 'Full Transactions Ledger',
       desc: 'Chronological transaction history with accounts, categories, and narration notes',
-      icon: <List className="w-4 h-4 text-ink/60" />,
+      icon: <List className="w-4 h-4 text-muted" />,
     },
   ];
 
@@ -221,7 +221,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
             <span className="text-base sm:text-lg font-bold text-ink">
               Export PDF Financial Report
             </span>
-            <span className="block text-xs text-ink/50">
+            <span className="block text-xs text-muted">
               Choose high-resolution visual screen capture or structured vector dossier
             </span>
           </div>
@@ -238,7 +238,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
             className={`py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
               exportMode === 'visual'
                 ? 'bg-card text-pine-700 dark:text-pine-300 shadow-xs border border-pine-300 dark:border-pine-800'
-                : 'text-ink/60 hover:text-ink'
+                : 'text-muted hover:text-ink'
             }`}
           >
             <Camera className="w-3.5 h-3.5 text-pine-600" />
@@ -250,7 +250,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
             className={`py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
               exportMode === 'vector'
                 ? 'bg-card text-pine-700 dark:text-pine-300 shadow-xs border border-pine-300 dark:border-pine-800'
-                : 'text-ink/60 hover:text-ink'
+                : 'text-muted hover:text-ink'
             }`}
           >
             <FileText className="w-3.5 h-3.5 text-mari-600" />
@@ -267,12 +267,12 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
                   High-Fidelity Screen Replica Engine (2x Retina)
                 </span>
               </div>
-              <p className="text-xs text-ink/70 leading-relaxed">
+              <p className="text-sm text-muted leading-relaxed">
                 Captures the exact visual layout as seen on your screen—including Tailwind cards, charts, progress meters, and color-coded metrics—divided into clean, seamless A4 pages.
               </p>
 
               <div className="pt-2 border-t border-line space-y-2">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-ink/60 block">
+                <label className="text-xs font-bold uppercase tracking-wider text-muted block">
                   Select Print Theme
                 </label>
                 <div className="grid grid-cols-2 gap-2.5">
@@ -287,7 +287,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
                     <Printer className="w-4 h-4 text-pine-600 shrink-0 mt-0.5" />
                     <div>
                       <span className="text-xs font-bold text-ink block">Clean White Paper</span>
-                      <span className="text-[11px] text-ink/50 leading-tight block">
+                      <span className="text-xs text-muted leading-tight block">
                         Crisp white background with dark ink, ideal for printing and formal sharing.
                       </span>
                     </div>
@@ -304,7 +304,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
                     <Palette className="w-4 h-4 text-mari-600 shrink-0 mt-0.5" />
                     <div>
                       <span className="text-xs font-bold text-ink block">Current Theme</span>
-                      <span className="text-[11px] text-ink/50 leading-tight block">
+                      <span className="text-xs text-muted leading-tight block">
                         Matches your current on-screen dark or light mode palette.
                       </span>
                     </div>
@@ -317,7 +317,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
           <div className="space-y-4">
             {/* Quick Bulk Select Bar */}
             <div className="flex items-center justify-between pb-2 border-b border-line text-xs">
-              <span className="font-semibold text-ink/70">
+              <span className="font-semibold text-muted">
                 {selectedCount} of {sectionsList.length} sections selected
               </span>
               <div className="flex items-center gap-2">
@@ -332,7 +332,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
                 <button
                   type="button"
                   onClick={clearAll}
-                  className="text-ink/45 hover:text-ink font-semibold cursor-pointer"
+                  className="text-muted hover:text-ink font-semibold cursor-pointer"
                 >
                   Deselect All
                 </button>
@@ -374,7 +374,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
                         <Badge tone={isChecked ? 'pine' : 'gray'}>{sec.badge}</Badge>
                       )}
                     </div>
-                    <p className="text-[11px] text-ink/60 mt-0.5 leading-snug">
+                    <p className="text-sm text-muted mt-0.5 leading-snug">
                       {sec.desc}
                     </p>
                   </div>
@@ -386,7 +386,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
       )}
 
         {/* Security Notice */}
-        <div className="p-3 rounded-xl bg-moss/50 border border-line flex items-center gap-2 text-[11px] text-ink/60">
+        <div className="p-3 rounded-xl bg-moss/50 border border-line flex items-center gap-2 text-xs text-muted">
           <Shield className="w-4 h-4 text-pine-600 shrink-0" />
           <span>
             Generated 100% offline in your browser. No telemetry or financial data leaves your computer.

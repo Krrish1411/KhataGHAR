@@ -6,8 +6,9 @@ import { Button } from '../common/Button';
 import { useVault } from '../../context/VaultContext';
 import { formatDateISO } from '../../utils/dates';
 import type { SavingsGoal, CurrencyCode } from '../../types';
-import { Target } from 'lucide-react';
+import { Target, Paperclip, StickyNote } from 'lucide-react';
 import { AttachmentField, type AttachmentItem } from '../documents/AttachmentField';
+import { StyledDatePicker } from '../common/StyledDatePicker';
 
 interface GoalModalProps {
   isOpen: boolean;
@@ -39,6 +40,8 @@ export const GoalModal: React.FC<GoalModalProps> = ({
   );
   const [currency, setCurrency] = useState<CurrencyCode>(goalToEdit?.currency || activeVault?.currency || 'INR');
   const [notes, setNotes] = useState(goalToEdit?.notes || '');
+  const [showNotes, setShowNotes] = useState(Boolean(goalToEdit?.notes));
+  const [showAttachments, setShowAttachments] = useState(false);
   const [deductFromAvailableToSpend, setDeductFromAvailableToSpend] = useState<boolean>(
     goalToEdit?.deductFromAvailableToSpend ?? true
   );
@@ -170,7 +173,8 @@ export const GoalModal: React.FC<GoalModalProps> = ({
       description="Track milestone savings for vacation, emergency fund, vehicle, or house downpayment"
       maxWidth="sm"
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="flex flex-col max-h-[80vh]">
+        <div className="flex-1 min-h-0 overflow-y-auto pr-1 space-y-4 no-scrollbar">
         {error && (
           <div className="p-3 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs rounded-xl">
             {error}
@@ -209,13 +213,11 @@ export const GoalModal: React.FC<GoalModalProps> = ({
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <Input
-            type="date"
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <StyledDatePicker
             label="Target Completion Date"
             value={targetDate}
-            onChange={(e) => setTargetDate(e.target.value)}
-            required
+            onChange={setTargetDate}
           />
 
           <Select
@@ -231,12 +233,44 @@ export const GoalModal: React.FC<GoalModalProps> = ({
           />
         </div>
 
-        <Input
-          label="Notes / Strategy"
-          placeholder="e.g. Save 15,000 every month in recurring deposit"
-          value={notes}
-          onChange={(e) => setNotes(e.target.value)}
-        />
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <button
+            type="button"
+            onClick={() => setShowNotes((v) => !v)}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+              showNotes || notes
+                ? 'border-pine/50 bg-pine-soft text-pine-text'
+                : 'border-line bg-card2 text-muted hover:text-ink'
+            }`}
+          >
+            <StickyNote className="w-3.5 h-3.5" />
+            <span>{showNotes ? 'Hide Strategy Notes' : '+ Add Strategy Notes'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowAttachments((v) => !v)}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+              showAttachments || attachments.length > 0
+                ? 'border-pine/50 bg-pine-soft text-pine-text'
+                : 'border-line bg-card2 text-muted hover:text-ink'
+            }`}
+          >
+            <Paperclip className="w-3.5 h-3.5" />
+            <span>{attachments.length > 0 ? `Documents (${attachments.length})` : '+ Attach Brochure / Quote'}</span>
+          </button>
+        </div>
+
+        {(showNotes || notes) && (
+          <div className="anim-pop">
+            <Input
+              label="Notes / Strategy"
+              placeholder="e.g. Save 15,000 every month in recurring deposit"
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+            />
+          </div>
+        )}
 
         <div className="p-3.5 rounded-2xl bg-moss/70 border border-line space-y-1.5">
           <label className="flex items-start gap-2.5 cursor-pointer">
@@ -250,22 +284,27 @@ export const GoalModal: React.FC<GoalModalProps> = ({
               <span className="text-xs font-bold text-ink block">
                 Deduct Current Savings from Available to Spend (Hero Green Box)
               </span>
-              <p className="text-[11px] text-ink/50 leading-relaxed mt-0.5">
+              <p className="text-sm text-muted leading-relaxed mt-0.5">
                 When checked, the amount currently saved in this goal is reserved from your liquid cash so you don't accidentally spend money already set aside for this goal.
               </p>
             </div>
           </label>
         </div>
 
-        <AttachmentField
-          label="Goal Brochures, Quotations & Documents"
-          attachments={attachments}
-          onChange={setAttachments}
-          entityType="goal"
-          defaultFolderId="unfiled"
-        />
+        {(showAttachments || attachments.length > 0) && (
+          <div className="anim-pop">
+            <AttachmentField
+              label="Goal Brochures, Quotations & Documents"
+              attachments={attachments}
+              onChange={setAttachments}
+              entityType="goal"
+              defaultFolderId="unfiled"
+            />
+          </div>
+        )}
+        </div>
 
-        <div className="flex items-center justify-end gap-2 pt-2">
+        <div className="shrink-0 flex items-center justify-end gap-2 pt-3 mt-3 border-t border-line bg-card">
           <Button type="button" variant="ghost" onClick={onClose}>
             Cancel
           </Button>

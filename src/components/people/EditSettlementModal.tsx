@@ -115,14 +115,14 @@ export const EditSettlementModal: React.FC<EditSettlementModalProps> = ({
                 {entry.type === 'lent' ? 'Lent' : entry.type === 'borrowed' ? 'Borrowed' : 'Holding'}
               </Badge>
             </div>
-            <span className="text-slate-500 dark:text-slate-400 block text-[11px]">
+            <span className="text-slate-500 dark:text-slate-400 block text-xs">
               Principal: {formatCurrency(entry.amount, entry.currency, activeVault?.numberFormat)}
             </span>
           </div>
 
           {maxAllowable !== undefined && (
             <div className="text-right">
-              <span className="text-slate-500 dark:text-slate-400 block text-[11px]">Max Settlement Cap</span>
+              <span className="text-slate-500 dark:text-slate-400 block text-xs">Max Settlement Cap</span>
               <span className="font-bold text-slate-900 dark:text-slate-100 font-mono text-xs">
                 {formatCurrency(maxAllowable, entry.currency, activeVault?.numberFormat)}
               </span>

@@ -9,6 +9,7 @@ import type {
   FinancialRatios,
   HealthScoreBreakdown,
 } from '../types';
+import { isOperatingIncomeTx, isOperatingExpenseTx } from '../domain/moneyEngine';
 
 export interface RatioCalculatorParams {
   accounts: Account[];
@@ -70,35 +71,29 @@ export function computeFinancialRatios(params: RatioCalculatorParams): Financial
         if (tx.realizedGain !== undefined) {
           realizedCapitalGains += tx.realizedGain;
         }
-      } else if (!isLoanInflow) {
+      } else if (isOperatingIncomeTx(tx)) {
         // Pure operational income (Salary, Business, Freelance, Dividends, etc.)
         operatingIncome += tx.amount;
       }
     } else if (tx.type === 'expense') {
       if (isInvestment) {
         investedCapital += tx.amount;
-      } else if (!isDebtPaydown) {
+      } else if (isOperatingExpenseTx(tx, categoryMap)) {
         // Pure operational expense
         const cat = tx.categoryId ? categoryMap.get(tx.categoryId) : undefined;
-        const isCatInvestment = cat && (cat.name.toLowerCase().includes('invest') || cat.name.toLowerCase().includes('sip'));
+        operatingExpense += tx.amount;
+        if (tx.isRecurring) {
+          recurringExpense += tx.amount;
+        }
 
-        if (isCatInvestment) {
-          investedCapital += tx.amount;
-        } else {
-          operatingExpense += tx.amount;
-          if (tx.isRecurring) {
-            recurringExpense += tx.amount;
-          }
-
-          if (cat) {
-            if (cat.isEssential) {
-              essentialExpense += tx.amount;
-            } else {
-              discretionaryExpense += tx.amount;
-            }
+        if (cat) {
+          if (cat.isEssential) {
+            essentialExpense += tx.amount;
           } else {
             discretionaryExpense += tx.amount;
           }
+        } else {
+          discretionaryExpense += tx.amount;
         }
       }
     }

@@ -254,11 +254,11 @@ export const InteractiveWealthChart: React.FC<InteractiveWealthChartProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-line">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[10.5px] font-bold uppercase tracking-wider text-ink/45">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted">
               {hoveredPoint ? formatReadableDate(hoveredPoint.date) : `${timeframe} Position Trajectory`}
             </span>
             {hoveredPoint && (
-              <span className="text-[10px] bg-pine-50 dark:bg-pine-950/40 text-pine-700 dark:text-pine-300 border border-pine-200/60 px-1.5 py-0.5 rounded-md font-semibold">
+              <span className="text-xs bg-pine-50 dark:bg-pine-950/40 text-pine-700 dark:text-pine-300 border border-pine-200/60 px-1.5 py-0.5 rounded-md font-semibold">
                 Scrubbing
               </span>
             )}
@@ -304,7 +304,7 @@ export const InteractiveWealthChart: React.FC<InteractiveWealthChartProps> = ({
               className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                 timeframe === tf
                   ? 'bg-card text-ink font-bold shadow-xs border border-line'
-                  : 'text-ink/60 hover:text-ink'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               {tf}
@@ -410,7 +410,7 @@ export const InteractiveWealthChart: React.FC<InteractiveWealthChartProps> = ({
                   x={pt.x}
                   y={height - 8}
                   textAnchor={idx === 0 ? 'start' : idx === coords.length - 1 ? 'end' : 'middle'}
-                  className="fill-slate-400 dark:fill-slate-500 text-[11px] font-mono select-none"
+                  className="fill-slate-400 dark:fill-slate-500 text-xs font-mono select-none"
                 >
                   {pt.data.label}
                 </text>

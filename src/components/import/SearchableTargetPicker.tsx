@@ -357,12 +357,12 @@ export const SearchableTargetPicker: React.FC<SearchableTargetPickerProps> = ({
           ) : isPeopleType(type) ? (
             <User className="w-3.5 h-3.5 text-mari-600 shrink-0" />
           ) : (
-            <span className="text-ink/40 text-[11px]">•</span>
+            <span className="text-muted text-xs">•</span>
           )}
 
-          <span className="truncate font-medium text-ink text-[11.5px]">
+          <span className="truncate font-medium text-ink text-xs">
             {selectedItem ? selectedItem.label : (
-              <span className="text-ink/40 italic">
+              <span className="text-muted italic">
                 {type === 'transfer'
                   ? 'Select Account…'
                   : type === 'invest'
@@ -378,7 +378,7 @@ export const SearchableTargetPicker: React.FC<SearchableTargetPickerProps> = ({
         </div>
 
         <ChevronDown
-          className={`w-3.5 h-3.5 text-ink/40 group-hover:text-ink shrink-0 ml-1 transition-transform ${
+          className={`w-3.5 h-3.5 text-muted group-hover:text-ink shrink-0 ml-1 transition-transform ${
             isOpen ? 'rotate-180' : ''
           }`}
         />
@@ -393,7 +393,7 @@ export const SearchableTargetPicker: React.FC<SearchableTargetPickerProps> = ({
         >
           {/* Header Search Bar */}
           <div className="p-2 border-b border-line bg-moss/60 flex items-center gap-1.5">
-            <Search className="w-3.5 h-3.5 text-ink/45 shrink-0" />
+            <Search className="w-3.5 h-3.5 text-muted shrink-0" />
             <input
               ref={searchInputRef}
               type="text"
@@ -403,13 +403,13 @@ export const SearchableTargetPicker: React.FC<SearchableTargetPickerProps> = ({
                 setHighlightedIndex(0);
               }}
               placeholder={searchPlaceholder}
-              className="w-full bg-transparent text-xs text-ink placeholder:text-ink/40 focus:outline-none"
+              className="w-full bg-transparent text-xs text-ink placeholder:text-muted focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="p-0.5 rounded text-ink/40 hover:text-ink cursor-pointer"
+                className="p-0.5 rounded text-muted hover:text-ink cursor-pointer"
               >
                 <X className="w-3 h-3" />
               </button>
@@ -417,7 +417,7 @@ export const SearchableTargetPicker: React.FC<SearchableTargetPickerProps> = ({
           </div>
 
           {/* Type Helper Badge */}
-          <div className="px-2.5 py-1 bg-card/60 border-b border-line/60 flex items-center justify-between text-[10px] text-ink/50 font-semibold uppercase tracking-wider">
+          <div className="px-2.5 py-1 bg-card/60 border-b border-line/60 flex items-center justify-between text-xs text-muted font-semibold uppercase tracking-wider">
             <span>
               {type === 'transfer'
                 ? rawFlow === 'inflow'
@@ -437,7 +437,7 @@ export const SearchableTargetPicker: React.FC<SearchableTargetPickerProps> = ({
           {/* Options List */}
           <div ref={listRef} className="max-h-52 overflow-y-auto custom-scrollbar p-1 space-y-0.5">
             {filteredItems.length === 0 ? (
-              <div className="p-3 text-center text-xs text-ink/50">
+              <div className="p-3 text-center text-xs text-muted">
                 {['lent', 'borrowed', 'holding'].includes(type) && searchQuery.trim() ? (
                   <button
                     type="button"
@@ -482,7 +482,7 @@ export const SearchableTargetPicker: React.FC<SearchableTargetPickerProps> = ({
                       <div className="min-w-0 truncate">
                         <span className="truncate block font-medium">{item.label}</span>
                         {item.subLabel && (
-                          <span className="text-[10px] text-ink/45 block truncate">
+                          <span className="text-xs text-muted block truncate">
                             {item.subLabel}
                           </span>
                         )}

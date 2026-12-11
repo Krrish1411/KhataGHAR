@@ -98,7 +98,7 @@ export const BudgetModal: React.FC<BudgetModalProps> = ({
         )}
 
         <div className="space-y-1">
-          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             <span>Category</span>
             <button
               type="button"

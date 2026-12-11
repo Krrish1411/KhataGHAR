@@ -66,7 +66,7 @@ export const UpdateSettingsCard: React.FC = () => {
           <div className="flex items-center gap-2">
             <RefreshCw className="w-4 h-4 text-pine-600" />
             <h3 className="font-display font-bold text-sm text-ink">Updates & Distribution</h3>
-            <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-pine-500/10 text-pine-600 border border-pine-500/20">
+            <span className="text-xs uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-pine-500/10 text-pine-600 border border-pine-500/20">
               {APP_CHANNEL}
             </span>
           </div>
@@ -75,7 +75,7 @@ export const UpdateSettingsCard: React.FC = () => {
             href="https://github.com/Krrish1411/KhataGHAR/releases"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink/60 hover:text-pine-600 transition"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-muted hover:text-pine-600 transition"
           >
             <span>Release History</span>
             <ExternalLink className="w-3 h-3" />
@@ -84,21 +84,21 @@ export const UpdateSettingsCard: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="p-3.5 rounded-xl bg-moss/50 border border-line space-y-1">
-            <span className="text-[11px] font-medium text-ink/50 block">Installed Version</span>
+            <span className="text-sm font-medium text-muted block">Installed Version</span>
             <span className="font-mono font-bold text-sm text-ink block">v{APP_VERSION}</span>
-            <span className="text-[10px] text-ink/60 block">Institutional Sovereign Build</span>
+            <span className="text-sm text-muted block">Institutional Sovereign Build</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-moss/50 border border-line space-y-1">
-            <span className="text-[11px] font-medium text-ink/50 block">Active Distribution</span>
+            <span className="text-sm font-medium text-muted block">Active Distribution</span>
             <span className="font-medium text-xs text-ink block truncate">{getPlatformName(dist)}</span>
-            <span className="text-[10px] text-pine-600 block">Auto-Platform Matching</span>
+            <span className="text-xs text-pine-600 block">Auto-Platform Matching</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-moss/50 border border-line space-y-1">
-            <span className="text-[11px] font-medium text-ink/50 block">Update Channel</span>
+            <span className="text-sm font-medium text-muted block">Update Channel</span>
             <span className="font-bold text-xs text-amber-500 block">Beta & Pre-Release</span>
-            <span className="text-[10px] text-ink/60 block">Daily 24h Background Check</span>
+            <span className="text-sm text-muted block">Daily 24h Background Check</span>
           </div>
         </div>
 
@@ -108,7 +108,7 @@ export const UpdateSettingsCard: React.FC = () => {
             {checkStatus === 'latest' && (
               <div className="flex items-center gap-1.5 text-pine-600 font-medium">
                 <CheckCircle2 className="w-4 h-4" />
-                <span>KhataGHAR is fully up to date (v{APP_VERSION})</span>
+                <span>GrowLedger is fully up to date (v{APP_VERSION})</span>
               </div>
             )}
             {checkStatus === 'available' && latestData && (
@@ -118,13 +118,13 @@ export const UpdateSettingsCard: React.FC = () => {
               </div>
             )}
             {checkStatus === 'offline' && (
-              <div className="flex items-center gap-1.5 text-ink/60">
+              <div className="flex items-center gap-1.5 text-muted">
                 <AlertCircle className="w-4 h-4 text-amber-500 shrink-0" />
                 <span>Could not reach release server. You can download directly from GitHub.</span>
               </div>
             )}
             {checkStatus === 'idle' && (
-              <div className="flex items-center gap-1 text-ink/50 text-[11px]">
+              <div className="flex items-center gap-1 text-muted text-xs">
                 <ShieldCheck className="w-3.5 h-3.5 text-pine-600" />
                 <span>Safe update check: zero personal financial data ever leaves your device.</span>
               </div>

@@ -71,7 +71,7 @@ export const VaultRecoveryModal: React.FC = () => {
           <form onSubmit={handleRecover} className="space-y-4">
             <div className="p-3.5 rounded-xl bg-ground-elevated border border-line text-xs text-ink-muted leading-relaxed space-y-2">
               <p>
-                KhataGHAR detected saved accounts, transactions, and notes in your vault{' '}
+                GrowLedger detected saved accounts, transactions, and notes in your vault{' '}
                 <strong className="text-ink font-semibold">"{activeVault?.name || 'My Vault'}"</strong> from an earlier version.
               </p>
               <p>

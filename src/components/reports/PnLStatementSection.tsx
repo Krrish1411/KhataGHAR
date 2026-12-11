@@ -321,7 +321,7 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
                 ITR Schedules S, CG & OS
               </Badge>
             </div>
-            <p className="text-xs text-ink/50 mt-0.5">
+            <p className="text-sm text-muted mt-0.5">
               Audited economic performance for <b>{vaultName}</b> • Period: <b>{selectedRange.label}</b>
             </p>
           </div>
@@ -340,7 +340,7 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         {/* Gross Operating Revenue */}
         <div className="p-4 rounded-2xl bg-card border border-line shadow-xs min-w-0">
-          <span className="text-[10.5px] text-ink/50 font-bold uppercase tracking-wider block truncate">
+          <span className="text-xs text-muted font-bold uppercase tracking-wider block truncate">
             Operating Revenue (A)
           </span>
           <div className="font-display font-extrabold text-lg sm:text-xl text-pine-600 mt-1 truncate">
@@ -351,12 +351,12 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
               isPrivacyMode={isPrivacyMode}
             />
           </div>
-          <span className="text-[11px] text-ink/45 block mt-0.5 truncate">Salary, Business, Rental</span>
+          <span className="text-xs text-muted block mt-0.5 truncate">Salary, Business, Rental</span>
         </div>
 
         {/* Realized Capital Gains */}
         <div className="p-4 rounded-2xl bg-card border border-line shadow-xs min-w-0">
-          <span className="text-[10.5px] text-ink/50 font-bold uppercase tracking-wider block truncate">
+          <span className="text-xs text-muted font-bold uppercase tracking-wider block truncate">
             Capital Gains (B)
           </span>
           <div
@@ -372,14 +372,14 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
               isPrivacyMode={isPrivacyMode}
             />
           </div>
-          <span className="text-[11px] text-ink/45 block mt-0.5 truncate">
+          <span className="text-xs text-muted block mt-0.5 truncate">
             {pnl.capitalGainsList.length} asset sale(s)
           </span>
         </div>
 
         {/* Operating Expenses */}
         <div className="p-4 rounded-2xl bg-card border border-line shadow-xs min-w-0">
-          <span className="text-[10.5px] text-ink/50 font-bold uppercase tracking-wider block truncate">
+          <span className="text-xs text-muted font-bold uppercase tracking-wider block truncate">
             Operating Outlays (C)
           </span>
           <div className="font-display font-extrabold text-lg sm:text-xl text-flare-600 mt-1 truncate">
@@ -390,14 +390,14 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
               isPrivacyMode={isPrivacyMode}
             />
           </div>
-          <span className="text-[11px] text-ink/45 block mt-0.5 truncate">
+          <span className="text-xs text-muted block mt-0.5 truncate">
             Needs: {formatCompactCurrency(pnl.totalEssentialExpenses, baseCurrency, numberFormat, isPrivacyMode)}
           </span>
         </div>
 
         {/* Operating Profit (EBITDA) */}
         <div className="p-4 rounded-2xl bg-card border border-line shadow-xs min-w-0">
-          <span className="text-[10.5px] text-ink/50 font-bold uppercase tracking-wider block truncate">
+          <span className="text-xs text-muted font-bold uppercase tracking-wider block truncate">
             Operating EBITDA
           </span>
           <div
@@ -412,12 +412,12 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
               isPrivacyMode={isPrivacyMode}
             />
           </div>
-          <span className="text-[11px] text-ink/45 block mt-0.5 truncate">Operating Surplus</span>
+          <span className="text-xs text-muted block mt-0.5 truncate">Operating Surplus</span>
         </div>
 
         {/* Net Profit / Economic Surplus */}
         <div className="p-4 rounded-2xl bg-moss/70 border border-pine-300/60 dark:border-pine-800/60 shadow-xs min-w-0">
-          <span className="text-[10.5px] text-ink/50 font-bold uppercase tracking-wider block truncate">
+          <span className="text-xs text-muted font-bold uppercase tracking-wider block truncate">
             Net Economic Profit
           </span>
           <div
@@ -432,7 +432,7 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
               isPrivacyMode={isPrivacyMode}
             />
           </div>
-          <span className="text-[11px] text-ink/50 font-bold block mt-0.5 truncate">
+          <span className="text-xs text-muted font-bold block mt-0.5 truncate">
             Margin: {pnl.netProfitMargin.toFixed(1)}%
           </span>
         </div>
@@ -453,14 +453,14 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
         </div>
 
         {pnl.operatingRevenueItems.length === 0 ? (
-          <p className="text-xs text-ink/40 py-4 text-center italic">
+          <p className="text-sm text-muted py-4 text-center italic">
             No operating revenue recorded in this period.
           </p>
         ) : (
           <div className="rounded-xl border border-line overflow-hidden">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="bg-moss/80 border-b border-line text-ink/50 font-bold uppercase tracking-wider text-[10px]">
+                <tr className="bg-moss/80 border-b border-line text-muted font-bold uppercase tracking-wider text-xs">
                   <th className="py-2.5 px-3.5">Category</th>
                   <th className="py-2.5 px-3.5 text-right">Amount</th>
                   <th className="py-2.5 px-3.5 text-right w-28">Share of Inflows</th>
@@ -485,7 +485,7 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
                       <td className="py-2.5 px-3.5 text-right font-mono font-bold text-ink">
                         {formatCurrency(item.amount, baseCurrency, numberFormat, isPrivacyMode)}
                       </td>
-                      <td className="py-2.5 px-3.5 text-right font-mono text-ink/60">
+                      <td className="py-2.5 px-3.5 text-right font-mono text-muted">
                         {pct.toFixed(1)}%
                       </td>
                     </tr>
@@ -507,7 +507,7 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
                 ITR Schedule CG
               </Badge>
             </h3>
-            <p className="text-[11px] text-ink/50 mt-0.5">
+            <p className="text-sm text-muted mt-0.5">
               Only net profit from asset sales affects taxable capital income; principal returns to liquidity.
             </p>
           </div>
@@ -520,8 +520,8 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
         {pnl.capitalGainsList.length === 0 ? (
           <div className="text-center py-6 border border-dashed border-line rounded-xl bg-moss/20">
             <Coins className="w-6 h-6 text-ink/25 mx-auto mb-1" />
-            <p className="text-xs text-ink/50 font-medium">No asset redemptions or liquidations during this period.</p>
-            <p className="text-[11px] text-ink/40 mt-0.5">
+            <p className="text-sm text-muted font-medium">No asset redemptions or liquidations during this period.</p>
+            <p className="text-sm text-muted mt-0.5">
               Capital gain schedules are generated automatically whenever assets are sold or redeemed.
             </p>
           </div>
@@ -529,7 +529,7 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
           <div className="rounded-xl border border-line overflow-hidden overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="bg-moss/80 border-b border-line text-ink/50 font-bold uppercase tracking-wider text-[10px]">
+                <tr className="bg-moss/80 border-b border-line text-muted font-bold uppercase tracking-wider text-xs">
                   <th className="py-2.5 px-3.5">Date</th>
                   <th className="py-2.5 px-3.5">Asset</th>
                   <th className="py-2.5 px-3.5 text-right">Units Sold</th>
@@ -542,20 +542,20 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
               <tbody className="divide-y divide-line/60">
                 {pnl.capitalGainsList.map((sale) => (
                   <tr key={sale.id} className="hover:bg-moss/40 transition-colors">
-                    <td className="py-2.5 px-3.5 font-mono text-ink/75">{sale.date}</td>
+                    <td className="py-2.5 px-3.5 font-mono text-muted">{sale.date}</td>
                     <td className="py-2.5 px-3.5 font-semibold text-ink">{sale.assetName}</td>
-                    <td className="py-2.5 px-3.5 text-right font-mono text-ink/65">
+                    <td className="py-2.5 px-3.5 text-right font-mono text-muted">
                       {sale.unitsSold ? sale.unitsSold.toFixed(3) : 'Lump-sum'}
                     </td>
                     <td className="py-2.5 px-3.5 text-right font-mono font-bold text-pine-600">
                       +{formatCurrency(sale.saleProceeds, baseCurrency, numberFormat, isPrivacyMode)}
                     </td>
-                    <td className="py-2.5 px-3.5 text-right font-mono text-ink/70">
+                    <td className="py-2.5 px-3.5 text-right font-mono text-muted">
                       {formatCurrency(sale.costBasis, baseCurrency, numberFormat, isPrivacyMode)}
                     </td>
                     <td className="py-2.5 px-3.5 text-right font-mono">
                       <span
-                        className={`inline-block px-2 py-0.5 rounded-full font-bold text-[11px] ${
+                        className={`inline-block px-2 py-0.5 rounded-full font-bold text-xs ${
                           sale.realizedGain >= 0
                             ? 'bg-pine-100 text-pine-700 dark:bg-pine-900/40 dark:text-pine-300'
                             : 'bg-flare-100 text-flare-700 dark:bg-flare-900/40 dark:text-flare-300'
@@ -581,7 +581,7 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
                   <td className="py-2.5 px-3.5 text-right font-mono text-pine-600">
                     +{formatCurrency(pnl.totalGrossProceeds, baseCurrency, numberFormat, isPrivacyMode)}
                   </td>
-                  <td className="py-2.5 px-3.5 text-right font-mono text-ink/70">
+                  <td className="py-2.5 px-3.5 text-right font-mono text-muted">
                     {formatCurrency(pnl.totalCostBasis, baseCurrency, numberFormat, isPrivacyMode)}
                   </td>
                   <td className="py-2.5 px-3.5 text-right font-mono text-pine-600">
@@ -605,7 +605,7 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
                 {pnl.totalOperatingExpenses > 0 ? `${formatCurrency(pnl.totalOperatingExpenses, baseCurrency, numberFormat, isPrivacyMode)} Total` : '0'}
               </Badge>
             </h3>
-            <p className="text-[11px] text-ink/50 mt-0.5">
+            <p className="text-sm text-muted mt-0.5">
               50/30/20 standard separation: Essential living needs vs discretionary lifestyle choices
             </p>
           </div>
@@ -627,7 +627,7 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
             </div>
 
             {pnl.essentialItems.length === 0 ? (
-              <p className="text-xs text-ink/40 py-2 italic">No essential expenses recorded.</p>
+              <p className="text-sm text-muted py-2 italic">No essential expenses recorded.</p>
             ) : (
               <div className="space-y-1.5 divide-y divide-line/40">
                 {pnl.essentialItems.map((item) => (
@@ -654,7 +654,7 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
             </div>
 
             {pnl.discretionaryItems.length === 0 ? (
-              <p className="text-xs text-ink/40 py-2 italic">No discretionary expenses recorded.</p>
+              <p className="text-sm text-muted py-2 italic">No discretionary expenses recorded.</p>
             ) : (
               <div className="space-y-1.5 divide-y divide-line/40">
                 {pnl.discretionaryItems.map((item) => (
@@ -685,14 +685,14 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
           </div>
 
           {pnl.financeChargesList.length === 0 ? (
-            <p className="text-xs text-ink/50 py-4 text-center italic">
+            <p className="text-sm text-muted py-4 text-center italic">
               Zero financing or interest charges incurred in this period.
             </p>
           ) : (
             <div className="space-y-2">
               {pnl.financeChargesList.map((f) => (
                 <div key={f.id} className="flex items-center justify-between text-xs py-1 border-b border-line/40">
-                  <span className="text-ink/75">{f.title}</span>
+                  <span className="text-muted">{f.title}</span>
                   <span className="font-mono font-bold text-flare-600">
                     {formatCurrency(f.amount, baseCurrency, numberFormat, isPrivacyMode)}
                   </span>
@@ -712,7 +712,7 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
               Balance Sheet
             </Badge>
           </div>
-          <p className="text-[11px] text-ink/50">
+          <p className="text-sm text-muted">
             These represent capital transfers into assets or liability paydowns, not economic expenses.
           </p>
 
@@ -737,7 +737,7 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
               <div>
                 <span className="text-ink">Net Capital Asset Additions</span>
                 {pnl.totalInvestmentsPurchased > 0 && pnl.netCapitalAssetAdditions === 0 && (
-                  <span className="text-[10px] text-ink/50 block font-normal italic">
+                  <span className="text-xs text-muted block font-normal italic">
                     Acquired & fully liquidated within the same period
                   </span>
                 )}
@@ -765,12 +765,12 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
             Direct Reference for Income Tax Return (ITR) Filing
           </h4>
         </div>
-        <p className="text-xs text-ink/60">
+        <p className="text-sm text-muted">
           Use the figures below when filling out your tax computation schedules:
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
           <div className="p-3 rounded-xl bg-card border border-line">
-            <span className="text-[10px] text-ink/50 font-bold uppercase block">Schedule S & BP</span>
+            <span className="text-xs text-muted font-bold uppercase block">Schedule S & BP</span>
             <span className="text-xs font-semibold text-ink block mt-0.5">Salary & Business Inflow</span>
             <span className="font-mono font-bold text-sm text-pine-600 mt-1 block">
               {formatCurrency(pnl.totalOperatingRevenue, baseCurrency, numberFormat, isPrivacyMode)}
@@ -778,7 +778,7 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
           </div>
 
           <div className="p-3 rounded-xl bg-card border border-line">
-            <span className="text-[10px] text-ink/50 font-bold uppercase block">Schedule CG</span>
+            <span className="text-xs text-muted font-bold uppercase block">Schedule CG</span>
             <span className="text-xs font-semibold text-ink block mt-0.5">Net Realized Capital Gains</span>
             <span className="font-mono font-bold text-sm text-pine-600 mt-1 block">
               {pnl.totalRealizedGain >= 0 ? '+' : ''}
@@ -787,7 +787,7 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
           </div>
 
           <div className="p-3 rounded-xl bg-card border border-line">
-            <span className="text-[10px] text-ink/50 font-bold uppercase block">Gross Total Income (GTI)</span>
+            <span className="text-xs text-muted font-bold uppercase block">Gross Total Income (GTI)</span>
             <span className="text-xs font-semibold text-ink block mt-0.5">Total Taxable Economic Inflow</span>
             <span className="font-mono font-bold text-sm text-pine-600 mt-1 block">
               {formatCurrency(pnl.grossEconomicRevenue, baseCurrency, numberFormat, isPrivacyMode)}

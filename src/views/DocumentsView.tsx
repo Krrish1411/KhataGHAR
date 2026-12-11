@@ -84,18 +84,18 @@ export const DocumentsView: React.FC = () => {
       <div className="flex items-center justify-between gap-3 pt-0.5 shrink-0">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-brand-50 dark:bg-brand-950/50 border border-brand-200/60 dark:border-brand-800/60 grid place-items-center text-brand-600">
+            <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-btn bg-pine-soft border border-line grid place-items-center text-pine-text">
               <FolderLock className="w-4 h-4" />
             </span>
             <h1 className="font-display font-extrabold text-[18px] sm:text-[22px] tracking-tight text-ink">
-              Document & Attachment Hub
+              Documents &amp; Drive
             </h1>
-            <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-pine-50 dark:bg-pine-950/60 border border-pine-200 dark:border-pine-800 text-[10px] font-bold text-pine-700 dark:text-pine-300">
+            <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-pine-soft text-xs font-bold text-pine-text">
               <ShieldCheck className="w-3 h-3" /> AES-256
             </span>
           </div>
-          <p className="text-[11px] text-ink/50 mt-0.5 hidden sm:block">
-            Sovereign file manager for receipts, property deeds, loan agreements, bank KYC, and policies
+          <p className="text-sm text-muted mt-0.5 hidden sm:block">
+            Private encrypted drive for receipts, property deeds, loan agreements, KYC, and policies
           </p>
         </div>
 
@@ -103,17 +103,17 @@ export const DocumentsView: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsFolderModalOpen(true)}
-            className="px-3 py-1.5 sm:py-2 rounded-2xl border border-line bg-surface hover:bg-moss text-ink text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
+            className="px-3 py-1.5 sm:py-2 rounded-btn border border-line bg-card hover:bg-card2 text-ink text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
             title="Create a new folder"
           >
-            <FolderPlus className="w-3.5 h-3.5 text-amber-500" />
+            <FolderPlus className="w-3.5 h-3.5 text-mari" />
             <span>New Folder</span>
           </button>
 
           <button
             type="button"
             onClick={() => setIsUploadModalOpen(true)}
-            className="px-3.5 py-1.5 sm:py-2 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all active:scale-[0.98] cursor-pointer"
+            className="px-3.5 py-1.5 sm:py-2 rounded-btn bg-pine hover:bg-pine-strong text-white text-xs font-bold flex items-center gap-1.5 shadow-btn transition-all active:scale-[0.98] cursor-pointer"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>Upload</span>

@@ -169,7 +169,7 @@ export const PlansView: React.FC = () => {
               Planned Expenses
             </h1>
           </div>
-          <p className="text-xs text-ink/50 mt-1">
+          <p className="text-sm text-muted mt-1">
             Rent, SIPs, EMIs & subscriptions kept on calendar and reserved from Available to Spend
           </p>
         </div>
@@ -189,7 +189,7 @@ export const PlansView: React.FC = () => {
       {/* Hero Weave Summary Banner (PaisaBook Signature) */}
       <section className="hero-weave rounded-2xl px-5 py-4 text-pine-50 flex flex-wrap items-center justify-between gap-4 relative overflow-hidden shadow-lg shadow-pine-900/20 anim-fade-up">
         <div className="relative">
-          <div className="text-[10px] uppercase tracking-[0.14em] font-bold text-pine-200">
+          <div className="text-xs uppercase tracking-[0.14em] font-bold text-pine-200">
             Due in next 30 days
           </div>
           <div className="font-display font-extrabold text-[28px] sm:text-[32px] num tracking-tight leading-tight mt-0.5 text-white">
@@ -226,8 +226,8 @@ export const PlansView: React.FC = () => {
           </div>
           <div>
             <h3 className="font-display font-bold text-sm text-ink">Nothing planned yet</h3>
-            <p className="text-xs text-ink/50 mt-1 max-w-md mx-auto">
-              Plan your house rent, SIP investments, broadband bills, and subscriptions once. Khata Ghar will keep them on the calendar and out of your available spend.
+            <p className="text-sm text-muted mt-1 max-w-md mx-auto">
+              Plan your house rent, SIP investments, broadband bills, and subscriptions once. GrowLedger will keep them on the calendar and out of your available spend.
             </p>
           </div>
           <button
@@ -252,11 +252,11 @@ export const PlansView: React.FC = () => {
                 <div className="flex items-center justify-between px-1">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-pine-600" />
-                    <h2 className="font-display font-bold text-[14px] uppercase tracking-wider text-ink/75">
+                    <h2 className="font-display font-bold text-[14px] uppercase tracking-wider text-muted">
                       {formatMonthTitle(monthKey)}
                     </h2>
                   </div>
-                  <span className="text-[12px] num font-semibold text-ink/50">
+                  <span className="text-[12px] num font-semibold text-muted">
                     Total: {formatCurrency(groupTotal, baseCurrency, numberFormat, isPrivacyMode)}
                   </span>
                 </div>
@@ -289,13 +289,13 @@ export const PlansView: React.FC = () => {
                               ? 'bg-flare-100 dark:bg-flare-950/50 border-flare-500/30 text-flare-700 dark:text-flare-400'
                               : isDueSoon
                               ? 'bg-mari-100 dark:bg-mari-950/50 border-mari-400/40 text-mari-700 dark:text-mari-300'
-                              : 'bg-moss border-line text-ink/70'
+                              : 'bg-moss border-line text-muted'
                           }`}
                         >
                           <div className="font-display font-extrabold text-[17px] num leading-none">
                             {dayNum}
                           </div>
-                          <div className="text-[9px] uppercase font-bold tracking-wider mt-0.5">
+                          <div className="text-xs uppercase font-bold tracking-wider mt-0.5">
                             {weekday}
                           </div>
                         </div>
@@ -318,19 +318,19 @@ export const PlansView: React.FC = () => {
                           </div>
 
                           <div
-                            className={`text-[11.5px] font-semibold mt-0.5 ${
+                            className={`text-xs font-semibold mt-0.5 ${
                               isOverdue
                                 ? 'text-flare-600'
                                 : isDueSoon
                                 ? 'text-mari-600'
-                                : 'text-ink/45'
+                                : 'text-muted'
                             }`}
                           >
                             <span>{getRelativeDueLabel(days)}</span>
                             <span className="text-ink/35"> · </span>
-                            <span className="font-mono text-ink/70">{plan.dueDate}</span>
+                            <span className="font-mono text-muted">{plan.dueDate}</span>
                             {plan.notes && (
-                              <span className="text-ink/45 italic truncate block sm:inline sm:ml-2">
+                              <span className="text-muted italic truncate block sm:inline sm:ml-2">
                                 “{plan.notes}”
                               </span>
                             )}
@@ -358,13 +358,13 @@ export const PlansView: React.FC = () => {
                                 <span>Pay</span>
                               </button>
                             )}
-                            <div className="flex items-center gap-2 text-[10.5px]">
+                            <div className="flex items-center gap-2 text-xs">
                               <button
                                 onClick={() => {
                                   setPlanToEdit(plan);
                                   setIsPlanModalOpen(true);
                                 }}
-                                className="font-semibold text-ink/40 hover:text-ink transition-colors cursor-pointer"
+                                className="font-semibold text-muted hover:text-ink transition-colors cursor-pointer"
                               >
                                 edit
                               </button>
@@ -405,14 +405,14 @@ export const PlansView: React.FC = () => {
         >
           <div className="space-y-4">
             <div className="p-3.5 rounded-2xl bg-moss/70 border border-line flex items-center justify-between">
-              <span className="text-xs font-bold text-ink/65 uppercase tracking-wide">Amount Due</span>
+              <span className="text-xs font-bold text-muted uppercase tracking-wide">Amount Due</span>
               <span className="font-display font-extrabold text-xl num text-ink">
                 {formatCurrency(payingPlan.amount, baseCurrency, numberFormat, isPrivacyMode)}
               </span>
             </div>
 
             <div>
-              <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-muted mb-1">
                 <span>From Account</span>
                 <button
                   type="button"
@@ -438,7 +438,7 @@ export const PlansView: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
                 Payment Date
               </label>
               <input
@@ -452,7 +452,7 @@ export const PlansView: React.FC = () => {
 
             {/* Attribution Month (Accrual Accounting) */}
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
                 Expense Attribution (Accrual Accounting)
               </label>
               <div className="grid grid-cols-2 gap-1.5 p-1 bg-moss/80 rounded-xl border border-line">
@@ -462,7 +462,7 @@ export const PlansView: React.FC = () => {
                   className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer text-center ${
                     payAttribution === 'due'
                       ? 'bg-card text-ink shadow-xs border border-line'
-                      : 'text-ink/60 hover:text-ink'
+                      : 'text-muted hover:text-ink'
                   }`}
                 >
                   📅 Due Month ({formatMonthTitle(payingPlan.dueDate.slice(0, 7))})
@@ -473,13 +473,13 @@ export const PlansView: React.FC = () => {
                   className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer text-center ${
                     payAttribution === 'payment'
                       ? 'bg-card text-ink shadow-xs border border-line'
-                      : 'text-ink/60 hover:text-ink'
+                      : 'text-muted hover:text-ink'
                   }`}
                 >
                   💳 Pay Date ({formatMonthTitle(payDate.slice(0, 7))})
                 </button>
               </div>
-              <p className="text-[10.5px] text-ink/45 mt-1 leading-relaxed">
+              <p className="text-sm text-muted mt-1 leading-relaxed">
                 {payAttribution === 'due'
                   ? `Attributes cost to ${formatMonthTitle(payingPlan.dueDate.slice(0, 7))}'s budget & reports (e.g. rent/milk for last month paid today).`
                   : `Attributes cost to current month (${formatMonthTitle(payDate.slice(0, 7))}) when money actually left the account.`}
@@ -652,7 +652,7 @@ const PlanModal: React.FC<PlanModalProps> = ({ isOpen, onClose, plan }) => {
         )}
 
         <div>
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+          <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
             What is it?
           </label>
           <input
@@ -668,7 +668,7 @@ const PlanModal: React.FC<PlanModalProps> = ({ isOpen, onClose, plan }) => {
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+            <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
               Amount (₹)
             </label>
             <input
@@ -683,7 +683,7 @@ const PlanModal: React.FC<PlanModalProps> = ({ isOpen, onClose, plan }) => {
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+            <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
               Due Date
             </label>
             <input
@@ -698,7 +698,7 @@ const PlanModal: React.FC<PlanModalProps> = ({ isOpen, onClose, plan }) => {
 
         {/* Repeats Segmented Control */}
         <div>
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+          <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
             Repeats
           </label>
           <div className="grid grid-cols-3 gap-1 p-1 bg-moss/80 rounded-xl border border-line">
@@ -714,7 +714,7 @@ const PlanModal: React.FC<PlanModalProps> = ({ isOpen, onClose, plan }) => {
                 className={`py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   recurrence === tab.id
                     ? 'bg-card text-ink shadow-xs border border-line'
-                    : 'text-ink/60 hover:text-ink'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 {tab.label}
@@ -724,7 +724,7 @@ const PlanModal: React.FC<PlanModalProps> = ({ isOpen, onClose, plan }) => {
         </div>
 
         <div>
-          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-muted mb-1">
             <span>Category</span>
             <button
               type="button"
@@ -750,7 +750,7 @@ const PlanModal: React.FC<PlanModalProps> = ({ isOpen, onClose, plan }) => {
         </div>
 
         <div>
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-ink/50 mb-1">
+          <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
             Note / Description
           </label>
           <input
@@ -771,7 +771,7 @@ const PlanModal: React.FC<PlanModalProps> = ({ isOpen, onClose, plan }) => {
               </span>
               <div>
                 <span className="text-xs font-bold text-ink block">OS Notification Reminder</span>
-                <span className="text-[11px] text-ink/50 block">Schedule native system notification for this bill</span>
+                <span className="text-xs text-muted block">Schedule native system notification for this bill</span>
               </div>
             </div>
             <label className="relative inline-flex items-center cursor-pointer">
@@ -787,7 +787,7 @@ const PlanModal: React.FC<PlanModalProps> = ({ isOpen, onClose, plan }) => {
 
           {reminderEnabled && (
             <div className="pt-2 border-t border-line/60 flex items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold text-ink/70">Remind me:</span>
+              <span className="text-xs font-semibold text-muted">Remind me:</span>
               <select
                 value={reminderDaysBefore}
                 onChange={(e) => setReminderDaysBefore(Number(e.target.value))}
