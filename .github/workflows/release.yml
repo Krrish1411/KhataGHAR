@@ -48,10 +48,10 @@ jobs:
 
             ---
 
-            ### 🌟 Sovereign Manifesto: Why KhataGHAR Exists
+            ### 🌟 Sovereign Manifesto: Why GrowLedger Exists
             Modern fintech platforms have fundamentally broken user trust by turning private accounting into corporate surveillance machinery designed to scrape SMS records, monetize transaction histories, and cross-sell high-interest debt.
 
-            KhataGHAR was engineered from first principles under a single uncompromising philosophy:
+            GrowLedger was engineered from first principles under a single uncompromising philosophy:
             > **Your money, your debts, your gold, and your family wealth belong to you alone.**
 
             - **Zero Cloud Databases:** No remote servers store your records. Data resides exclusively in local hardware enclave storage.
@@ -91,7 +91,7 @@ jobs:
 
             ### 🛡️ Enclave Security & Anti-Extortion Defenses
             - 🕵️ **Plausible Deniability Decoy Vault (Duress PIN):** If physically coerced to unlock your device, enter an alternate Decoy PIN. The enclave opens a believable dummy vault showing trivial daily expenses and pocket cash.
-            - 🧮 **Camouflage Calculator Mode:** Disguises KhataGHAR as a fully functional standard arithmetic calculator until your secret PIN sequence is evaluated.
+            - 🧮 **Camouflage Calculator Mode:** Disguises GrowLedger as a fully functional standard arithmetic calculator until your secret PIN sequence is evaluated.
             - 🧹 **RAM Zeroization on Lock:** Cryptographic session keys are cleared from active browser memory upon vault lock.
             - ⏱️ **Configurable Inactivity Lockouts:** Automatically locks after user-defined inactivity timeouts or immediate background tab switching.
 
@@ -105,7 +105,7 @@ jobs:
             ---
 
             ### 📦 Universal Backup & Restore Engine
-            - 💾 **Universal `.khataghar` Backups:** Export password-protected encrypted snapshots with AES-256 for safe cloud archival.
+            - 💾 **Universal `.growledger` Backups:** Export password-protected encrypted snapshots with AES-256 for safe cloud archival.
             - 📄 **Unencrypted Portable Snapshots:** Export plain JSON snapshots for easy machine parsing or self-hosted offline archives.
             - 🚀 **One-Click Welcome Screen Restore:** Direct restoration from the initial setup screen on fresh devices with automatic master password setup and instant vault unlock.
 
@@ -121,14 +121,14 @@ jobs:
             ---
 
             ### 📦 Direct Downloads & Binaries
-            - 🤖 **Android APK**: `KhataGHAR-Android-${{ github.ref_name }}.apk` (Attached below)
-            - 🪟 **Windows Setup Installer**: `KhataGHAR-Windows-Setup-1.0.0.exe` (Attached below)
-            - 🪟 **Windows Portable**: `KhataGHAR-Windows-Portable-1.0.0.exe` (Attached below)
-            - 🐧 **Linux AppImage**: `KhataGHAR-Linux-1.0.0-x64.AppImage` (Attached below)
-            - 🐧 **Linux Debian Package**: `KhataGHAR-Linux-1.0.0-x64.deb` (Attached below)
-            - 🐧 **Linux Tarball**: `KhataGHAR-Linux-1.0.0-x64.tar.gz` (Attached below)
-            - 🍎 **macOS DMG Package**: `KhataGHAR-macOS-1.0.0-x64.dmg` (Attached below)
-            - 🍎 **macOS Zip Archive**: `KhataGHAR-macOS-1.0.0-x64.zip` (Attached below)
-            - 🌐 **Web Offline PWA**: `khata-ghar-${{ github.ref_name }}.zip` (Attached below)
+            - 🤖 **Android APK**: `GrowLedger-Android-${{ github.ref_name }}.apk` (Attached below)
+            - 🪟 **Windows Setup Installer**: `GrowLedger-Windows-Setup-*.exe` (Attached below)
+            - 🪟 **Windows Portable**: `GrowLedger-Windows-Portable-*.exe` (Attached below)
+            - 🐧 **Linux AppImage**: `GrowLedger-Linux-*-x64.AppImage` (Attached below)
+            - 🐧 **Linux Debian Package**: `GrowLedger-Linux-*-x64.deb` (Attached below)
+            - 🐧 **Linux Tarball**: `GrowLedger-Linux-*-x64.tar.gz` (Attached below)
+            - 🍎 **macOS DMG Package**: `GrowLedger-macOS-*-arm64.dmg` / `x64.dmg` (Attached below)
+            - 🍎 **macOS Zip Archive**: `GrowLedger-macOS-*-arm64.zip` / `x64.zip` (Attached below)
+            - 🌐 **Web Offline PWA**: `growledger-${{ github.ref_name }}.zip` (Attached below)
 
-            *See [CHANGELOG.md](https://github.com/Krrish1411/KhataGHAR/blob/main/CHANGELOG.md) for complete technical commit history.*
+            *See [CHANGELOG.md](https://github.com/Krrish1411/GrowLedger/blob/main/CHANGELOG.md) for complete technical commit history.*

@@ -3,7 +3,7 @@
   "tagName": "v2.0.0",
   "releaseDate": "2026-12-11",
   "minRequiredVersion": "1.0.0",
-  "htmlUrl": "https://github.com/Krrish1411/KhataGHAR/releases/tag/v2.0.0",
+  "htmlUrl": "https://github.com/Krrish1411/GrowLedger/releases/tag/v2.0.0",
   "changelog": [
     "GrowLedger v2.0.0 — Count it. Grow it. Complete Calm Money v2/v3 UI overhaul with Pine, Neel, and Gulal palettes in Light & Dark modes.",
     "Global Floating Quick-Add & Ctrl+K Command Palette: Instant transaction entry, account/ledger search, and one-click route jumping.",
@@ -13,14 +13,14 @@
     "Original Rupee (₹) Icon & Essentials/Pro Lens: Clean brand identity with zero clutter and 100% offline AES-256-GCM encryption."
   ],
   "downloads": {
-    "windows": "https://github.com/Krrish1411/KhataGHAR/releases/download/v2.0.0/GrowLedger-Windows-Setup-2.0.0.exe",
-    "windowsPortable": "https://github.com/Krrish1411/KhataGHAR/releases/download/v2.0.0/GrowLedger-Windows-Portable-2.0.0.exe",
-    "linux": "https://github.com/Krrish1411/KhataGHAR/releases/download/v2.0.0/GrowLedger-Linux-2.0.0-x64.AppImage",
-    "linuxDeb": "https://github.com/Krrish1411/KhataGHAR/releases/download/v2.0.0/GrowLedger-Linux-2.0.0-x64.deb",
-    "linuxTar": "https://github.com/Krrish1411/KhataGHAR/releases/download/v2.0.0/GrowLedger-Linux-2.0.0-x64.tar.gz",
-    "mac": "https://github.com/Krrish1411/KhataGHAR/releases/download/v2.0.0/GrowLedger-macOS-2.0.0-x64.dmg",
-    "macZip": "https://github.com/Krrish1411/KhataGHAR/releases/download/v2.0.0/GrowLedger-macOS-2.0.0-x64.zip",
-    "android": "https://github.com/Krrish1411/KhataGHAR/releases/download/v2.0.0/GrowLedger-Android-v2.0.0.apk",
-    "webZip": "https://github.com/Krrish1411/KhataGHAR/releases/download/v2.0.0/growledger-v2.0.0.zip"
+    "windows": "https://github.com/Krrish1411/GrowLedger/releases/download/v2.0.0/GrowLedger-Windows-Setup-2.0.0.exe",
+    "windowsPortable": "https://github.com/Krrish1411/GrowLedger/releases/download/v2.0.0/GrowLedger-Windows-Portable-2.0.0.exe",
+    "linux": "https://github.com/Krrish1411/GrowLedger/releases/download/v2.0.0/GrowLedger-Linux-2.0.0-x64.AppImage",
+    "linuxDeb": "https://github.com/Krrish1411/GrowLedger/releases/download/v2.0.0/GrowLedger-Linux-2.0.0-x64.deb",
+    "linuxTar": "https://github.com/Krrish1411/GrowLedger/releases/download/v2.0.0/GrowLedger-Linux-2.0.0-x64.tar.gz",
+    "mac": "https://github.com/Krrish1411/GrowLedger/releases/download/v2.0.0/GrowLedger-macOS-2.0.0-x64.dmg",
+    "macZip": "https://github.com/Krrish1411/GrowLedger/releases/download/v2.0.0/GrowLedger-macOS-2.0.0-x64.zip",
+    "android": "https://github.com/Krrish1411/GrowLedger/releases/download/v2.0.0/GrowLedger-Android-v2.0.0.apk",
+    "webZip": "https://github.com/Krrish1411/GrowLedger/releases/download/v2.0.0/growledger-v2.0.0.zip"
   }
 }

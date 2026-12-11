@@ -1,8 +1,8 @@
 import { Capacitor, CapacitorHttp } from '@capacitor/core';
 import { AppDistribution, AppVersionInfo, APP_VERSION } from '../types';
 
-const GITHUB_RELEASES_API = 'https://api.github.com/repos/Krrish1411/KhataGHAR/releases';
-const FALLBACK_VERSION_URL = 'https://raw.githubusercontent.com/Krrish1411/KhataGHAR/main/public/version.json';
+const GITHUB_RELEASES_API = 'https://api.github.com/repos/Krrish1411/GrowLedger/releases';
+const FALLBACK_VERSION_URL = 'https://raw.githubusercontent.com/Krrish1411/GrowLedger/main/public/version.json';
 const LOCAL_VERSION_URL = './version.json';
 const LAST_CHECK_KEY = 'khataghar_last_update_check';
 const CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000; // 24 Hours
@@ -218,7 +218,7 @@ export async function fetchRemoteVersionInfo(): Promise<AppVersionInfo> {
         tagName: topRelease.tag_name || `v${tag}`,
         releaseDate: (topRelease.published_at || topRelease.created_at || new Date().toISOString()).split('T')[0],
         isPrerelease: Boolean(topRelease.prerelease),
-        htmlUrl: topRelease.html_url || `https://github.com/Krrish1411/KhataGHAR/releases/tag/${topRelease.tag_name}`,
+        htmlUrl: topRelease.html_url || `https://github.com/Krrish1411/GrowLedger/releases/tag/${topRelease.tag_name}`,
         changelog: parseChangelog(topRelease.body),
         downloads,
       };
@@ -238,7 +238,7 @@ export async function fetchRemoteVersionInfo(): Promise<AppVersionInfo> {
         isPrerelease: fallback.version.includes('-'),
         htmlUrl:
           fallback.htmlUrl ||
-          `https://github.com/Krrish1411/KhataGHAR/releases/tag/v${fallback.version.replace(/^v/, '')}`,
+          `https://github.com/Krrish1411/GrowLedger/releases/tag/v${fallback.version.replace(/^v/, '')}`,
         changelog: Array.isArray(fallback.changelog) ? fallback.changelog : [fallback.changelog || 'Stability update'],
         downloads: fallback.downloads || {},
       };
@@ -251,7 +251,7 @@ export async function fetchRemoteVersionInfo(): Promise<AppVersionInfo> {
     tagName: `v${APP_VERSION}`,
     releaseDate: new Date().toISOString().split('T')[0],
     isPrerelease: APP_VERSION.includes('-'),
-    htmlUrl: 'https://github.com/Krrish1411/KhataGHAR/releases',
+    htmlUrl: 'https://github.com/Krrish1411/GrowLedger/releases',
     changelog: ['Institutional release with high-security zero-cloud encrypted ledger.'],
     downloads: {},
   };

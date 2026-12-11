@@ -72,7 +72,7 @@ export const UpdateSettingsCard: React.FC = () => {
           </div>
 
           <a
-            href="https://github.com/Krrish1411/KhataGHAR/releases"
+            href="https://github.com/Krrish1411/GrowLedger/releases"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-xs font-semibold text-muted hover:text-pine-600 transition"

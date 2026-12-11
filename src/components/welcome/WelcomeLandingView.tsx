@@ -482,7 +482,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
       type: '64-bit Setup & Portable .exe',
       ext: '.exe',
       size: '88 MB',
-      href: 'https://github.com/Krrish1411/KhataGHAR/releases/latest',
+      href: `https://github.com/Krrish1411/GrowLedger/releases/download/v${APP_VERSION}/GrowLedger-Windows-Setup-${APP_VERSION}.exe`,
       badge: 'Production Ready',
       note: 'Instant offline installer with native Chromium sandbox',
       action: 'download',
@@ -493,7 +493,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
       type: 'Universal DMG (Apple Silicon & Intel)',
       ext: '.dmg',
       size: '95 MB',
-      href: 'https://github.com/Krrish1411/KhataGHAR/releases/latest',
+      href: 'https://github.com/Krrish1411/GrowLedger/releases/latest',
       badge: 'Universal Binary',
       note: 'Native arm64 + x64 with full macOS shortcut support',
       action: 'download',
@@ -504,7 +504,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
       type: 'Universal AppImage & Debian .deb',
       ext: '.AppImage',
       size: '90 MB',
-      href: 'https://github.com/Krrish1411/KhataGHAR/releases/latest',
+      href: `https://github.com/Krrish1411/GrowLedger/releases/download/v${APP_VERSION}/GrowLedger-Linux-${APP_VERSION}-x64.AppImage`,
       badge: 'Self-Contained',
       note: 'Runs on Ubuntu, Fedora, Arch, and Debian out-of-the-box',
       action: 'download',
@@ -608,7 +608,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                 v{APP_VERSION} Sovereign
               </span>
               <a
-                href="https://github.com/Krrish1411/KhataGHAR"
+                href="https://github.com/Krrish1411/GrowLedger"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden lg:inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 transition-colors whitespace-nowrap"
@@ -654,7 +654,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
               Downloads
             </a>
             <a
-              href="https://github.com/Krrish1411/KhataGHAR"
+              href="https://github.com/Krrish1411/GrowLedger"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-xs font-bold text-muted hover:text-pine-600 dark:hover:text-pine-400 transition-colors cursor-pointer whitespace-nowrap"
@@ -718,7 +718,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
 
             {/* GitHub Repository Star Link */}
             <a
-              href="https://github.com/Krrish1411/KhataGHAR"
+              href="https://github.com/Krrish1411/GrowLedger"
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-card p-1.5 sm:px-2.5 sm:py-1.5 text-xs font-bold text-ink transition-all hover:bg-moss active:scale-95 shadow-xs cursor-pointer shrink-0"
@@ -1612,7 +1612,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                 </div>
                 <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-between sm:justify-end">
                   <a
-                    href="https://github.com/Krrish1411/KhataGHAR/releases/latest"
+                    href={`https://github.com/Krrish1411/GrowLedger/releases/download/v${APP_VERSION}/GrowLedger-Android-v${APP_VERSION}.apk`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm transition-all cursor-pointer"
@@ -1745,7 +1745,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                     GrowLedger contains zero tracking SDKs, zero advertising networks, and zero analytics pixels. You can verify this independently by monitoring device traffic with Wireshark, Proxyman, or Little Snitch: <strong>zero outbound packets on startup</strong>.
                   </p>
                   <a
-                    href="https://github.com/Krrish1411/KhataGHAR"
+                    href="https://github.com/Krrish1411/GrowLedger"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-pine-600 dark:text-pine-400 hover:underline pt-0.5"
@@ -1807,7 +1807,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
               </div>
               <div className="flex items-center gap-2.5 shrink-0 w-full sm:w-auto">
                 <a
-                  href="https://github.com/Krrish1411/KhataGHAR"
+                  href="https://github.com/Krrish1411/GrowLedger"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#24292e] hover:bg-[#1b1f23] text-white px-4 py-2.5 text-xs sm:text-sm font-bold shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
@@ -1821,9 +1821,9 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-muted pt-1 border-t border-emerald-500/20">
-              <span>Source Repository: <a href="https://github.com/Krrish1411/KhataGHAR" target="_blank" rel="noopener noreferrer" className="text-pine-600 dark:text-pine-400 underline font-bold">github.com/Krrish1411/KhataGHAR</a></span>
+              <span>Source Repository: <a href="https://github.com/Krrish1411/GrowLedger" target="_blank" rel="noopener noreferrer" className="text-pine-600 dark:text-pine-400 underline font-bold">github.com/Krrish1411/GrowLedger</a></span>
               <span>·</span>
-              <span>Releases & Binaries: <a href="https://github.com/Krrish1411/KhataGHAR/releases" target="_blank" rel="noopener noreferrer" className="text-pine-600 dark:text-pine-400 underline font-bold">github.com/Krrish1411/KhataGHAR/releases</a></span>
+              <span>Releases & Binaries: <a href="https://github.com/Krrish1411/GrowLedger/releases" target="_blank" rel="noopener noreferrer" className="text-pine-600 dark:text-pine-400 underline font-bold">github.com/Krrish1411/GrowLedger/releases</a></span>
             </div>
           </div>
         </section>
@@ -1937,7 +1937,7 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
                 </a>
 
                 <a
-                  href="https://github.com/Krrish1411/KhataGHAR"
+                  href="https://github.com/Krrish1411/GrowLedger"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-moss px-4 py-2.5 sm:py-2 text-xs sm:text-sm font-bold text-ink transition-colors hover:bg-line cursor-pointer"
@@ -1983,13 +1983,13 @@ export const WelcomeLandingView: React.FC<WelcomeLandingViewProps> = ({
             <span className="rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 text-xs font-bold">100% Open Source (MIT)</span>
           </div>
           <div className="flex items-center gap-3 text-xs sm:text-xs flex-wrap justify-center sm:justify-end">
-            <a href="https://github.com/Krrish1411/KhataGHAR" target="_blank" rel="noopener noreferrer" className="hover:text-pine-600 transition-colors underline font-medium">Source Code (GitHub)</a>
+            <a href="https://github.com/Krrish1411/GrowLedger" target="_blank" rel="noopener noreferrer" className="hover:text-pine-600 transition-colors underline font-medium">Source Code (GitHub)</a>
             <span>·</span>
-            <a href="https://github.com/Krrish1411/KhataGHAR/releases" target="_blank" rel="noopener noreferrer" className="hover:text-pine-600 transition-colors underline font-medium">Releases</a>
+            <a href="https://github.com/Krrish1411/GrowLedger/releases" target="_blank" rel="noopener noreferrer" className="hover:text-pine-600 transition-colors underline font-medium">Releases</a>
             <span>·</span>
-            <a href="https://github.com/Krrish1411/KhataGHAR/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" className="hover:text-pine-600 transition-colors underline font-medium">MIT License</a>
+            <a href="https://github.com/Krrish1411/GrowLedger/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" className="hover:text-pine-600 transition-colors underline font-medium">MIT License</a>
             <span>·</span>
-            <a href="https://github.com/Krrish1411/KhataGHAR/issues" target="_blank" rel="noopener noreferrer" className="hover:text-pine-600 transition-colors underline font-medium">Issues & Feedback</a>
+            <a href="https://github.com/Krrish1411/GrowLedger/issues" target="_blank" rel="noopener noreferrer" className="hover:text-pine-600 transition-colors underline font-medium">Issues & Feedback</a>
           </div>
         </div>
       </footer>

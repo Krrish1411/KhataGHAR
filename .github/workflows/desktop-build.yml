@@ -28,7 +28,7 @@ jobs:
           - name: Windows
             os: windows-latest
             platform_flag: --win
-            artifact_name: KhataGHAR-Desktop-Windows
+            artifact_name: GrowLedger-Desktop-Windows
             artifact_pattern: |
               release/*Windows-Setup*.exe
               release/*Windows-Portable*.exe
@@ -36,7 +36,7 @@ jobs:
           - name: Linux
             os: ubuntu-latest
             platform_flag: --linux
-            artifact_name: KhataGHAR-Desktop-Linux
+            artifact_name: GrowLedger-Desktop-Linux
             artifact_pattern: |
               release/*Linux*.AppImage
               release/*Linux*.deb
@@ -44,7 +44,7 @@ jobs:
           - name: macOS
             os: macos-latest
             platform_flag: --mac -c.mac.identity=null
-            artifact_name: KhataGHAR-Desktop-macOS
+            artifact_name: GrowLedger-Desktop-macOS
             artifact_pattern: |
               release/*macOS*.dmg
               release/*macOS*.zip

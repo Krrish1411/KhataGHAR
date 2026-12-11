@@ -23,7 +23,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({ open, onClose, data })
 
   if (!data) return null;
 
-  const githubReleaseUrl = data.htmlUrl || `https://github.com/Krrish1411/KhataGHAR/releases/tag/${data.tagName}`;
+  const githubReleaseUrl = data.htmlUrl || `https://github.com/Krrish1411/GrowLedger/releases/tag/${data.tagName}`;
 
   let platformLabel = 'Your Platform';
   let targetDownloadUrl: string | undefined = undefined;
