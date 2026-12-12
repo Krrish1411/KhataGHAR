@@ -7,6 +7,7 @@ import { formatCurrency } from '../utils/formatters';
 import { ArrowLeft, CalendarCheck } from 'lucide-react';
 
 export const MonthlyReviewView: React.FC = () => {
+  // TODO(phase-I): I6 Cash vs UPI split in monthly review after 1 month of data
   const navigate = useNavigate();
   const { activeVault, accounts, transactions, peopleLedger, budgets, assets, liabilities, goals, plannedExpenses, categories } = useVault();
   const { isPrivacyMode } = usePrivacy();

@@ -23,6 +23,7 @@ import {
   Bell,
 } from 'lucide-react';
 import { AccountModal } from '../components/accounts/AccountModal';
+// TODO(phase-I): I5 bills calendar with 3-day-early reminders for bijli/gas/school fees
 import { CategoryModal } from '../components/categories/CategoryModal';
 import { schedulePlanNotification, cancelPlanNotification } from '../utils/nativeNotification';
 

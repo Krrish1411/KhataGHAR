@@ -116,6 +116,7 @@ export interface Transaction {
     yourShare: number;
     splits: Array<{ contactName: string; amount: number }>;
   };
+  // TODO(phase-I): I1 optional spentBy?: string ("who spent" chooser after 2 weeks of Simple Mode usage)
   updatedAt: string;
 }
 
