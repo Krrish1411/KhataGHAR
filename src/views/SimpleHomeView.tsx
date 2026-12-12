@@ -12,7 +12,7 @@ import { WeeklyEnvelopeBar } from '../components/household/WeeklyEnvelopeBar';
 import { CountCashSheet } from '../components/household/CountCashSheet';
 import { PresetChips } from '../components/household/PresetChips';
 import { QuickAddModal, type TransactionEntryMode } from '../components/transactions/QuickAddModal';
-import { getSimpleLang, tSimple } from '../i18n/simple';
+import { getSimpleLang, setSimpleLang, tSimple, type SimpleLang } from '../i18n/simple';
 import { ArrowDownLeft, ArrowUpRight, Calculator, PlusCircle, Banknote } from 'lucide-react';
 
 export const SimpleHomeView: React.FC = () => {
@@ -21,8 +21,13 @@ export const SimpleHomeView: React.FC = () => {
   const { isPrivacyMode } = usePrivacy();
   const { toast } = useToast();
 
-  const [lang] = useState(() => getSimpleLang());
+  const [lang, setLangState] = useState<SimpleLang>(() => getSimpleLang());
   const [isCreating, setIsCreating] = useState(false);
+
+  const handleChangeLang = (next: SimpleLang) => {
+    setLangState(next);
+    setSimpleLang(next);
+  };
   const [isCountOpen, setIsCountOpen] = useState(false);
   const [quickAddMode, setQuickAddMode] = useState<TransactionEntryMode | null>(null);
 
@@ -42,7 +47,36 @@ export const SimpleHomeView: React.FC = () => {
 
   return (
     <div className="mx-auto w-full max-w-md min-h-[calc(100dvh-2.5rem)] flex flex-col justify-between gap-6 py-4 text-lg">
-      <div className="space-y-6">
+      <div className="space-y-5">
+        {/* Language Chooser (English / हिन्दी / ગુજરાતી) — Simple Mode only */}
+        <div
+          className="grid grid-cols-3 gap-2"
+          role="group"
+          aria-label="Simple mode language"
+        >
+          {(
+            [
+              { code: 'en', label: 'English' },
+              { code: 'hi', label: 'हिन्दी' },
+              { code: 'gu', label: 'ગુજરાતી' },
+            ] as const
+          ).map((opt) => (
+            <button
+              key={opt.code}
+              type="button"
+              onClick={() => handleChangeLang(opt.code)}
+              aria-pressed={lang === opt.code}
+              className={`min-h-[48px] px-2 rounded-2xl border text-base font-bold transition-colors cursor-pointer ${
+                lang === opt.code
+                  ? 'bg-pine text-white border-pine shadow-btn'
+                  : 'bg-card border-line text-muted hover:text-ink'
+              }`}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+
         {/* Top Balance Display */}
         <div className="rounded-3xl border border-line bg-card p-5 sm:p-6 shadow-card space-y-4">
           <div className="flex items-center gap-2.5 text-muted">
