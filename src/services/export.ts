@@ -1,9 +1,7 @@
 // Comprehensive Institutional Export Engine for Khata Ghar
 // Provides Filter-Aware CSV, Multi-Sheet Native Excel (.xlsx), and Publication-Grade PDF Dossiers
 
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
-import html2canvas from 'html2canvas';
+import type jsPDF from 'jspdf';
 import type {
   Transaction,
   Account,
@@ -422,7 +420,9 @@ function drawRunningFooter(doc: jsPDF, vault: VaultMeta) {
 }
 
 // Export 1: Standard Financial Report PDF (P&L, Top Categories, Key Transactions)
-export function exportFinancialReportPDF(data: ReportExportData) {
+export async function exportFinancialReportPDF(data: ReportExportData) {
+  const { default: jsPDF } = await import('jspdf');
+  const { default: autoTable } = await import('jspdf-autotable');
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',
@@ -547,7 +547,9 @@ export function exportFinancialReportPDF(data: ReportExportData) {
 }
 
 // Export 2: Look-Alike Institutional Dossier & Balance Sheet PDF
-export function exportComprehensiveDossierPDF(data: ComprehensiveReportData) {
+export async function exportComprehensiveDossierPDF(data: ComprehensiveReportData) {
+  const { default: jsPDF } = await import('jspdf');
+  const { default: autoTable } = await import('jspdf-autotable');
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',
@@ -919,6 +921,8 @@ export async function exportDOMToPDF(options: ScreenCapturePdfOptions): Promise<
   }
 
   // Generate high-resolution canvas at 2x retina scale preserving exact CSS layouts and charts
+  const { default: html2canvas } = await import('html2canvas');
+  const { default: jsPDF } = await import('jspdf');
   const canvas = await html2canvas(element, {
     scale: 2,
     useCORS: true,

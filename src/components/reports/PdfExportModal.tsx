@@ -135,7 +135,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
 
     setIsGenerating(true);
     try {
-      exportComprehensiveDossierPDF({
+      await exportComprehensiveDossierPDF({
         vault,
         periodLabel,
         transactions,

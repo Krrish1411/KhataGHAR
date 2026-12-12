@@ -11,8 +11,8 @@ export default defineConfig({
         manualChunks: {
           'vendor-react': ['react', 'react-dom', 'react-router-dom'],
           'vendor-charts': ['recharts'],
-          'vendor-export': ['jspdf', 'jspdf-autotable', 'xlsx'],
           'vendor-icons': ['lucide-react'],
+          'vendor-db': ['dexie'],
         },
       },
     },
