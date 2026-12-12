@@ -10,6 +10,7 @@ import {
 } from '../domain/householdCash';
 import { WeeklyEnvelopeBar } from '../components/household/WeeklyEnvelopeBar';
 import { CountCashSheet } from '../components/household/CountCashSheet';
+import { PresetChips } from '../components/household/PresetChips';
 import { QuickAddModal, type TransactionEntryMode } from '../components/transactions/QuickAddModal';
 import { getSimpleLang, tSimple } from '../i18n/simple';
 import { ArrowDownLeft, ArrowUpRight, Calculator, PlusCircle, Banknote } from 'lucide-react';
@@ -126,6 +127,26 @@ export const SimpleHomeView: React.FC = () => {
               <span>{tSimple(lang, 'countBtn')}</span>
               <Calculator className="w-7 h-7 shrink-0" />
             </button>
+
+            {activeVault && (
+              <div className="rounded-3xl border border-line bg-card p-4 sm:p-5 shadow-card">
+                <PresetChips
+                  vaultId={activeVault.id}
+                  account={cashAccount}
+                  numberFormat={numberFormat}
+                  largeText
+                  labels={{
+                    title: tSimple(lang, 'presetsTitle'),
+                    edit: tSimple(lang, 'editPresets'),
+                    addPreset: tSimple(lang, 'addPreset'),
+                    presetName: tSimple(lang, 'presetName'),
+                    presetAmount: tSimple(lang, 'presetAmount'),
+                    save: tSimple(lang, 'save'),
+                    cancel: tSimple(lang, 'cancel'),
+                  }}
+                />
+              </div>
+            )}
           </div>
         )}
       </div>

@@ -4,6 +4,7 @@ import { Button } from '../common/Button';
 import { QuickAddModal } from '../transactions/QuickAddModal';
 import { CountCashSheet } from './CountCashSheet';
 import { WeeklyEnvelopeBar } from './WeeklyEnvelopeBar';
+import { PresetChips } from './PresetChips';
 import { useVault } from '../../context/VaultContext';
 import { usePrivacy } from '../../context/PrivacyContext';
 import { useToast } from '../../ui/Toast';
@@ -122,6 +123,16 @@ export const HouseholdCashCard: React.FC = () => {
             <span>Kitna bacha?</span>
           </Button>
         </div>
+
+        {activeVault && (
+          <div className="pt-2 border-t border-line">
+            <PresetChips
+              vaultId={activeVault.id}
+              account={cashAccount}
+              numberFormat={numberFormat}
+            />
+          </div>
+        )}
       </Card>
 
       {isCountOpen && (
