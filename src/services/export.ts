@@ -185,7 +185,7 @@ export function exportTransactionsToCSV(
 }
 
 // ---------------------------------------------------------------------------
-// 2. FILTER-AWARE NATIVE EXCEL (.XLSX) EXPORT (SheetJS)
+// 2. FILTER-AWARE NATIVE EXCEL (.XLSX) EXPORT (ExcelJS)
 // ---------------------------------------------------------------------------
 
 export async function exportTransactionsToExcel(
@@ -195,7 +195,8 @@ export async function exportTransactionsToExcel(
   vault: VaultMeta,
   filenameSuffix: string = 'Filtered'
 ) {
-  const XLSX = await import('xlsx');
+  const ExcelJSModule = await import('exceljs');
+  const ExcelJS = ExcelJSModule.default ?? ExcelJSModule;
   const catMap = new Map(categories.map((c) => [c.id, c.name]));
   const accMap = new Map(accounts.map((a) => [a.id, a.name]));
 
@@ -232,24 +233,23 @@ export async function exportTransactionsToExcel(
     };
   });
 
-  const wb = XLSX.utils.book_new();
+  const wb = new ExcelJS.Workbook();
 
-  const wsLedger = XLSX.utils.json_to_sheet(ledgerRows);
-  // Column Widths
-  wsLedger['!cols'] = [
-    { wch: 12 }, // Date
-    { wch: 10 }, // Flow
-    { wch: 14 }, // Type
-    { wch: 22 }, // Category
-    { wch: 22 }, // Account
-    { wch: 14 }, // Amount
-    { wch: 8 },  // Currency
-    { wch: 34 }, // Note
-    { wch: 20 }, // Contact
-    { wch: 16 }, // Tags
-    { wch: 30 }, // Splits
+  const wsLedger = wb.addWorksheet('Ledger Transactions');
+  wsLedger.columns = [
+    { header: 'Date', key: 'Date', width: 12 },
+    { header: 'Flow', key: 'Flow', width: 10 },
+    { header: 'Type', key: 'Type', width: 14 },
+    { header: 'Category', key: 'Category', width: 22 },
+    { header: 'Account', key: 'Account', width: 22 },
+    { header: 'Amount', key: 'Amount', width: 14 },
+    { header: 'Currency', key: 'Currency', width: 8 },
+    { header: 'Description / Note', key: 'Description / Note', width: 34 },
+    { header: 'Entity / Contact', key: 'Entity / Contact', width: 20 },
+    { header: 'Tags', key: 'Tags', width: 16 },
+    { header: 'Split Details', key: 'Split Details', width: 30 },
   ];
-  XLSX.utils.book_append_sheet(wb, wsLedger, 'Ledger Transactions');
+  wsLedger.addRows(ledgerRows);
 
   // Sheet 2: Itemized Splits (if any split transactions present)
   const splitRows: Array<{
@@ -281,17 +281,17 @@ export async function exportTransactionsToExcel(
   });
 
   if (splitRows.length > 0) {
-    const wsSplits = XLSX.utils.json_to_sheet(splitRows);
-    wsSplits['!cols'] = [
-      { wch: 12 },
-      { wch: 26 },
-      { wch: 20 },
-      { wch: 22 },
-      { wch: 26 },
-      { wch: 14 },
-      { wch: 12 },
+    const wsSplits = wb.addWorksheet('Itemized Splits');
+    wsSplits.columns = [
+      { header: 'Parent Date', key: 'Parent Date', width: 12 },
+      { header: 'Parent Description', key: 'Parent Description', width: 26 },
+      { header: 'Parent Account', key: 'Parent Account', width: 20 },
+      { header: 'Split Category', key: 'Split Category', width: 22 },
+      { header: 'Split Note', key: 'Split Note', width: 26 },
+      { header: 'Split Amount', key: 'Split Amount', width: 14 },
+      { header: '% of Parent', key: '% of Parent', width: 12 },
     ];
-    XLSX.utils.book_append_sheet(wb, wsSplits, 'Itemized Splits');
+    wsSplits.addRows(splitRows);
   }
 
   // Sheet 3: Dossier Metadata & Financial Summary
@@ -313,12 +313,16 @@ export async function exportTransactionsToExcel(
     { Metric: 'Total Filtered Outflows', Value: totalOutflows },
     { Metric: 'Net Difference (Cash Flow)', Value: totalInflows - totalOutflows },
   ];
-  const wsSummary = XLSX.utils.json_to_sheet(summarySheetData);
-  wsSummary['!cols'] = [{ wch: 28 }, { wch: 32 }];
-  XLSX.utils.book_append_sheet(wb, wsSummary, 'Audit Summary');
+  const wsSummary = wb.addWorksheet('Audit Summary');
+  wsSummary.columns = [
+    { header: 'Metric', key: 'Metric', width: 28 },
+    { header: 'Value', key: 'Value', width: 32 },
+  ];
+  wsSummary.addRows(summarySheetData);
 
   // Generate buffer and trigger download
-  const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+  const buffer = await wb.xlsx.writeBuffer();
+  const wbout = new Uint8Array(buffer as ArrayBuffer);
   const dateStr = new Date().toISOString().split('T')[0];
   const filename = `KhataGhar_${vault.name.replace(/\s+/g, '_')}_${filenameSuffix}_${dateStr}.xlsx`;
   downloadBinary(

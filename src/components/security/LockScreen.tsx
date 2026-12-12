@@ -5,10 +5,8 @@ import { Input } from '../common/Input';
 import { Modal } from '../common/Modal';
 import { OnboardingModal } from './OnboardingModal';
 import { WelcomeLandingView } from '../welcome/WelcomeLandingView';
-import { WelcomeP2PSyncModal } from '../sync/WelcomeP2PSyncModal';
 import { importVaultEncrypted } from '../../services/backup';
-import { FEATURES } from '../../config/features';
-import { Lock, Unlock, Shield, Plus, Upload, KeyRound, CheckCircle2, Sparkles, ArrowLeftRight } from 'lucide-react';
+import { Lock, Unlock, Shield, Plus, Upload, KeyRound, CheckCircle2, Sparkles } from 'lucide-react';
 
 export const LockScreen: React.FC = () => {
   const { allVaults, activeVault, unlockVaultWithPassword, setActiveVaultMeta, refreshVaultList } = useAuth();
@@ -20,7 +18,6 @@ export const LockScreen: React.FC = () => {
   const [shake, setShake] = useState(false);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [isRestoreOpen, setIsRestoreOpen] = useState(false);
-  const [isSyncOpen, setIsSyncOpen] = useState(false);
 
   // Restore state
   const [backupFileText, setBackupFileText] = useState('');
@@ -196,15 +193,6 @@ export const LockScreen: React.FC = () => {
               <Plus className="w-3.5 h-3.5" />
               <span>New Vault</span>
             </button>
-            {FEATURES.P2P_SYNC_ENABLED && (
-              <button
-                onClick={() => setIsSyncOpen(true)}
-                className="flex items-center gap-1.5 hover:text-pine-600 font-semibold transition-colors cursor-pointer"
-              >
-                <ArrowLeftRight className="w-3.5 h-3.5 text-pine-600" />
-                <span>P2P Sync</span>
-              </button>
-            )}
             <button
               onClick={() => setIsRestoreOpen(true)}
               className="flex items-center gap-1.5 hover:text-pine-600 font-semibold transition-colors cursor-pointer"
@@ -305,14 +293,6 @@ export const LockScreen: React.FC = () => {
             </div>
           </form>
         </Modal>
-      )}
-
-      {/* Direct P2P Sync Modal */}
-      {isSyncOpen && (
-        <WelcomeP2PSyncModal
-          isOpen={isSyncOpen}
-          onClose={() => setIsSyncOpen(false)}
-        />
       )}
     </div>
   );

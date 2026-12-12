@@ -2452,6 +2452,40 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const updated = { ...goal, updatedAt: new Date().toISOString() };
     setGoals((prev) => prev.map((g) => (g.id === updated.id ? updated : g)));
     await saveEncryptedRecord('goal', updated, sessionKey);
+
+    if (updated.targetAmount > 0 && typeof window !== 'undefined') {
+      const pct = (updated.currentAmount / updated.targetAmount) * 100;
+      const storageKey = `growledger_goal_milestones_${activeVault.id}`;
+      let map: Record<string, number[]> = {};
+      try {
+        map = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      } catch {
+        map = {};
+      }
+      const reached = new Set<number>(Array.isArray(map[updated.id]) ? map[updated.id] : []);
+      const thresholds = [25, 50, 75, 100];
+      const newlyReached = thresholds.filter((t) => pct >= t && !reached.has(t));
+      if (newlyReached.length > 0) {
+        newlyReached.forEach((t) => reached.add(t));
+        map[updated.id] = Array.from(reached);
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(map));
+        } catch {
+          // ignore quota errors
+        }
+        const highest = newlyReached[newlyReached.length - 1];
+        window.dispatchEvent(
+          new CustomEvent('growledger-toast', {
+            detail: {
+              message:
+                highest >= 100
+                  ? `Goal "${updated.name}" is 100% funded!`
+                  : `Milestone: "${updated.name}" reached ${highest}%!`,
+            },
+          })
+        );
+      }
+    }
   };
 
   const deleteGoal = async (id: string): Promise<void> => {
