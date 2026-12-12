@@ -8,6 +8,7 @@ import { Button } from '../components/common/Button';
 import { AnimatedNumber } from '../components/common/AnimatedNumber';
 import { QuickAddModal } from '../components/transactions/QuickAddModal';
 import { Modal } from '../components/common/Modal';
+import { HouseholdCashCard } from '../components/household/HouseholdCashCard';
 import { formatCurrency, formatCompactCurrency } from '../utils/formatters';
 import { computeDerivedFinancials } from '../utils/financials';
 import type { Category } from '../types';
@@ -488,6 +489,9 @@ export const DashboardView: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* 1B. HOUSEHOLD CASH BOX (GHAR KA CASH) */}
+      <HouseholdCashCard />
 
       {/* 2. NET WORTH CARD & 8-MONTH TRAJECTORY */}
       <Card className="p-4 sm:p-5 overflow-hidden relative lift">

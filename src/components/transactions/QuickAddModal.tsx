@@ -48,12 +48,14 @@ interface QuickAddModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialType?: TransactionEntryMode;
+  initialAccountId?: string;
 }
 
 export const QuickAddModal: React.FC<QuickAddModalProps> = ({
   isOpen,
   onClose,
   initialType = 'expense',
+  initialAccountId,
 }) => {
   const {
     activeVault,
@@ -181,13 +183,17 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
 
     if (accounts.length > 0) {
       let preferredAccId = accounts[0].id;
-      try {
-        const lastUsed = localStorage.getItem('growledger_last_account_id');
-        if (lastUsed && accounts.some((a) => a.id === lastUsed)) {
-          preferredAccId = lastUsed;
+      if (initialAccountId && accounts.some((a) => a.id === initialAccountId)) {
+        preferredAccId = initialAccountId;
+      } else {
+        try {
+          const lastUsed = localStorage.getItem('growledger_last_account_id');
+          if (lastUsed && accounts.some((a) => a.id === lastUsed)) {
+            preferredAccId = lastUsed;
+          }
+        } catch {
+          // ignore
         }
-      } catch {
-        // ignore
       }
       setAccountId(preferredAccId);
       const otherAcc = accounts.find((a) => a.id !== preferredAccId);
@@ -199,7 +205,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
     if (liabilities.length > 0) {
       setSelectedLiabilityId(liabilities[0].id);
     }
-  }, [isOpen, initialType, accounts, assets, liabilities]);
+  }, [isOpen, initialType, initialAccountId, accounts, assets, liabilities]);
 
   const [categorySearch, setCategorySearch] = useState('');
 
