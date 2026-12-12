@@ -242,6 +242,59 @@ export async function cancelPlanNotification(planId: string): Promise<void> {
 }
 
 /**
+ * Schedule a daily repeating local reminder to count household cash ("Ghar ka Cash").
+ */
+export async function scheduleDailyHouseholdReminder(
+  vaultId: string,
+  hour: number,
+  minute: number
+): Promise<{ scheduled: boolean; permissionDenied: boolean }> {
+  const hasPerm = await requestNotificationPermission();
+  if (!hasPerm) {
+    return { scheduled: false, permissionDenied: true };
+  }
+  if (!isNativeMobile) {
+    return { scheduled: false, permissionDenied: false };
+  }
+  try {
+    await initNotificationChannels();
+    const notifId = hashStringToInt(`household_reminder_${vaultId}`);
+    await LocalNotifications.cancel({ notifications: [{ id: notifId }] }).catch(() => {});
+    await LocalNotifications.schedule({
+      notifications: [
+        {
+          id: notifId,
+          title: 'Ghar ka Cash',
+          body: 'Aaj ghar ka kharcha? Kitna bacha count karo.',
+          channelId: 'reminders',
+          schedule: {
+            on: { hour, minute },
+            allowWhileIdle: true,
+          },
+          smallIcon: 'ic_launcher_foreground',
+          extra: { type: 'household_reminder', vaultId },
+        },
+      ],
+    });
+    return { scheduled: true, permissionDenied: false };
+  } catch (err) {
+    console.warn('[Notification] Failed to schedule household reminder:', err);
+    return { scheduled: false, permissionDenied: false };
+  }
+}
+
+/**
+ * Cancel the daily repeating household cash reminder.
+ */
+export async function cancelDailyHouseholdReminder(vaultId: string): Promise<void> {
+  if (!isNativeMobile) return;
+  try {
+    const notifId = hashStringToInt(`household_reminder_${vaultId}`);
+    await LocalNotifications.cancel({ notifications: [{ id: notifId }] });
+  } catch {}
+}
+
+/**
  * Check and notify user of upcoming reminders upon vault unlock / app boot.
  * Scans for pending bills due within 2 days and savings goals approaching target date.
  */

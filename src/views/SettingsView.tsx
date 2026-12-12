@@ -15,6 +15,7 @@ import { changeVaultPassword, deleteVaultCompletely } from '../services/storage'
 import { isAcceptablePassword, deriveKey, encryptData, generateVerifier, DEFAULT_PBKDF2_ITERATIONS } from '../services/crypto';
 import { db } from '../db';
 import { NotificationSettingsCard } from '../components/settings/NotificationSettingsCard';
+import { HouseholdReminderCard } from '../components/settings/HouseholdReminderCard';
 import type { CurrencyCode, NumberFormatType, Account, Transaction, Category } from '../types';
 import {
   Settings,
@@ -555,8 +556,9 @@ export const SettingsView: React.FC = () => {
           )}
 
           {/* Notifications & Sound Reminders */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 space-y-4">
             <NotificationSettingsCard />
+            <HouseholdReminderCard />
           </div>
 
           {/* Theme Mode & Palettes */}
