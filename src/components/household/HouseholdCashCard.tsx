@@ -3,6 +3,7 @@ import { Card } from '../common/Card';
 import { Button } from '../common/Button';
 import { QuickAddModal } from '../transactions/QuickAddModal';
 import { CountCashSheet } from './CountCashSheet';
+import { WeeklyEnvelopeBar } from './WeeklyEnvelopeBar';
 import { useVault } from '../../context/VaultContext';
 import { usePrivacy } from '../../context/PrivacyContext';
 import { useToast } from '../../ui/Toast';
@@ -14,7 +15,7 @@ import {
 import { Banknote, PlusCircle, Calculator } from 'lucide-react';
 
 export const HouseholdCashCard: React.FC = () => {
-  const { activeVault, accounts, addAccount } = useVault();
+  const { activeVault, accounts, transactions, addAccount } = useVault();
   const { isPrivacyMode } = usePrivacy();
   const { toast } = useToast();
 
@@ -91,6 +92,15 @@ export const HouseholdCashCard: React.FC = () => {
               : formatCurrency(cashAccount.balance, cashAccount.currency, numberFormat)}
           </div>
         </div>
+
+        {activeVault && (
+          <WeeklyEnvelopeBar
+            vaultId={activeVault.id}
+            account={cashAccount}
+            transactions={transactions}
+            numberFormat={numberFormat}
+          />
+        )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <Button
