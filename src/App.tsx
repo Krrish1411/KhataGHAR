@@ -4,7 +4,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { PrivacyProvider } from './context/PrivacyContext';
 import { DialogProvider } from './context/DialogContext';
-import { LensProvider } from './context/LensContext';
+import { LensProvider, useLens } from './context/LensContext';
 import { VaultProvider } from './context/VaultContext';
 import { AppLayout } from './components/layout/AppLayout';
 import { LockScreen } from './components/security/LockScreen';
@@ -15,6 +15,12 @@ import { ConfirmSheetProvider } from './ui/ConfirmSheet';
 
 // Eager Home view for instant unlock; lazy-load all secondary views
 import { DashboardView } from './views/DashboardView';
+import { SimpleHomeView } from './views/SimpleHomeView';
+
+const HomeRoute: React.FC = () => {
+  const { lens } = useLens();
+  return lens === 'simple' ? <SimpleHomeView /> : <DashboardView />;
+};
 
 const AccountsView = lazy(() => import('./views/AccountsView').then((m) => ({ default: m.AccountsView })));
 const TransactionsView = lazy(() => import('./views/TransactionsView').then((m) => ({ default: m.TransactionsView })));
@@ -60,7 +66,7 @@ const AuthenticatedApp: React.FC = () => {
           <Suspense fallback={<PageSkeleton />}>
             <Routes>
               <Route path="/" element={<AppLayout />}>
-                <Route index element={<DashboardView />} />
+                <Route index element={<HomeRoute />} />
                 <Route path="accounts" element={<AccountsView />} />
                 <Route path="transactions" element={<TransactionsView />} />
                 <Route path="people" element={<PeopleLedgerView />} />

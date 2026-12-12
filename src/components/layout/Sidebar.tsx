@@ -94,7 +94,7 @@ const PRO_GROUPS = [
 
 export const Sidebar: React.FC<SidebarProps> = ({ isMobileOpen, onCloseMobile }) => {
   const [isInstallOpen, setIsInstallOpen] = useState(false);
-  const { isPro, setLens } = useLens();
+  const { lens, isPro, setLens } = useLens();
 
   useEffect(() => {
     if (!isMobileOpen || !onCloseMobile) return;
@@ -137,6 +137,32 @@ export const Sidebar: React.FC<SidebarProps> = ({ isMobileOpen, onCloseMobile })
             <span className="text-xs text-muted block truncate font-medium">
               {isPro ? 'Pro Mode' : 'Essentials'}
             </span>
+          </div>
+        </div>
+
+        {/* Mobile Mode Switcher (Simple / Essentials / Pro) */}
+        <div className="sm:hidden px-3 pt-3 shrink-0">
+          <div
+            className="grid grid-cols-3 bg-card2 border border-line rounded-xl p-1 gap-1"
+            role="tablist"
+            aria-label="Interface mode"
+          >
+            {(['simple', 'essentials', 'pro'] as const).map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => {
+                  setLens(mode);
+                  onCloseMobile?.();
+                }}
+                className={cn(
+                  'min-h-[40px] rounded-lg text-xs font-bold capitalize transition-colors cursor-pointer',
+                  lens === mode ? 'bg-pine text-white shadow-btn' : 'text-muted hover:text-ink'
+                )}
+              >
+                {mode}
+              </button>
+            ))}
           </div>
         </div>
 

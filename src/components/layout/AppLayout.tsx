@@ -17,6 +17,7 @@ import { APP_VERSION, AppVersionInfo } from '../../types';
 import { useAuth } from '../../context/AuthContext';
 import { useVault } from '../../context/VaultContext';
 import { usePrivacy } from '../../context/PrivacyContext';
+import { useLens } from '../../context/LensContext';
 import { Sparkles, ArrowRight, LogOut, Keyboard, Heart, X as CloseIcon, Plus, Search } from 'lucide-react';
 import { getEffectiveShortcuts, APP_SHORTCUTS, formatKeyDisplay } from '../../services/shortcuts';
 import type { TransactionEntryMode } from '../transactions/QuickAddModal';
@@ -46,6 +47,7 @@ export const AppLayout: React.FC = () => {
     folders,
   } = useVault();
   const { togglePrivacy } = usePrivacy();
+  const { isSimple } = useLens();
   const navigate = useNavigate();
   const location = useLocation();
   const isFitScreenView = location.pathname === '/notes' || location.pathname === '/documents';
@@ -424,13 +426,15 @@ export const AppLayout: React.FC = () => {
   return (
     <div className="h-screen h-[100dvh] overflow-hidden flex bg-ground text-ink transition-colors">
       {/* Desktop Fixed Sidebar + Mobile Drawer */}
-      <Sidebar
-        isMobileOpen={isMobileMenuOpen}
-        onCloseMobile={() => setIsMobileMenuOpen(false)}
-      />
+      {!isSimple && (
+        <Sidebar
+          isMobileOpen={isMobileMenuOpen}
+          onCloseMobile={() => setIsMobileMenuOpen(false)}
+        />
+      )}
 
       {/* Main Content Column (Scrolls independently while Sidebar remains permanently fixed) */}
-      <div className={`flex-1 flex flex-col min-w-0 h-screen h-[100dvh] overflow-y-auto overflow-x-hidden custom-scrollbar ${isFitScreenView ? 'overflow-hidden pb-0' : 'pb-24 md:pb-8'}`}>
+      <div className={`flex-1 flex flex-col min-w-0 h-screen h-[100dvh] overflow-y-auto overflow-x-hidden custom-scrollbar ${isFitScreenView ? 'overflow-hidden pb-0' : isSimple ? 'pb-6' : 'pb-24 md:pb-8'}`}>
         {/* Compact Demo Mode Strip */}
         {isDemoMode && (
           <div className="shrink-0 bg-pine-soft/70 border-b border-line px-4 py-1.5 text-xs flex items-center justify-between gap-2">
@@ -457,12 +461,14 @@ export const AppLayout: React.FC = () => {
           </div>
         )}
 
-        <Header
-          onOpenQuickAdd={() => setIsQuickAddOpen(true)}
-          onToggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          onOpenWelcome={() => setIsWelcomeOpen(true)}
-          onOpenSearch={() => setIsSearchOpen(true)}
-        />
+        {!isSimple && (
+          <Header
+            onOpenQuickAdd={() => setIsQuickAddOpen(true)}
+            onToggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            onOpenWelcome={() => setIsWelcomeOpen(true)}
+            onOpenSearch={() => setIsSearchOpen(true)}
+          />
+        )}
 
         <main className={`flex-1 w-full min-h-0 ${isFitScreenView ? 'px-2 sm:px-4 lg:px-6 py-2 sm:py-3 flex flex-col overflow-hidden' : 'px-3 sm:px-6 lg:px-8 py-5'}`}>
           <Outlet />
@@ -480,38 +486,42 @@ export const AppLayout: React.FC = () => {
       />
 
       {/* Global Floating Quick-Add & Command Palette Bar (Desktop/Tablet) */}
-      <div className="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setIsSearchOpen(true)}
-          title="Open Command Palette (Ctrl+K)"
-          className="h-11 px-3.5 rounded-full border border-line bg-card/95 backdrop-blur-md text-ink hover:border-pine shadow-lg flex items-center gap-2 text-xs font-bold transition-all hover:scale-[1.03] active:scale-[0.97] cursor-pointer"
-        >
-          <Search className="w-4 h-4 text-pine-text" />
-          <span>Search</span>
-          <kbd className="px-1.5 py-0.5 rounded bg-card2 border border-line font-mono text-xs text-muted">
-            Ctrl+K
-          </kbd>
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setQuickAddType('expense');
-            setIsQuickAddOpen(true);
-          }}
-          title="Quick Add Transaction"
-          className="h-12 px-4 rounded-full bg-pine-700 hover:bg-pine-600 text-white shadow-xl flex items-center gap-2 text-sm font-bold transition-all hover:scale-[1.04] active:scale-[0.96] cursor-pointer"
-        >
-          <Plus className="w-5 h-5 stroke-[2.5]" />
-          <span>Quick Add</span>
-        </button>
-      </div>
+      {!isSimple && (
+        <div className="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setIsSearchOpen(true)}
+            title="Open Command Palette (Ctrl+K)"
+            className="h-11 px-3.5 rounded-full border border-line bg-card/95 backdrop-blur-md text-ink hover:border-pine shadow-lg flex items-center gap-2 text-xs font-bold transition-all hover:scale-[1.03] active:scale-[0.97] cursor-pointer"
+          >
+            <Search className="w-4 h-4 text-pine-text" />
+            <span>Search</span>
+            <kbd className="px-1.5 py-0.5 rounded bg-card2 border border-line font-mono text-xs text-muted">
+              Ctrl+K
+            </kbd>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setQuickAddType('expense');
+              setIsQuickAddOpen(true);
+            }}
+            title="Quick Add Transaction"
+            className="h-12 px-4 rounded-full bg-pine-700 hover:bg-pine-600 text-white shadow-xl flex items-center gap-2 text-sm font-bold transition-all hover:scale-[1.04] active:scale-[0.96] cursor-pointer"
+          >
+            <Plus className="w-5 h-5 stroke-[2.5]" />
+            <span>Quick Add</span>
+          </button>
+        </div>
+      )}
 
       {/* Mobile Bottom Navigation */}
-      <BottomNav
-        onOpenMore={() => setIsMobileMenuOpen(true)}
-        onOpenQuickAdd={() => setIsQuickAddOpen(true)}
-      />
+      {!isSimple && (
+        <BottomNav
+          onOpenMore={() => setIsMobileMenuOpen(true)}
+          onOpenQuickAdd={() => setIsQuickAddOpen(true)}
+        />
+      )}
 
       {/* Global Privacy Re-Auth Modal */}
       <PrivacyAuthModal />

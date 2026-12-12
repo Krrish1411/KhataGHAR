@@ -190,12 +190,21 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuickAdd, onToggleMobileMe
             </button>
           )}
 
-          {/* Essentials vs Pro Lens Switch */}
+          {/* Simple vs Essentials vs Pro Lens Switch */}
           <div
             className="hidden sm:flex items-center bg-card2 border border-line rounded-full p-0.5"
             role="tablist"
             aria-label="Interface mode"
           >
+            <button
+              type="button"
+              onClick={() => setLens('simple')}
+              className={`px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                lens === 'simple' ? 'bg-pine text-white shadow-btn' : 'text-muted hover:text-ink'
+              }`}
+            >
+              Simple
+            </button>
             <button
               type="button"
               onClick={() => setLens('essentials')}

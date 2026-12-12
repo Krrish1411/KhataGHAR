@@ -1,10 +1,11 @@
 import React, { createContext, useContext, useState } from 'react';
 
-export type InterfaceLens = 'essentials' | 'pro';
+export type InterfaceLens = 'simple' | 'essentials' | 'pro';
 
 interface LensContextType {
   lens: InterfaceLens;
   isPro: boolean;
+  isSimple: boolean;
   setLens: (lens: InterfaceLens) => void;
   toggleLens: () => void;
 }
@@ -15,21 +16,32 @@ const LensContext = createContext<LensContextType | undefined>(undefined);
 
 export const LensProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [lens, setLensState] = useState<InterfaceLens>(() => {
-    const saved = typeof localStorage !== 'undefined' ? localStorage.getItem(LENS_STORAGE_KEY) : null;
-    return saved === 'pro' ? 'pro' : 'essentials';
+    try {
+      const saved = typeof localStorage !== 'undefined' ? localStorage.getItem(LENS_STORAGE_KEY) : null;
+      if (saved === 'pro' || saved === 'simple' || saved === 'essentials') return saved;
+    } catch {
+      // ignore storage errors
+    }
+    return 'essentials';
   });
 
   const setLens = (next: InterfaceLens) => {
     setLensState(next);
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(LENS_STORAGE_KEY, next);
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(LENS_STORAGE_KEY, next);
+      }
+    } catch {
+      // ignore storage errors
     }
   };
 
   const toggleLens = () => setLens(lens === 'essentials' ? 'pro' : 'essentials');
 
   return (
-    <LensContext.Provider value={{ lens, isPro: lens === 'pro', setLens, toggleLens }}>
+    <LensContext.Provider
+      value={{ lens, isPro: lens === 'pro', isSimple: lens === 'simple', setLens, toggleLens }}
+    >
       {children}
     </LensContext.Provider>
   );
