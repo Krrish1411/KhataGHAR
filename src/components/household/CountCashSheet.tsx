@@ -34,8 +34,6 @@ interface DraftSplitRow {
   amount: string;
 }
 
-const KEYPAD_KEYS = ['1', '2', '3', '⌫', '4', '5', '6', 'C', '7', '8', '9', '.', '0', '00'];
-
 export const CountCashSheet: React.FC<CountCashSheetProps> = ({
   isOpen,
   onClose,
@@ -83,20 +81,6 @@ export const CountCashSheet: React.FC<CountCashSheetProps> = ({
     if (parsedCounted === null) return null;
     return reconcileSpend(account.balance, parsedCounted);
   }, [account.balance, parsedCounted]);
-
-  const handleKeypadPress = (key: string) => {
-    setError('');
-    if (key === 'C') {
-      setCountedText('');
-      return;
-    }
-    if (key === '⌫') {
-      setCountedText((prev) => prev.slice(0, -1));
-      return;
-    }
-    if (key === '.' && countedText.includes('.')) return;
-    setCountedText((prev) => (prev === '0' && key !== '.' ? key : prev + key));
-  };
 
   const handleToggleSplit = () => {
     if (showSplit) {
@@ -352,24 +336,6 @@ export const CountCashSheet: React.FC<CountCashSheetProps> = ({
             )}
           </div>
         )}
-
-        {/* Numeric Keypad (same pattern as QuickAddModal) */}
-        <div className="grid grid-cols-4 gap-2" role="group" aria-label="Cash count numeric keypad">
-          {KEYPAD_KEYS.map((key) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => handleKeypadPress(key)}
-              className={`min-h-[48px] rounded-xl border border-line text-lg font-mono font-bold transition-all cursor-pointer active:scale-95 ${
-                key === '⌫' || key === 'C'
-                  ? 'bg-moss text-muted hover:text-ink hover:bg-card2'
-                  : 'bg-card text-ink hover:border-pine/50 hover:bg-moss/60'
-              } ${key === '0' ? 'col-span-2' : ''}`}
-            >
-              {key}
-            </button>
-          ))}
-        </div>
 
         <div className="flex items-center gap-2 pt-1">
           <Button

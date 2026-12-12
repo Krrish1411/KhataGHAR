@@ -120,7 +120,6 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
   const [showRecurring, setShowRecurring] = useState(false);
   const [showPaidByOther, setShowPaidByOther] = useState(false);
   const [showCategoryDropdown, setShowCategoryDropdown] = useState(false);
-  const [showKeypad, setShowKeypad] = useState(true);
 
   // Group Split State (Trip Splitter)
   const [isGroupSplitMode, setIsGroupSplitMode] = useState(false);
@@ -358,19 +357,6 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
     const current = parseSmartAmount(amount);
     const nextVal = isNaN(current) || current <= 0 ? addVal : current + addVal;
     setAmount(String(nextVal));
-  };
-
-  const handleKeypadPress = (key: string) => {
-    if (key === 'C') {
-      setAmount('');
-      return;
-    }
-    if (key === '⌫') {
-      setAmount((prev) => prev.slice(0, -1));
-      return;
-    }
-    if (key === '.' && amount.includes('.')) return;
-    setAmount((prev) => (prev === '0' && key !== '.' ? key : prev + key));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -893,6 +879,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
             </span>
             <input
               type="text"
+              inputMode="decimal"
               autoFocus
               placeholder="0.00"
               value={amount}
@@ -925,38 +912,7 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                 {chip.label}
               </button>
             ))}
-            <button
-              type="button"
-              onClick={() => setShowKeypad((prev) => !prev)}
-              className={`ml-auto px-2.5 py-1 rounded-lg border text-xs font-semibold transition-all cursor-pointer ${
-                showKeypad
-                  ? 'border-pine-500/40 bg-pine-500/10 text-pine-700 dark:text-pine-300'
-                  : 'border-line bg-moss text-muted hover:text-ink'
-              }`}
-            >
-              {showKeypad ? 'Hide Keypad' : 'Keypad'}
-            </button>
           </div>
-
-          {/* Numeric Keypad (E1 Amount-First Fast Add) */}
-          {showKeypad && (
-            <div className="grid grid-cols-4 gap-1.5 pt-1" role="group" aria-label="Amount numeric keypad">
-              {['1', '2', '3', '⌫', '4', '5', '6', 'C', '7', '8', '9', '.', '0', '00'].map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => handleKeypadPress(key)}
-                  className={`py-2 rounded-xl border border-line text-sm font-mono font-bold transition-all cursor-pointer active:scale-95 ${
-                    key === '⌫' || key === 'C'
-                      ? 'bg-moss text-muted hover:text-ink hover:bg-card'
-                      : 'bg-card text-ink hover:border-pine-500/50 hover:bg-moss/60'
-                  } ${key === '0' ? 'col-span-2' : ''}`}
-                >
-                  {key}
-                </button>
-              ))}
-            </div>
-          )}
 
           {/* Dynamic Frequent & Custom Expense Presets */}
           {entryMode === 'expense' && activeVault && (
