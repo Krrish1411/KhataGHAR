@@ -3,6 +3,7 @@ import { Modal } from '../common/Modal';
 import { Button } from '../common/Button';
 import { Badge } from '../common/Badge';
 import { exportComprehensiveDossierPDF, exportDOMToPDF, type ComprehensivePdfOptions } from '../../services/export';
+import { useToast } from '../../ui/Toast';
 import type {
   VaultMeta,
   Transaction,
@@ -67,6 +68,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
   summary,
   ratios,
 }) => {
+  const { toast } = useToast();
   const [exportMode, setExportMode] = useState<'visual' | 'vector'>('visual');
   const [visualTheme, setVisualTheme] = useState<'white-paper' | 'screen'>('white-paper');
   const [options, setOptions] = useState<ComprehensivePdfOptions>({
@@ -120,7 +122,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
       onClose();
     } catch (err) {
       console.error('Failed to capture visual PDF:', err);
-      alert('Could not capture visual report. Please make sure the report is loaded on screen.');
+      toast({ message: 'Could not capture visual report. Please make sure the report is loaded on screen.' });
     } finally {
       setIsGenerating(false);
     }
@@ -153,7 +155,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
       onClose();
     } catch (err) {
       console.error('Failed to generate PDF:', err);
-      alert('Could not generate PDF dossier. Please try again.');
+      toast({ message: 'Could not generate PDF dossier. Please try again.' });
     } finally {
       setIsGenerating(false);
     }

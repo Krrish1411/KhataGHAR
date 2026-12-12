@@ -21,6 +21,8 @@ import {
   Edit2,
 } from 'lucide-react';
 import { formatPercent, formatCompactCurrency, formatCurrency } from '../../utils/formatters';
+import { useToast } from '../../ui/Toast';
+import { useConfirmSheet } from '../../ui/ConfirmSheet';
 
 interface AssetDetailModalProps {
   isOpen: boolean;
@@ -37,6 +39,8 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
 }) => {
   const { assets, accounts, addAssetTranche, deleteAssetTranche, updateAssetUnitPrice, sellAsset, recordDividend, activeVault } = useVault();
   const { isPrivacyMode } = usePrivacy();
+  const { toast } = useToast();
+  const { confirm: confirmSheet } = useConfirmSheet();
 
   // Always use the live asset from context to ensure instant dynamic updates on save/delete
   const liveAsset = assets.find((a) => a.id === asset.id) || asset;
@@ -177,14 +181,14 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
     e.preventDefault();
     const proceeds = parseFloat(sellTotalProceeds);
     if (isNaN(proceeds) || proceeds <= 0) {
-      alert('Please enter a valid sale proceeds amount');
+      toast({ message: 'Please enter a valid sale proceeds amount' });
       return;
     }
     const unitsSold = parseFloat(sellUnits) || 0;
     const unitPrice = parseFloat(sellUnitPrice) || undefined;
     const destAccId = sellAccountId || (accounts.length > 0 ? accounts[0].id : '');
     if (!destAccId) {
-      alert('Please select a bank account to receive proceeds');
+      toast({ message: 'Please select a bank account to receive proceeds' });
       return;
     }
 
@@ -204,7 +208,7 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
       setSellTotalProceeds('');
       setSellNote('');
     } catch (err: any) {
-      alert(err?.message || 'Failed to process sale');
+      toast({ message: err?.message || 'Failed to process sale' });
     } finally {
       setIsSubmitting(false);
     }
@@ -214,12 +218,12 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
     e.preventDefault();
     const amt = parseFloat(divAmount);
     if (isNaN(amt) || amt <= 0) {
-      alert('Please enter a valid dividend amount');
+      toast({ message: 'Please enter a valid dividend amount' });
       return;
     }
     const destAccId = divAccountId || (accounts.length > 0 ? accounts[0].id : '');
     if (!destAccId) {
-      alert('Please select an account to receive dividend income');
+      toast({ message: 'Please select an account to receive dividend income' });
       return;
     }
 
@@ -236,18 +240,24 @@ export const AssetDetailModal: React.FC<AssetDetailModalProps> = ({
       setDivAmount('');
       setDivNote('');
     } catch (err: any) {
-      alert(err?.message || 'Failed to record dividend');
+      toast({ message: err?.message || 'Failed to record dividend' });
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const handleDeleteTranche = async (trancheId: string, amt: number, isSell?: boolean) => {
-    const confirmMsg = isSell
-      ? `Undo this sale / redemption of ${baseCurrency} ${amt}? This will restore the sold units and cost basis back into your active portfolio.`
-      : `Delete this SIP installment of ${baseCurrency} ${amt}?`;
-    if (window.confirm(confirmMsg)) {
+    const ok = await confirmSheet({
+      title: isSell ? 'Undo Sale / Redemption?' : 'Delete SIP Installment?',
+      body: isSell
+        ? `Undo this sale / redemption of ${baseCurrency} ${amt}? This will restore the sold units and cost basis back into your active portfolio.`
+        : `Delete this SIP installment of ${baseCurrency} ${amt}?`,
+      confirmLabel: isSell ? 'Undo Sale' : 'Delete',
+      danger: true,
+    });
+    if (ok) {
       await deleteAssetTranche(liveAsset.id, trancheId);
+      toast({ message: isSell ? 'Sale undone and units restored' : 'Installment deleted' });
     }
   };
 

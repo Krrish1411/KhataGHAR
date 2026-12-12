@@ -1,6 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { useVault } from '../context/VaultContext';
 import { usePrivacy } from '../context/PrivacyContext';
+import { useToast } from '../ui/Toast';
+import { useConfirmSheet } from '../ui/ConfirmSheet';
 import { Button } from '../components/common/Button';
 import { Modal } from '../components/common/Modal';
 import { Select } from '../components/common/Select';
@@ -68,6 +70,8 @@ export const ImportView: React.FC = () => {
     activeVault,
   } = useVault();
   const { isPrivacyMode } = usePrivacy();
+  const { toast } = useToast();
+  const { confirm: confirmSheet } = useConfirmSheet();
 
   const [activeTab, setActiveTab] = useState<'statement' | 'sms'>('statement');
   const [selectedAccountId, setSelectedAccountId] = useState(accounts.length > 0 ? accounts[0].id : '');
@@ -338,7 +342,7 @@ export const ImportView: React.FC = () => {
     if (!splitTargetTx) return;
     const num1 = parseFloat(splitPart1Amount);
     if (isNaN(num1) || num1 <= 0 || num1 >= splitTargetTx.amount) {
-      alert(`Please enter an amount between 0 and ${splitTargetTx.amount}`);
+      toast({ message: `Please enter an amount between 0 and ${splitTargetTx.amount}` });
       return;
     }
     const num2 = Math.round((splitTargetTx.amount - num1) * 100) / 100;
@@ -378,13 +382,13 @@ export const ImportView: React.FC = () => {
 
   const handleUndoLastImport = async () => {
     if (!lastImportBatch) return;
-    if (
-      !window.confirm(
-        `Undo last statement import of ${lastImportBatch.count} transactions for ${lastImportBatch.accountName}? Account balances and changes will be automatically restored.`
-      )
-    ) {
-      return;
-    }
+    const ok = await confirmSheet({
+      title: 'Undo Last Import?',
+      body: `Undo last statement import of ${lastImportBatch.count} transactions for ${lastImportBatch.accountName}? Account balances and changes will be automatically restored.`,
+      confirmLabel: 'Undo Import',
+      danger: true,
+    });
+    if (!ok) return;
 
     setIsUndoing(true);
     try {
@@ -395,7 +399,7 @@ export const ImportView: React.FC = () => {
         `Successfully reversed import! Removed ${removedCount} transactions and restored account balances.`
       );
     } catch (err: any) {
-      alert(`Undo failed: ${err.message}`);
+      toast({ message: `Undo failed: ${err.message}` });
     } finally {
       setIsUndoing(false);
     }
@@ -404,13 +408,13 @@ export const ImportView: React.FC = () => {
   // Commit Staged Transactions to Vault with Batch Tagging
   const handleCommitStatement = async () => {
     if (!selectedAccountId) {
-      alert('Please choose an account to assign these transactions to.');
+      toast({ message: 'Please choose an account to assign these transactions to.' });
       return;
     }
 
     const toImport = stagedTxs.filter((t) => t.selected);
     if (toImport.length === 0) {
-      alert('No transactions selected for import.');
+      toast({ message: 'No transactions selected for import.' });
       return;
     }
 
@@ -740,7 +744,7 @@ export const ImportView: React.FC = () => {
       setStagedTxs([]);
       setCsvFileName('');
     } catch (err: any) {
-      alert(`Import failed: ${err.message}`);
+      toast({ message: `Import failed: ${err.message}` });
     } finally {
       setIsImporting(false);
     }
@@ -757,13 +761,13 @@ export const ImportView: React.FC = () => {
   // Commit Parsed SMS
   const handleCommitSMS = async () => {
     if (!smsAccountId) {
-      alert('Please select an account.');
+      toast({ message: 'Please select an account.' });
       return;
     }
 
     const selectedSMS = parsedSMSList.filter((_, i) => selectedSMSIndices.has(i));
     if (selectedSMS.length === 0) {
-      alert('No SMS selected.');
+      toast({ message: 'No SMS selected.' });
       return;
     }
 
@@ -789,7 +793,7 @@ export const ImportView: React.FC = () => {
       setSmsRawText('');
       setParsedSMSList([]);
     } catch (err: any) {
-      alert(`Import failed: ${err.message}`);
+      toast({ message: `Import failed: ${err.message}` });
     } finally {
       setIsImporting(false);
     }
@@ -1122,8 +1126,14 @@ export const ImportView: React.FC = () => {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => {
-                      if (window.confirm('Cancel this import? Your staged rows will be discarded.')) {
+                    onClick={async () => {
+                      const ok = await confirmSheet({
+                        title: 'Cancel Import?',
+                        body: 'Cancel this import? Your staged rows will be discarded.',
+                        confirmLabel: 'Discard Rows',
+                        danger: true,
+                      });
+                      if (ok) {
                         setStep('upload');
                         setCsvRows([]);
                         setStagedTxs([]);

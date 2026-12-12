@@ -1,6 +1,8 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useVault } from '../context/VaultContext';
 import { usePrivacy } from '../context/PrivacyContext';
+import { useToast } from '../ui/Toast';
+import { useConfirmSheet } from '../ui/ConfirmSheet';
 import { Input } from '../components/common/Input';
 import { Select } from '../components/common/Select';
 import { AnimatedNumber } from '../components/common/AnimatedNumber';
@@ -83,12 +85,15 @@ export const TransactionsView: React.FC = () => {
     assets,
     liabilities,
     peopleLedger,
+    addTransaction,
     deleteTransaction,
     deletePeopleEntry,
     deleteSettlement,
     activeVault,
   } = useVault();
   const { isPrivacyMode } = usePrivacy();
+  const { toast } = useToast();
+  const { confirm: confirmSheet } = useConfirmSheet();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [typeFilter, setTypeFilter] = useState<string>('all');
@@ -364,32 +369,43 @@ export const TransactionsView: React.FC = () => {
 
   // 4. Delete & Edit Handlers
   const handleDeleteEntry = async (entry: UnifiedLedgerEntry) => {
-    if (entry.source === 'transaction') {
-      if (
-        window.confirm(
-          `Delete transaction "${entry.title}" of ${formatCurrency(entry.amount, baseCurrency, numberFormat, isPrivacyMode)}? The corresponding account balance will be reversed.`
-        )
-      ) {
-        await deleteTransaction(entry.originalId);
-        if (selectedEntryId === entry.id) setSelectedEntryId(null);
-      }
+    if (entry.source === 'transaction' && entry.rawTransaction) {
+      const savedTx = entry.rawTransaction;
+      await deleteTransaction(entry.originalId);
+      if (selectedEntryId === entry.id) setSelectedEntryId(null);
+      toast({
+        message: `Deleted "${entry.title}"`,
+        action: {
+          label: 'Undo',
+          onClick: async () => {
+            const { id: _id, vaultId: _v, updatedAt: _u, ...rest } = savedTx;
+            await addTransaction(rest);
+          },
+        },
+      });
     } else if (entry.source === 'people') {
-      if (
-        window.confirm(
-          `Delete ${entry.type} entry for "${entry.contactName}" of ${formatCurrency(entry.amount, baseCurrency, numberFormat, isPrivacyMode)}? Account balance and all its settlements will be reversed.`
-        )
-      ) {
+      const ok = await confirmSheet({
+        title: 'Delete People Entry?',
+        body: `Delete ${entry.type} entry for "${entry.contactName}" of ${formatCurrency(entry.amount, baseCurrency, numberFormat, isPrivacyMode)}? Account balance and all its settlements will be reversed.`,
+        confirmLabel: 'Delete',
+        danger: true,
+      });
+      if (ok) {
         await deletePeopleEntry(entry.originalId);
         if (selectedEntryId === entry.id) setSelectedEntryId(null);
+        toast({ message: 'Entry deleted' });
       }
     } else if (entry.source === 'settlement' && entry.parentId) {
-      if (
-        window.confirm(
-          `Delete settlement / return of ${formatCurrency(entry.amount, baseCurrency, numberFormat, isPrivacyMode)} for "${entry.contactName}"? The linked account balance will be reversed.`
-        )
-      ) {
+      const ok = await confirmSheet({
+        title: 'Delete Settlement?',
+        body: `Delete settlement / return of ${formatCurrency(entry.amount, baseCurrency, numberFormat, isPrivacyMode)} for "${entry.contactName}"? The linked account balance will be reversed.`,
+        confirmLabel: 'Delete',
+        danger: true,
+      });
+      if (ok) {
         await deleteSettlement(entry.parentId, entry.originalId);
         if (selectedEntryId === entry.id) setSelectedEntryId(null);
+        toast({ message: 'Settlement deleted' });
       }
     }
   };

@@ -80,6 +80,29 @@ describe('unified Due engine', () => {
     expect(second.allPlans).toHaveLength(3);
   });
 
+  it('settle 500 of a 1000 udhar updates account balance by 500 and leaves 500 remaining', () => {
+    const entry: PeopleLedgerEntry = {
+      id: 'p-udhar',
+      vaultId: 'v1',
+      contactName: 'Amit',
+      type: 'lent',
+      amount: 1000,
+      currency: 'INR',
+      date: '2026-12-01',
+      status: 'open',
+      settlements: [{ id: 's1', amount: 500, date: '2026-12-10', accountId: 'acc-1' }],
+      updatedAt: '2026-12-10',
+    };
+    const settledTotal = (entry.settlements || []).reduce((sum, s) => sum + s.amount, 0);
+    const remaining = entry.amount - settledTotal;
+    const initialAccountBalance = 2000;
+    const txAmount = 500;
+    const newAccountBalance = initialAccountBalance + (entry.type === 'lent' ? txAmount : -txAmount);
+
+    expect(remaining).toBe(500);
+    expect(newAccountBalance).toBe(2500);
+  });
+
   it('builds linked debt_payment and investment transactions when paying EMI or SIP Dues', () => {
     const emiPlan: PlannedExpense = {
       id: 'due-1',

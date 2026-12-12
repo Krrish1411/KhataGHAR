@@ -127,6 +127,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setSessionKey(migrationResult.modernKey);
         setActiveVault(targetVault);
         await refreshVaultList(false, targetVault);
+        if (targetVault.decoyConfig?.enabled && targetVault.decoyConfig.pinHash) {
+          window.dispatchEvent(
+            new CustomEvent('growledger-toast', {
+              detail: { message: 'Re-save your decoy PIN in Settings to upgrade its security' },
+            })
+          );
+        }
         return true;
       }
 

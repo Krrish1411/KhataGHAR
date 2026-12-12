@@ -4,7 +4,6 @@
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import html2canvas from 'html2canvas';
-import * as XLSX from 'xlsx';
 import type {
   Transaction,
   Account,
@@ -191,13 +190,14 @@ export function exportTransactionsToCSV(
 // 2. FILTER-AWARE NATIVE EXCEL (.XLSX) EXPORT (SheetJS)
 // ---------------------------------------------------------------------------
 
-export function exportTransactionsToExcel(
+export async function exportTransactionsToExcel(
   entries: GenericExportItem[] | Transaction[],
   categories: Category[],
   accounts: Account[],
   vault: VaultMeta,
   filenameSuffix: string = 'Filtered'
 ) {
+  const XLSX = await import('xlsx');
   const catMap = new Map(categories.map((c) => [c.id, c.name]));
   const accMap = new Map(accounts.map((a) => [a.id, a.name]));
 

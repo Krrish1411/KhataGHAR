@@ -8,6 +8,8 @@ import { PeopleEntryModal } from './PeopleEntryModal';
 import { EditSettlementModal } from './EditSettlementModal';
 import { SettleModal } from './SettleModal';
 import { ContactModal } from './ContactModal';
+import { useConfirmSheet } from '../../ui/ConfirmSheet';
+import { useToast } from '../../ui/Toast';
 import { formatCurrency } from '../../utils/formatters';
 import { formatReadableDate } from '../../utils/dates';
 import type { PeopleLedgerEntry, SettlementRecord, PeopleEntryType } from '../../types';
@@ -55,6 +57,8 @@ export const ContactDetailModal: React.FC<ContactDetailModalProps> = ({
 }) => {
   const { peopleLedger, accounts, activeVault, deletePeopleEntry, deleteSettlement } = useVault();
   const { isPrivacyMode } = usePrivacy();
+  const { confirm: confirmSheet } = useConfirmSheet();
+  const { toast } = useToast();
 
   const [entryToEdit, setEntryToEdit] = useState<PeopleLedgerEntry | undefined>(undefined);
   const [settlementToEdit, setSettlementToEdit] = useState<{
@@ -497,8 +501,15 @@ export const ContactDetailModal: React.FC<ContactDetailModalProps> = ({
                               <button
                                 type="button"
                                 onClick={async () => {
-                                  if (window.confirm('Delete this ledger entry and associated records?')) {
+                                  const ok = await confirmSheet({
+                                    title: 'Delete Ledger Entry?',
+                                    body: 'Delete this ledger entry and associated records?',
+                                    confirmLabel: 'Delete',
+                                    danger: true,
+                                  });
+                                  if (ok) {
                                     await deletePeopleEntry(item.rawEntry.id);
+                                    toast({ message: 'Ledger entry deleted' });
                                   }
                                 }}
                                 className="p-1 rounded text-muted hover:text-flare-600 transition-colors cursor-pointer"
@@ -527,11 +538,16 @@ export const ContactDetailModal: React.FC<ContactDetailModalProps> = ({
                               <button
                                 type="button"
                                 onClick={async () => {
-                                  if (
-                                    item.rawSettlement &&
-                                    window.confirm('Delete this settlement and restore balance?')
-                                  ) {
+                                  if (!item.rawSettlement) return;
+                                  const ok = await confirmSheet({
+                                    title: 'Delete Settlement?',
+                                    body: 'Delete this settlement and restore the balance?',
+                                    confirmLabel: 'Delete',
+                                    danger: true,
+                                  });
+                                  if (ok) {
                                     await deleteSettlement(item.rawEntry.id, item.rawSettlement.id);
+                                    toast({ message: 'Settlement deleted and balance restored' });
                                   }
                                 }}
                                 className="p-1 rounded text-muted hover:text-flare-600 transition-colors cursor-pointer"

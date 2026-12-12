@@ -21,8 +21,10 @@ import {
   Eye,
   EyeOff,
 } from 'lucide-react';
+import { useToast } from '../../ui/Toast';
 
 export const UniversalBackupCard: React.FC = () => {
+  const { toast } = useToast();
   const { activeVault, refreshVaultList, setSessionCredentials } = useAuth();
   const {
     accounts,
@@ -128,7 +130,7 @@ export const UniversalBackupCard: React.FC = () => {
       setIsPlainWarningOpen(false);
     } catch (err: any) {
       console.error('Failed to export plain snapshot:', err);
-      alert('Failed to export snapshot: ' + (err?.message || 'Unknown error'));
+      toast({ message: 'Failed to export snapshot: ' + (err?.message || 'Unknown error') });
     } finally {
       setIsExportingPlain(false);
     }

@@ -9,7 +9,6 @@ import { WelcomeModal } from '../common/WelcomeModal';
 import { OnboardingModal } from '../security/OnboardingModal';
 import { Modal } from '../common/Modal';
 import { Button } from '../common/Button';
-import { P2PSyncModal } from '../sync/P2PSyncModal';
 import { SupportCoffeeModal } from '../common/SupportCoffeeModal';
 import { UpdateModal } from '../common/UpdateModal';
 import { VaultRecoveryModal } from '../security/VaultRecoveryModal';
@@ -57,7 +56,6 @@ export const AppLayout: React.FC = () => {
   const [quickAddType, setQuickAddType] = useState<TransactionEntryMode>('expense');
   const [isNewVaultOpen, setIsNewVaultOpen] = useState(false);
   const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
-  const [isSyncModalOpen, setIsSyncModalOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isWelcomeOpen, setIsWelcomeOpen] = useState(false);
 
@@ -320,10 +318,6 @@ export const AppLayout: React.FC = () => {
         setIsShortcutsOpen(false);
         return true;
       }
-      if (isSyncModalOpen) {
-        setIsSyncModalOpen(false);
-        return true;
-      }
       if (isSupportModalOpen) {
         setIsSupportModalOpen(false);
         return true;
@@ -347,7 +341,6 @@ export const AppLayout: React.FC = () => {
   }, [
     isQuickAddOpen,
     isShortcutsOpen,
-    isSyncModalOpen,
     isSupportModalOpen,
     isNewVaultOpen,
     isWelcomeOpen,
@@ -434,7 +427,6 @@ export const AppLayout: React.FC = () => {
       <Sidebar
         isMobileOpen={isMobileMenuOpen}
         onCloseMobile={() => setIsMobileMenuOpen(false)}
-        onOpenSync={FEATURES.P2P_SYNC_ENABLED ? () => setIsSyncModalOpen(true) : undefined}
       />
 
       {/* Main Content Column (Scrolls independently while Sidebar remains permanently fixed) */}
@@ -469,7 +461,6 @@ export const AppLayout: React.FC = () => {
           onOpenQuickAdd={() => setIsQuickAddOpen(true)}
           onToggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           onOpenWelcome={() => setIsWelcomeOpen(true)}
-          onOpenSync={FEATURES.P2P_SYNC_ENABLED ? () => setIsSyncModalOpen(true) : undefined}
           onOpenSearch={() => setIsSearchOpen(true)}
         />
 
@@ -477,14 +468,6 @@ export const AppLayout: React.FC = () => {
           <Outlet />
         </main>
       </div>
-
-      {/* P2P Device Sync Modal */}
-      {isSyncModalOpen && (
-        <P2PSyncModal
-          isOpen={isSyncModalOpen}
-          onClose={() => setIsSyncModalOpen(false)}
-        />
-      )}
 
       {/* Global Ctrl+K Command Palette */}
       <CommandPalette

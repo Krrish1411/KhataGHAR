@@ -10,6 +10,8 @@ import { AppLayout } from './components/layout/AppLayout';
 import { LockScreen } from './components/security/LockScreen';
 import { ErrorBoundary } from './ui/ErrorBoundary';
 import { PageSkeleton } from './ui/Skeleton';
+import { ToastProvider } from './ui/Toast';
+import { ConfirmSheetProvider } from './ui/ConfirmSheet';
 
 // Eager Home view for instant unlock; lazy-load all secondary views
 import { DashboardView } from './views/DashboardView';
@@ -90,7 +92,11 @@ export function App() {
         <AuthProvider>
           <PrivacyProvider>
             <DialogProvider>
-              <AuthenticatedApp />
+              <ToastProvider>
+                <ConfirmSheetProvider>
+                  <AuthenticatedApp />
+                </ConfirmSheetProvider>
+              </ToastProvider>
             </DialogProvider>
           </PrivacyProvider>
         </AuthProvider>

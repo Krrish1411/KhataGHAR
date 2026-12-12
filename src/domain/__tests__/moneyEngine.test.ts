@@ -237,4 +237,27 @@ describe('computeMoneySummary', () => {
     expect(decPoint).toBeDefined();
     expect(octPoint!.netWorth).not.toBe(decPoint!.netWorth);
   });
+
+  it('computes spendable = 5500 for balance 10000, EMI 2000, planned bill 1500, card due 1000', () => {
+    const summary = computeMoneySummary({
+      accounts: [
+        { id: 'b1', vaultId: 'v1', name: 'Bank', type: 'bank', currency: 'INR', balance: 10000, isVisibleOnDashboard: true, tag: 'personal', updatedAt: '2026-12-01' },
+        { id: 'c1', vaultId: 'v1', name: 'Card', type: 'credit_card', currency: 'INR', balance: -1000, isVisibleOnDashboard: true, tag: 'personal', updatedAt: '2026-12-01' },
+      ],
+      transactions: [],
+      peopleLedger: [],
+      budgets: [],
+      assets: [],
+      liabilities: [
+        { id: 'l1', vaultId: 'v1', name: 'EMI', type: 'personal_loan', lender: 'Bank', principalAmount: 50000, outstandingBalance: 20000, interestRate: 10, emiAmount: 2000, currency: 'INR', updatedAt: '2026-12-01' },
+      ],
+      goals: [],
+      plannedExpenses: [
+        { id: 'pe1', vaultId: 'v1', name: 'Internet', amount: 1500, dueDate: '2026-12-20', recurrence: 'monthly', status: 'pending', updatedAt: '2026-12-01' },
+      ],
+      baseCurrency: 'INR',
+      asOfDate: BASE_DATE,
+    });
+    expect(summary.availableToSpend).toBe(5500);
+  });
 });

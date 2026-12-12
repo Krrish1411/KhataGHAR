@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useVault } from '../context/VaultContext';
 import { usePrivacy } from '../context/PrivacyContext';
+import { useToast } from '../ui/Toast';
 import { Modal } from '../components/common/Modal';
 import { ConfirmModal } from '../components/common/ConfirmModal';
 import { Input } from '../components/common/Input';
@@ -49,6 +50,7 @@ const EMOJI_OPTIONS = ['📝', '💡', '📌', '📑', '📊', '💰', '🛡️'
 export const NotesView: React.FC = () => {
   const { notes, folders, addNote, updateNote, deleteNote, addFolder, deleteFolder } = useVault();
   const { isPrivacyMode } = usePrivacy();
+  const { toast } = useToast();
 
   const [selectedFolderId, setSelectedFolderId] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -288,7 +290,7 @@ export const NotesView: React.FC = () => {
   const startAudioRecording = async () => {
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        alert('Audio recording is not supported on this device/browser.');
+        toast({ message: 'Audio recording is not supported on this device/browser.' });
         return;
       }
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -338,7 +340,7 @@ export const NotesView: React.FC = () => {
       }, 1000);
     } catch (err: any) {
       console.warn('Microphone permission or recording error:', err);
-      alert('Microphone permission required for audio recording. Please grant microphone access in settings.');
+      toast({ message: 'Microphone permission required for audio recording. Please grant microphone access in settings.' });
     }
   };
 

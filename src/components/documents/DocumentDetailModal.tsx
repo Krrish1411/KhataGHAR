@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Modal } from '../common/Modal';
 import { useVault } from '../../context/VaultContext';
 import { useConfirm } from '../../context/DialogContext';
+import { useToast } from '../../ui/Toast';
 import { formatFileSize, formatCurrency } from '../../utils/formatters';
 import { formatReadableDate, formatReadableDateTime } from '../../utils/dates';
 import { processFileForVault } from '../../utils/imageCompressor';
@@ -50,6 +51,7 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
   isOpen,
   onClose,
 }) => {
+  const { toast } = useToast();
   const {
     documents,
     documentFolders,
@@ -399,9 +401,9 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
         status: 'pending',
         notes: `Document renewal scheduled for "${doc.name}"`,
       });
-      alert(`Renewal reminder added to Planned Expenses for ${formatReadableDate(doc.expiryDate)}!`);
+      toast({ message: `Renewal reminder added to Planned Expenses for ${formatReadableDate(doc.expiryDate)}!` });
     } catch {
-      alert('Could not schedule renewal. Please try again.');
+      toast({ message: 'Could not schedule renewal. Please try again.' });
     } finally {
       setSchedulingRenewal(false);
     }

@@ -286,11 +286,12 @@ export const PeopleLedgerView: React.FC = () => {
           </div>
           <button
             onClick={async () => {
-              if (
-                window.confirm(
-                  `Clean up all ${statementEntries.length} statement import record(s)? This will delete them and restore account balances.`
-                )
-              ) {
+              const ok = await confirm({
+                title: 'Clean Up Statement Entries?',
+                description: `Clean up all ${statementEntries.length} statement import record(s)? This will delete them and restore account balances.`,
+                variant: 'danger',
+              });
+              if (ok) {
                 for (const entry of statementEntries) {
                   await deletePeopleEntry(entry.id);
                 }
@@ -913,7 +914,12 @@ export const PeopleLedgerView: React.FC = () => {
                               const confirmMsg = hasActiveBal
                                 ? `Delete contact "${contact.name}" and all ${contact.entries.length} associated record(s)? Linked account balances will be restored.`
                                 : `Delete contact profile "${contact.name}"?`;
-                              if (window.confirm(confirmMsg)) {
+                              const ok = await confirm({
+                                title: `Delete ${contact.name}?`,
+                                description: confirmMsg,
+                                variant: 'danger',
+                              });
+                              if (ok) {
                                 for (const entry of contact.entries) {
                                   await deletePeopleEntry(entry.id);
                                 }

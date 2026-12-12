@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { formatFileSize } from '../../utils/formatters';
 import { processFileForVault } from '../../utils/imageCompressor';
 import { DocumentHubPickerModal } from './DocumentHubPickerModal';
+import { useToast } from '../../ui/Toast';
 import type { LinkedEntityType, DocumentRecord } from '../../types';
 import {
   Paperclip,
@@ -42,6 +43,7 @@ export const AttachmentField: React.FC<AttachmentFieldProps> = ({
   onChange,
   defaultFolderId,
 }) => {
+  const { toast } = useToast();
   const [isPickerOpen, setIsPickerOpen] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [isUncompressed, setIsUncompressed] = useState(false);
@@ -71,7 +73,7 @@ export const AttachmentField: React.FC<AttachmentFieldProps> = ({
       onChange([...attachments, ...newItems]);
     } catch (err) {
       console.error('Failed to process attachments:', err);
-      alert('Could not process selected files. Please try again.');
+      toast({ message: 'Could not process selected files. Please try again.' });
     } finally {
       setIsProcessing(false);
       if (fileInputRef.current) {

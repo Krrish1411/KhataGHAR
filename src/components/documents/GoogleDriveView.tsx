@@ -4,6 +4,7 @@ import { formatFileSize, formatCurrency, formatCompactCurrency } from '../../uti
 import { formatReadableDate, formatReadableDateTime } from '../../utils/dates';
 import { useVault } from '../../context/VaultContext';
 import { useConfirm } from '../../context/DialogContext';
+import { useToast } from '../../ui/Toast';
 import { processFileForVault } from '../../utils/imageCompressor';
 import type { DocumentRecord, DocumentFolder, LinkedEntityType } from '../../types';
 import {
@@ -158,6 +159,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
   onDeleteFolder,
   totalStorageBytes,
 }) => {
+  const { toast } = useToast();
   const {
     addDocument,
     updateDocument,
@@ -819,7 +821,7 @@ export const GoogleDriveView: React.FC<GoogleDriveViewProps> = ({
     try {
       const dataUrl = await loadDocumentDataUrl(doc.id);
       if (!dataUrl) {
-        alert('File data could not be decrypted.');
+        toast({ message: 'File data could not be decrypted.' });
         return;
       }
       const a = document.createElement('a');

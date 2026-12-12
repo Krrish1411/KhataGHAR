@@ -37,7 +37,6 @@ import {
 } from '../services/storage';
 import { generateThumbnail } from '../utils/imageCompressor';
 import { decryptData, encryptData, verifyKey } from '../services/crypto';
-import { syncEngine, mergeFullState } from '../services/sync/syncEngine';
 import { generateDemoDataset } from '../services/demoData';
 import { isTxAfterBaseline, formatDateISO, parseSafeDate } from '../utils/dates';
 import { generateStarterCategories } from '../utils/categories';
@@ -732,207 +731,8 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setNeedsMigrationRecovery(false);
   };
 
-  // Auto broadcast to connected sync peers
-  const broadcastTimerRef = useRef<any>(null);
-  const scheduleBroadcast = useCallback(() => {
-    if (!FEATURES.P2P_SYNC_ENABLED) return;
-    if (broadcastTimerRef.current) clearTimeout(broadcastTimerRef.current);
-    broadcastTimerRef.current = setTimeout(() => {
-      const s = syncEngine.getStatus();
-      if ((s !== 'connected' && s !== 'synced') || !activeVault) return;
-      const payload: VaultData = {
-        accounts: accountsRef.current,
-        transactions: transactionsRef.current,
-        categories: categoriesRef.current,
-        peopleLedger: peopleLedgerRef.current,
-        budgets: budgetsRef.current,
-        goals: goalsRef.current,
-        assets: assetsRef.current,
-        liabilities: liabilitiesRef.current,
-        documents: documentsRef.current,
-        plannedExpenses: plannedExpensesRef.current,
-        notes: notesRef.current,
-        folders: foldersRef.current,
-      };
-      syncEngine.broadcastFullState(payload, activeVault).catch((err) => {
-        console.warn('[VaultContext] Sync auto-broadcast failed:', err);
-      });
-    }, 150);
-  }, [activeVault]);
-
-  // Register local state getter for syncEngine
-  useEffect(() => {
-    syncEngine.registerLocalStateGetter(() => {
-      if (!activeVault) return null;
-      return {
-        data: {
-          accounts: accountsRef.current,
-          transactions: transactionsRef.current,
-          categories: categoriesRef.current,
-          peopleLedger: peopleLedgerRef.current,
-          budgets: budgetsRef.current,
-          goals: goalsRef.current,
-          assets: assetsRef.current,
-          liabilities: liabilitiesRef.current,
-          documents: documentsRef.current,
-          plannedExpenses: plannedExpensesRef.current,
-          notes: notesRef.current,
-          folders: foldersRef.current,
-        },
-        meta: activeVault,
-      };
-    });
-  }, [activeVault]);
-
-  // Permanent sync state apply listener
-  const isApplyingRemoteSyncRef = useRef<boolean>(false);
-
-  useEffect(() => {
-    if (!FEATURES.P2P_SYNC_ENABLED) return;
-    const unsub = syncEngine.onStateApply(async (receivedState) => {
-      if (!activeVault || !sessionKey) {
-        console.warn('[VaultContext] Peer state received but vault is locked, skipping live apply.');
-        return;
-      }
-      try {
-        isApplyingRemoteSyncRef.current = true;
-        const currentVaultId = activeVault.id;
-
-        const isTwoWay = typeof localStorage !== 'undefined' && localStorage.getItem('khataghar_sync_masterRole') === 'two_way';
-        const currentState: VaultData = {
-          accounts: accountsRef.current,
-          transactions: transactionsRef.current,
-          categories: categoriesRef.current,
-          peopleLedger: peopleLedgerRef.current,
-          budgets: budgetsRef.current,
-          goals: goalsRef.current,
-          assets: assetsRef.current,
-          liabilities: liabilitiesRef.current,
-          documents: documentsRef.current,
-          plannedExpenses: plannedExpensesRef.current,
-          notes: notesRef.current,
-          folders: foldersRef.current,
-        };
-
-        const stateToApply = isTwoWay ? mergeFullState(currentState, receivedState) : receivedState;
-
-        const encryptedRecords: Array<{ id: string; vaultId: string; type: any; iv: string; ciphertext: string; updatedAt: string }> = [];
-        const groups: Array<{ type: any; items: any[] }> = [
-          { type: 'account', items: stateToApply.accounts || [] },
-          { type: 'transaction', items: stateToApply.transactions || [] },
-          { type: 'category', items: stateToApply.categories || [] },
-          { type: 'people', items: stateToApply.peopleLedger || [] },
-          { type: 'budget', items: stateToApply.budgets || [] },
-          { type: 'goal', items: stateToApply.goals || [] },
-          { type: 'asset', items: stateToApply.assets || [] },
-          { type: 'liability', items: stateToApply.liabilities || [] },
-          { type: 'document', items: stateToApply.documents || [] },
-          { type: 'doc_folder', items: stateToApply.documentFolders || [] },
-          { type: 'plan', items: stateToApply.plannedExpenses || [] },
-          { type: 'note', items: stateToApply.notes || [] },
-          { type: 'folder', items: stateToApply.folders || [] },
-        ];
-
-        for (const grp of groups) {
-          for (const item of grp.items) {
-            item.vaultId = currentVaultId;
-            const enc = await encryptData(item, sessionKey);
-            encryptedRecords.push({
-              id: item.id,
-              vaultId: currentVaultId,
-              type: grp.type,
-              iv: enc.iv,
-              ciphertext: enc.ciphertext,
-              updatedAt: item.updatedAt || new Date().toISOString(),
-            });
-          }
-        }
-
-        await db.records.bulkPut(encryptedRecords);
-
-        // Update in-memory state & refs
-        const newAccs = stateToApply.accounts || [];
-        setAccounts(newAccs);
-        accountsRef.current = newAccs;
-
-        const newTxs = stateToApply.transactions || [];
-        setTransactions(newTxs);
-        transactionsRef.current = newTxs;
-
-        const newCats = stateToApply.categories || [];
-        setCategories(newCats);
-        categoriesRef.current = newCats;
-
-        const newPeople = stateToApply.peopleLedger || [];
-        setPeopleLedger(newPeople);
-        peopleLedgerRef.current = newPeople;
-
-        const newBdgs = stateToApply.budgets || [];
-        setBudgets(newBdgs);
-        budgetsRef.current = newBdgs;
-
-        const newGoals = stateToApply.goals || [];
-        setGoals(newGoals);
-        goalsRef.current = newGoals;
-
-        const newAssets = stateToApply.assets || [];
-        setAssets(newAssets);
-        assetsRef.current = newAssets;
-
-        const newLiabs = stateToApply.liabilities || [];
-        setLiabilities(newLiabs);
-        liabilitiesRef.current = newLiabs;
-
-        const newDocs = stateToApply.documents || [];
-        setDocuments(newDocs);
-        documentsRef.current = newDocs;
-
-        const newPlans = stateToApply.plannedExpenses || [];
-        setPlannedExpenses(newPlans);
-        plannedExpensesRef.current = newPlans;
-
-        const newNotes = stateToApply.notes || [];
-        setNotes(newNotes);
-        notesRef.current = newNotes;
-
-        const newFolders = stateToApply.folders || [];
-        setFolders(newFolders);
-        foldersRef.current = newFolders;
-      } catch (err) {
-        console.error('[VaultContext] Error applying live state from peer:', err);
-      } finally {
-        setTimeout(() => {
-          isApplyingRemoteSyncRef.current = false;
-        }, 500);
-      }
-    });
-
-    return () => unsub();
-  }, [activeVault, sessionKey]);
-
-  // Automatically broadcast local mutations to connected peer with debounce & echo protection
-  useEffect(() => {
-    if (!isUnlocked || isDecrypting || !activeVault) return;
-    if (isApplyingRemoteSyncRef.current) return;
-    scheduleBroadcast();
-  }, [
-    accounts,
-    transactions,
-    categories,
-    peopleLedger,
-    budgets,
-    goals,
-    assets,
-    liabilities,
-    documents,
-    plannedExpenses,
-    notes,
-    folders,
-    isUnlocked,
-    isDecrypting,
-    activeVault,
-    scheduleBroadcast,
-  ]);
+  // Sync broadcast removed (offline-first local encrypted backups only)
+  const scheduleBroadcast = useCallback(() => {}, []);
 
   // Account Operations
   const addAccount = async (data: Omit<Account, 'id' | 'vaultId' | 'updatedAt'>): Promise<Account> => {
@@ -2372,16 +2172,23 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       await saveEncryptedRecord('people', entry, sessionKey);
     }
 
-    // Adjust account balance ONCE for the FULL settlement amount
+    // Create linked transaction through addTransaction (which updates the account balance once)
     if (settlement.accountId) {
-      const acc = accountsRef.current.find((a) => a.id === settlement.accountId);
-      if (acc && isTxAfterBaseline(settlement.date, acc.balanceAsOfDate)) {
-        const delta = target.type === 'lent' ? validSettlementAmt : -validSettlementAmt;
-        const updatedAcc = { ...acc, balance: round2(acc.balance + delta), updatedAt: new Date().toISOString() };
-        accountsRef.current = accountsRef.current.map((a) => (a.id === updatedAcc.id ? updatedAcc : a));
-        setAccounts(accountsRef.current);
-        await saveEncryptedRecord('account', updatedAcc, sessionKey);
-      }
+      const targetAcc = accountsRef.current.find((a) => a.id === settlement.accountId);
+      const txType: 'income' | 'expense' = target.type === 'lent' ? 'income' : 'expense';
+      const firstModified = modifiedEntries[0];
+      const firstSettlement = firstModified?.settlements[firstModified.settlements.length - 1];
+      await addTransaction({
+        accountId: settlement.accountId,
+        amount: validSettlementAmt,
+        type: txType,
+        currency: targetAcc?.currency || target.currency || activeVault.currency || 'INR',
+        date: settlement.date,
+        note: `Settlement: ${target.contactName}`,
+        linkedPeopleEntryId: entryId,
+        linkedSettlementId: firstSettlement?.id,
+        subType: 'people_settlement',
+      });
     }
   };
 

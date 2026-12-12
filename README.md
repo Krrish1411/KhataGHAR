@@ -2,7 +2,7 @@
 
 **The personal finance ledger that tracks every rupee and grows your wealth — accounts, investments, loans and udhar, all in one place.**
 
-100% offline, zero telemetry, zero ads, and client-side **AES-256-GCM** encrypted at rest. Built with care by **Krish Patel** under the MIT License.
+Offline by default. The only network use is the optional update check. Zero telemetry, zero ads, and client-side **AES-256-GCM** encrypted at rest. Built with care by **Krish Patel** under the MIT License.
 
 ---
 

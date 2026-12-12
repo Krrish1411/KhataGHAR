@@ -32,6 +32,7 @@ function createWindow() {
       preload: path.join(__dirname, 'preload.cjs'),
       nodeIntegration: false,
       contextIsolation: true,
+      sandbox: true,
       backgroundThrottling: true, // Crucial: Throttles CPU when window is hidden/minimized
       spellcheck: false, // Saves RAM
     },
