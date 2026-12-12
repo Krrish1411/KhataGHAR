@@ -170,7 +170,7 @@ export function exportUnifiedTransactionsToCSV(
 
   const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
   const dateStr = new Date().toISOString().split('T')[0];
-  const filename = `KhataGhar_${vault.name.replace(/\s+/g, '_')}_${filenameSuffix}_${dateStr}.csv`;
+  const filename = `GrowLedger_${vault.name.replace(/\s+/g, '_')}_${filenameSuffix}_${dateStr}.csv`;
   downloadFile(csvContent, filename, 'text/csv;charset=utf-8;');
 }
 
@@ -324,7 +324,7 @@ export async function exportTransactionsToExcel(
   const buffer = await wb.xlsx.writeBuffer();
   const wbout = new Uint8Array(buffer as ArrayBuffer);
   const dateStr = new Date().toISOString().split('T')[0];
-  const filename = `KhataGhar_${vault.name.replace(/\s+/g, '_')}_${filenameSuffix}_${dateStr}.xlsx`;
+  const filename = `GrowLedger_${vault.name.replace(/\s+/g, '_')}_${filenameSuffix}_${dateStr}.xlsx`;
   downloadBinary(
     wbout,
     filename,
@@ -364,7 +364,7 @@ function drawInstitutionalHeader(
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(19);
   doc.setFont('helvetica', 'bold');
-  doc.text('KHATA GHAR', 14, 16);
+  doc.text('GROWLEDGER', 14, 16);
 
   // Subtitle
   doc.setFontSize(8.5);
@@ -398,7 +398,7 @@ function drawRunningFooter(doc: jsPDF, vault: VaultMeta) {
       doc.setFontSize(7.5);
       doc.setFont('helvetica', 'bold');
       doc.setTextColor(100, 116, 139);
-      doc.text(`KhataGHAR Institutional Financial Statement — ${vault.name}`, 14, 10);
+      doc.text(`GrowLedger Institutional Financial Statement — ${vault.name}`, 14, 10);
       doc.setFont('helvetica', 'normal');
       doc.text(`CONFIDENTIAL & CLIENT-SIDE ENCRYPTED`, 142, 10);
       doc.setDrawColor(226, 232, 240);
@@ -415,7 +415,7 @@ function drawRunningFooter(doc: jsPDF, vault: VaultMeta) {
     doc.line(14, 283, 196, 283);
 
     doc.text(
-      `KhataGHAR Financial Statement • Offline-First Cryptographic Ledger • Strictly Private & Confidential`,
+      `GrowLedger Financial Statement • Offline-First Cryptographic Ledger • Strictly Private & Confidential`,
       14,
       288
     );
@@ -547,7 +547,7 @@ export async function exportFinancialReportPDF(data: ReportExportData) {
   });
 
   drawRunningFooter(doc, vault);
-  doc.save(`KhataGhar_Statement_${vault.name.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`);
+  doc.save(`GrowLedger_Statement_${vault.name.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`);
 }
 
 // Export 2: Look-Alike Institutional Dossier & Balance Sheet PDF
@@ -904,7 +904,7 @@ export async function exportComprehensiveDossierPDF(data: ComprehensiveReportDat
   }
 
   drawRunningFooter(doc, vault);
-  doc.save(`KhataGhar_Dossier_${vault.name.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`);
+  doc.save(`GrowLedger_Dossier_${vault.name.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`);
 }
 
 // ---------------------------------------------------------------------------
@@ -918,7 +918,7 @@ export interface ScreenCapturePdfOptions {
 }
 
 export async function exportDOMToPDF(options: ScreenCapturePdfOptions): Promise<void> {
-  const { elementId, filename = 'KhataGHAR_Visual_Report.pdf', theme = 'white-paper' } = options;
+  const { elementId, filename = 'GrowLedger_Visual_Report.pdf', theme = 'white-paper' } = options;
   const element = document.getElementById(elementId);
   if (!element) {
     throw new Error(`Element with id "${elementId}" not found for visual report capture.`);
@@ -1012,7 +1012,7 @@ export async function exportDOMToPDF(options: ScreenCapturePdfOptions): Promise<
       pdf.setFontSize(8);
       pdf.setTextColor(140, 140, 140);
       pdf.text(
-        `KhataGHAR Snapshot • Page ${pageNum + 1}`,
+        `GrowLedger Snapshot • Page ${pageNum + 1}`,
         pageWidth / 2,
         pageHeight - 4,
         { align: 'center' }

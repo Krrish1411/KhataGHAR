@@ -113,7 +113,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
   const handleDownloadVisual = async () => {
     setIsGenerating(true);
     try {
-      const filename = `KhataGHAR_${vault.name.replace(/\s+/g, '_')}_Visual_Report_${new Date().toISOString().split('T')[0]}.pdf`;
+      const filename = `GrowLedger_${vault.name.replace(/\s+/g, '_')}_Visual_Report_${new Date().toISOString().split('T')[0]}.pdf`;
       await exportDOMToPDF({
         elementId: 'reports-dossier-capture',
         filename,

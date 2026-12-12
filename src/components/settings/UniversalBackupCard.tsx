@@ -122,7 +122,7 @@ export const UniversalBackupCard: React.FC = () => {
       const a = document.createElement('a');
       const dateStr = new Date().toISOString().split('T')[0];
       a.href = url;
-      a.download = `KhataGHAR_Snapshot_${activeVault.name.replace(/\s+/g, '_')}_${dateStr}.khataghar`;
+      a.download = `GrowLedger_Snapshot_${activeVault.name.replace(/\s+/g, '_')}_${dateStr}.khataghar`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -172,7 +172,7 @@ export const UniversalBackupCard: React.FC = () => {
       const a = document.createElement('a');
       const dateStr = new Date().toISOString().split('T')[0];
       a.href = url;
-      a.download = `KhataGHAR_Protected_${activeVault.name.replace(/\s+/g, '_')}_${dateStr}.khataghar`;
+      a.download = `GrowLedger_Protected_${activeVault.name.replace(/\s+/g, '_')}_${dateStr}.khataghar`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

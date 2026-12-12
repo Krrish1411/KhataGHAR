@@ -83,8 +83,8 @@ export async function exportVaultEncrypted(
 
   const backupObj: BackupFileStructure = {
     header: {
-      app: 'KhataGhar',
-      version: '1.0',
+      app: 'GrowLedger',
+      version: '2.0',
       formatVersion: 1,
       vaultName: vault.name,
       exportDate: new Date().toISOString(),

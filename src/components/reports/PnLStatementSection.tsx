@@ -295,7 +295,7 @@ export const PnLStatementSection: React.FC<PnLStatementSectionProps> = ({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.setAttribute('href', url);
-    link.setAttribute('download', `KhataGHAR_PnL_Statement_${selectedRange.start}_${selectedRange.end}.csv`);
+    link.setAttribute('download', `GrowLedger_PnL_Statement_${selectedRange.start}_${selectedRange.end}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
