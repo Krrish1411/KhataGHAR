@@ -589,7 +589,7 @@ export const SettingsView: React.FC = () => {
                   {
                     id: 'simple' as InterfaceLens,
                     title: 'Simple Mode',
-                    desc: '3 big buttons for Ghar ka Cash in English, हिन्दी, or ગુજરાતી',
+                    desc: '3 big buttons for Household Cash in English, हिन्दी, or ગુજરાતી',
                   },
                 ]
               ).map((opt) => (

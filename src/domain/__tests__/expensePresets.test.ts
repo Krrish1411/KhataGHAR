@@ -1,9 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { Category, Transaction } from '../../types';
-import {
-  DEFAULT_EXPENSE_PRESETS,
-  deriveFrequentExpensePresets,
-} from '../expensePresets';
+import { deriveFrequentExpensePresets } from '../expensePresets';
 
 const mkCat = (id: string, name: string): Category => ({
   id,
@@ -28,12 +25,16 @@ const mkTx = (overrides: Partial<Transaction> = {}): Transaction => ({
 });
 
 describe('expensePresets domain helpers', () => {
-  it('returns DEFAULT_EXPENSE_PRESETS when no expense history exists', () => {
+  it('populates default presets including Groceries with category match for new vaults', () => {
+    const cats = [mkCat('c-groc', 'Groceries'), mkCat('c-food', 'Food & Dining')];
     const incomeOnly = [mkTx({ type: 'income', amount: 50000, note: 'Salary' })];
-    expect(deriveFrequentExpensePresets(incomeOnly, [])).toEqual(DEFAULT_EXPENSE_PRESETS);
+
+    const presets = deriveFrequentExpensePresets(incomeOnly, cats, 6);
+    expect(presets).toHaveLength(6);
+    expect(presets[0]).toMatchObject({ label: 'Groceries', amount: 300, categoryId: 'c-groc' });
   });
 
-  it('ranks frequent expenses higher than one-off expenses', () => {
+  it('ranks frequent expenses first and pads remaining slots with defaults', () => {
     const cats = [mkCat('c1', 'Dining Out'), mkCat('c2', 'Groceries')];
     const txs = [
       mkTx({ id: '1', date: '2026-12-01', amount: 280, note: 'Local Cafe & Chai', categoryId: 'c1' }),
@@ -44,10 +45,11 @@ describe('expensePresets domain helpers', () => {
       mkTx({ id: '6', date: '2026-12-11', amount: 420, note: 'Swiggy Biryani', categoryId: 'c1' }),
     ];
 
-    const presets = deriveFrequentExpensePresets(txs, cats, 3);
-    expect(presets).toHaveLength(3);
+    const presets = deriveFrequentExpensePresets(txs, cats, 6);
+    expect(presets).toHaveLength(6);
     expect(presets[0]).toMatchObject({ label: 'Local Cafe & Chai', amount: 280, categoryId: 'c1' });
     expect(presets[1]).toMatchObject({ label: 'Swiggy Biryani', amount: 420, categoryId: 'c1' });
     expect(presets[2]).toMatchObject({ label: 'One-time jacket', amount: 2500, categoryId: 'c2' });
+    expect(presets.some((p) => p.label === 'Groceries')).toBe(true);
   });
 });

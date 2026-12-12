@@ -37,7 +37,7 @@ import {
 } from '../services/storage';
 import { generateThumbnail } from '../utils/imageCompressor';
 import { decryptData, encryptData, verifyKey } from '../services/crypto';
-import { generateDemoDataset } from '../services/demoData';
+import { generateDemoDataset, buildDemoHouseholdSeed } from '../services/demoData';
 import { generateDueRecurringTransactions } from '../domain/recurring';
 import { isTxAfterBaseline, formatDateISO, parseSafeDate } from '../utils/dates';
 import { generateStarterCategories } from '../utils/categories';
@@ -663,6 +663,26 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           accountsRef.current = finalAccs;
           transactionsRef.current = finalTxs;
         }
+      }
+
+      // Upgrade any existing cached Demo Vault so Household Cash + weekly envelope appear seamlessly
+      if (
+        activeVault.isDemo &&
+        !finalAccs.some((a) => a.type === 'cash' && a.tag === 'household')
+      ) {
+        const hhSeed = buildDemoHouseholdSeed(
+          activeVault.id,
+          activeVault.currency || 'INR',
+          migratedCats
+        );
+        finalAccs = [...finalAccs, hhSeed.account];
+        finalTxs = [...hhSeed.transactions, ...finalTxs].sort((a, b) =>
+          b.date.localeCompare(a.date)
+        );
+        accountsRef.current = finalAccs;
+        transactionsRef.current = finalTxs;
+        await saveEncryptedRecord('account', hhSeed.account, sessionKey);
+        await bulkSaveEncryptedRecords('transaction', hhSeed.transactions, sessionKey);
       }
 
       setAccounts(finalAccs);

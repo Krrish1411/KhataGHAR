@@ -98,9 +98,9 @@ export const HouseholdReminderCard: React.FC = () => {
             <BellRing className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-ink">Evening Ghar ka Cash Reminder</h3>
+            <h3 className="text-sm font-bold text-ink">Evening Household Cash Reminder</h3>
             <p className="text-sm text-muted mt-0.5">
-              Optional daily reminder: &ldquo;Aaj ghar ka kharcha? Kitna bacha count karo.&rdquo;
+              Optional daily reminder: &ldquo;Did you log today&apos;s household expenses? Count your cash.&rdquo;
             </p>
           </div>
         </div>

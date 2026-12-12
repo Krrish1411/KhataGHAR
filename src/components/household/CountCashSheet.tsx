@@ -185,12 +185,12 @@ export const CountCashSheet: React.FC<CountCashSheetProps> = ({
         accountId: account.id,
         categoryId: isSpent ? primaryCategoryId : undefined,
         splits: builtSplits,
-        note: isSpent ? 'Ghar ka kharcha (cash count)' : 'Cash correction',
+        note: isSpent ? 'Household expense (cash count)' : 'Cash balance correction',
       });
 
       const formattedAmt = formatCurrency(result.amount, account.currency, numberFormat);
       toast({
-        message: isSpent ? `Saved ${formattedAmt} kharcha` : `Saved ${formattedAmt} cash correction`,
+        message: isSpent ? `Saved ${formattedAmt} expense` : `Saved ${formattedAmt} cash correction`,
         action: {
           label: 'Undo',
           onClick: async () => {
@@ -217,10 +217,10 @@ export const CountCashSheet: React.FC<CountCashSheetProps> = ({
           <div className="w-9 h-9 rounded-xl bg-pine-soft text-pine-text flex items-center justify-center shrink-0">
             <Banknote className="w-5 h-5" />
           </div>
-          <span>{labels?.title || 'Kitna bacha?'}</span>
+          <span>{labels?.title || 'Count Cash'}</span>
         </div>
       }
-      description={`${labels?.expectedLabel || 'App ke hisaab se:'} ${formatCurrency(
+      description={`${labels?.expectedLabel || 'Expected balance:'} ${formatCurrency(
         account.balance,
         account.currency,
         numberFormat
@@ -238,7 +238,7 @@ export const CountCashSheet: React.FC<CountCashSheetProps> = ({
             htmlFor="counted-cash-input"
             className="block text-sm font-bold text-muted mb-1.5"
           >
-            {labels?.countedLabel || 'Abhi haath me kitna cash bacha hai?'}
+            {labels?.countedLabel || 'How much cash is in hand right now?'}
           </label>
           <input
             id="counted-cash-input"
@@ -269,10 +269,10 @@ export const CountCashSheet: React.FC<CountCashSheetProps> = ({
           >
             <span>
               {reconcile.kind === 'spent'
-                ? labels?.spentPrefix || 'Aaj ka kharcha:'
+                ? labels?.spentPrefix || 'Spent:'
                 : reconcile.kind === 'added'
-                ? labels?.correctionPrefix || 'Extra cash mila:'
-                : labels?.equalHint || 'Hisab bilkul barabar hai'}
+                ? labels?.correctionPrefix || 'Cash added:'
+                : labels?.equalHint || 'Balance matches exactly'}
             </span>
             {reconcile.kind !== 'equal' && (
               <span className="font-mono font-bold text-base">

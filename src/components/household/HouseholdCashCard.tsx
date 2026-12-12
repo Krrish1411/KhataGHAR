@@ -33,7 +33,7 @@ export const HouseholdCashCard: React.FC = () => {
     setIsCreating(true);
     try {
       await addAccount(buildHouseholdCashAccountInput(baseCurrency));
-      toast({ message: 'Ghar ka Cash account ready' });
+      toast({ message: 'Household Cash account ready' });
     } finally {
       setIsCreating(false);
     }
@@ -48,10 +48,10 @@ export const HouseholdCashCard: React.FC = () => {
           </div>
           <div>
             <h2 className="font-display text-base sm:text-lg font-bold text-ink">
-              Ghar ka Cash
+              Household Cash
             </h2>
             <p className="text-sm text-muted">
-              Track daily home cash in 10 seconds — just count what is left.
+              Track daily household cash in 10 seconds — just count what is left.
             </p>
           </div>
         </div>
@@ -63,7 +63,7 @@ export const HouseholdCashCard: React.FC = () => {
           className="min-h-[48px] px-4 shrink-0"
         >
           <PlusCircle className="w-4 h-4 mr-1.5" />
-          <span>{isCreating ? 'Setting up…' : 'Set up Ghar ka Cash'}</span>
+          <span>{isCreating ? 'Setting up…' : 'Set up Household Cash'}</span>
         </Button>
       </Card>
     );
@@ -111,7 +111,7 @@ export const HouseholdCashCard: React.FC = () => {
             className="min-h-[48px] w-full text-sm font-bold"
           >
             <PlusCircle className="w-4 h-4 mr-2 text-pine-text" />
-            <span>Cash diya / aaya</span>
+            <span>Add Cash</span>
           </Button>
           <Button
             type="button"
@@ -120,7 +120,7 @@ export const HouseholdCashCard: React.FC = () => {
             className="min-h-[48px] w-full text-sm font-bold"
           >
             <Calculator className="w-4 h-4 mr-2" />
-            <span>Kitna bacha?</span>
+            <span>Count Cash</span>
           </Button>
         </div>
 

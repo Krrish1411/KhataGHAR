@@ -61,7 +61,7 @@ export const AccountsView: React.FC = () => {
     setIsCreatingHousehold(true);
     try {
       await addAccount(buildHouseholdCashAccountInput(baseCurrency));
-      toast({ message: 'Ghar ka Cash account ready' });
+      toast({ message: 'Household Cash account ready' });
     } finally {
       setIsCreatingHousehold(false);
     }
@@ -251,7 +251,7 @@ export const AccountsView: React.FC = () => {
               size="sm"
             >
               <Banknote className="w-3.5 h-3.5 mr-1 text-pine-text" />
-              <span>{isCreatingHousehold ? 'Setting up…' : 'Set up Ghar ka Cash'}</span>
+              <span>{isCreatingHousehold ? 'Setting up…' : 'Set up Household Cash'}</span>
             </Button>
           )}
 
@@ -577,7 +577,7 @@ export const AccountsView: React.FC = () => {
                         className="px-2.5 py-1 rounded-lg bg-pine-soft text-pine-text font-bold hover:opacity-90 flex items-center gap-1 cursor-pointer"
                       >
                         <Calculator className="w-3 h-3" />
-                        <span>Kitna bacha?</span>
+                        <span>Count Cash</span>
                       </button>
                     )}
                     <span className="text-xs text-muted font-medium capitalize">

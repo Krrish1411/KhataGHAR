@@ -77,3 +77,45 @@ Enable accurate unified net worth calculation across international accounts (USD
    - Every asset, account, and liability calculates:
      $$\text{Normalized Value} = \text{Amount} \times \text{Rate}(\text{ItemCurrency} \rightarrow \text{DisplayCurrency})$$
    - Real-time indicator next to multi-currency items: *"≈ ₹82,450 (at 1 USD = ₹86.20 as of today)"*.
+
+
+---
+
+## Phase I: Family & Daily-Use Future Gated Features
+
+Each item below has an explicit readiness gate and must remain unimplemented until its gate is satisfied:
+
+1. **I1 — "Who Spent" Tag (`spentBy?: string`)**
+   - **Code Marker:** `src/types/index.ts` (`// TODO(phase-I): I1 optional spentBy?: string`)
+   - **Scope:** Optional `spentBy?: string` field on `Transaction` and a lightweight family member chooser (e.g. Mom / Dad / Sibling).
+   - **Gate:** Family has used Simple Mode daily for at least 2 weeks and requests attribution.
+
+2. **I2 — Enhanced Weekly Summary Share Card**
+   - **Scope:** Expanded WhatsApp shareable summary card (weekly breakdown / category highlights) building on the lazy-loaded `html2canvas` share image already added in `WeeklyEnvelopeBar`.
+   - **Gate:** Weekly envelope tracking is actively used week-over-week.
+
+3. **I3 — Voice Entry (Privacy-First)**
+   - **Scope:** Spoken expense entry.
+   - **Gate:** Privacy decision first. Browser `SpeechRecognition` sends audio to cloud endpoints (violating zero-cloud guarantees and blocked by CSP `connect-src`). Must only be built with an explicit opt-in warning or an offline on-device speech model.
+
+4. **I4 — Bill Photo OCR to Amount**
+   - **Scope:** Extract total amount from a receipt photo.
+   - **Gate:** Requires a large on-device OCR bundle; only build if family explicitly requests receipt scanning.
+
+5. **I5 — Bills Calendar with 3-Day-Early Reminders**
+   - **Code Marker:** `src/views/PlansView.tsx` (`// TODO(phase-I): I5 bills calendar with 3-day-early reminders`)
+   - **Scope:** Calendar view over existing `PlannedExpense` / Dues (`PlansView.tsx`) for electricity, gas, and school fees with 3-day advance alerts.
+   - **Gate:** Validate existing `PlansView` usage first.
+
+6. **I6 — Cash vs UPI Split in Monthly Review**
+   - **Code Marker:** `src/views/MonthlyReviewView.tsx` (`// TODO(phase-I): I6 Cash vs UPI split`)
+   - **Scope:** Payment-channel breakdown comparing cash accounts vs bank/UPI wallets inside `MonthlyReviewView`.
+   - **Gate:** After at least 1 full month of mixed Cash + UPI transaction data.
+
+7. **I7 — Full App Hindi / Gujarati Translation**
+   - **Scope:** Extend translations beyond Simple Mode to the full Essentials & Pro screens.
+   - **Gate:** Only after Simple Mode Hindi/Gujarati proves sustained family adoption.
+
+8. **I8 — Multi-Phone Encrypted Sync**
+   - **Scope:** Share household updates across family phones without public relays.
+   - **Gate:** Never rebuild cloud relays; if ever needed, use encrypted `.khataghar` export/import over WhatsApp or offline QR-chunk transfer.

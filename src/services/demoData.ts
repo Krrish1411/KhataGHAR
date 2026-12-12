@@ -27,6 +27,101 @@ export interface DemoDataset {
   plannedExpenses: PlannedExpense[];
 }
 
+export function buildDemoHouseholdSeed(
+  vaultId: string,
+  baseCurrency: CurrencyCode,
+  categories: Category[],
+  existingAccount?: Account
+): { account: Account; transactions: Transaction[] } {
+  const now = new Date();
+  const nowISO = now.toISOString();
+  const todayISO = formatDateISO(now);
+  const dayOffsetFromMonday = (now.getDay() + 6) % 7;
+  const mondayDate = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate() - dayOffsetFromMonday
+  );
+
+  const weekDayISO = (offsetFromMon: number) => {
+    const clamped = Math.min(offsetFromMon, dayOffsetFromMonday);
+    const dt = new Date(mondayDate);
+    dt.setDate(mondayDate.getDate() + clamped);
+    return formatDateISO(dt);
+  };
+
+  const findCat = (kw: string) =>
+    categories.find((c) => c.type === 'expense' && c.name.toLowerCase().includes(kw))?.id;
+
+  const account: Account = existingAccount || {
+    id: generateUUID(),
+    vaultId,
+    name: 'Household Cash',
+    type: 'cash',
+    balance: 4250,
+    initialBalance: 4250,
+    currency: baseCurrency,
+    balanceAsOfDate: todayISO,
+    tag: 'household',
+    isVisibleOnDashboard: true,
+    updatedAt: nowISO,
+  };
+
+  const mkHouseholdTx = (
+    tx: Omit<Transaction, 'id' | 'vaultId' | 'currency' | 'updatedAt' | 'accountId'>
+  ): Transaction => ({
+    id: generateUUID(),
+    vaultId,
+    accountId: account.id,
+    currency: baseCurrency,
+    updatedAt: nowISO,
+    ...tx,
+  });
+
+  const transactions: Transaction[] = [
+    mkHouseholdTx({
+      amount: 5000,
+      type: 'income',
+      date: weekDayISO(0),
+      note: 'Cash Added — Household',
+    }),
+    mkHouseholdTx({
+      amount: 180,
+      type: 'expense',
+      categoryId: findCat('grocer'),
+      date: weekDayISO(0),
+      note: 'Vegetables & Milk',
+    }),
+    mkHouseholdTx({
+      amount: 420,
+      type: 'expense',
+      categoryId: findCat('grocer'),
+      date: weekDayISO(1),
+      note: 'Groceries',
+    }),
+    mkHouseholdTx({
+      amount: 60,
+      type: 'expense',
+      categoryId: findCat('transport'),
+      date: weekDayISO(2),
+      note: 'Bus / Transit',
+    }),
+    mkHouseholdTx({
+      amount: 90,
+      type: 'expense',
+      categoryId: findCat('dining'),
+      date: todayISO,
+      note: 'Coffee & Snacks',
+    }),
+  ];
+
+  if (getWeeklyHouseholdBudget(vaultId) === 0) {
+    setWeeklyHouseholdBudget(vaultId, 3000);
+  }
+
+  return { account, transactions };
+}
+
 export function generateDemoDataset(vaultId: string, baseCurrency: CurrencyCode = 'INR'): DemoDataset {
   const now = new Date();
   const nowISO = now.toISOString();
@@ -92,7 +187,7 @@ export function generateDemoDataset(vaultId: string, baseCurrency: CurrencyCode 
   const accIcici = mkAcc('ICICI Wealth Savings ••9014', 'bank', 215000);
   const accCash = mkAcc('Cash in Hand', 'cash', 32500);
   const accHouseholdCash: Account = {
-    ...mkAcc('Ghar ka Cash', 'cash', 4250),
+    ...mkAcc('Household Cash', 'cash', 4250),
     tag: 'household',
   };
   const accPaytm = mkAcc('Paytm UPI Wallet', 'wallet', 18500);
@@ -374,61 +469,14 @@ export function generateDemoDataset(vaultId: string, baseCurrency: CurrencyCode 
     }
   }
 
-  // Current-week Ghar ka Cash (Household) daily-use demo entries + weekly envelope seed
-  const dayOffsetFromMonday = (now.getDay() + 6) % 7;
-  const mondayDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dayOffsetFromMonday);
-  const weekDayISO = (offsetFromMon: number) => {
-    const clamped = Math.min(offsetFromMon, dayOffsetFromMonday);
-    const dt = new Date(mondayDate);
-    dt.setDate(mondayDate.getDate() + clamped);
-    return formatDateISO(dt);
-  };
-
-  transactions.push(
-    mkTx({
-      accountId: accHouseholdCash.id,
-      amount: 5000,
-      type: 'income',
-      date: weekDayISO(0),
-      note: 'Cash diya — Ghar kharch',
-    }),
-    mkTx({
-      accountId: accHouseholdCash.id,
-      amount: 180,
-      type: 'expense',
-      categoryId: catGroceries.id,
-      date: weekDayISO(0),
-      note: 'Sabzi & Dudh',
-    }),
-    mkTx({
-      accountId: accHouseholdCash.id,
-      amount: 420,
-      type: 'expense',
-      categoryId: catGroceries.id,
-      date: weekDayISO(1),
-      note: 'Kirana Store',
-    }),
-    mkTx({
-      accountId: accHouseholdCash.id,
-      amount: 60,
-      type: 'expense',
-      categoryId: catTransport.id,
-      date: weekDayISO(2),
-      note: 'Auto/Bus',
-    }),
-    mkTx({
-      accountId: accHouseholdCash.id,
-      amount: 90,
-      type: 'expense',
-      categoryId: catDining.id,
-      date: formatDateISO(now),
-      note: 'Chai-Nashta',
-    })
+  // Current-week Household Cash daily-use demo entries + weekly envelope seed
+  const householdSeed = buildDemoHouseholdSeed(
+    vaultId,
+    baseCurrency,
+    categories,
+    accHouseholdCash
   );
-
-  if (getWeeklyHouseholdBudget(vaultId) === 0) {
-    setWeeklyHouseholdBudget(vaultId, 3000);
-  }
+  transactions.push(...householdSeed.transactions);
 
   // 4. People Ledger ("Not Your Money" / Custodial)
   const peopleLedger: PeopleLedgerEntry[] = [

@@ -264,8 +264,8 @@ export async function scheduleDailyHouseholdReminder(
       notifications: [
         {
           id: notifId,
-          title: 'Ghar ka Cash',
-          body: 'Aaj ghar ka kharcha? Kitna bacha count karo.',
+          title: 'Household Cash',
+          body: "Did you log today's household expenses? Count your cash.",
           channelId: 'reminders',
           schedule: {
             on: { hour, minute },

@@ -170,6 +170,7 @@ export const SimpleHomeView: React.FC = () => {
                   account={cashAccount}
                   numberFormat={numberFormat}
                   largeText
+                  lang={lang}
                   labels={{
                     title: tSimple(lang, 'presetsTitle'),
                     edit: tSimple(lang, 'editPresets'),

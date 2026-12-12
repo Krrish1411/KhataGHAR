@@ -74,14 +74,14 @@ export const WeeklyEnvelopeBar: React.FC<WeeklyEnvelopeBarProps> = ({
       );
       if (!blob) throw new Error('Image export failed');
 
-      const filename = `GrowLedger-Ghar-Ka-Cash-${new Date().toISOString().slice(0, 10)}.png`;
+      const filename = `GrowLedger-Household-Cash-${new Date().toISOString().slice(0, 10)}.png`;
       const file = new File([blob], filename, { type: 'image/png' });
 
       if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({
             files: [file],
-            title: 'Ghar ka Cash — Weekly Summary',
+            title: 'Household Cash — Weekly Summary',
           });
           toast({ message: labels?.sharedToast || 'Weekly summary shared' });
           return;
@@ -121,10 +121,10 @@ export const WeeklyEnvelopeBar: React.FC<WeeklyEnvelopeBarProps> = ({
     stats.left >= 0
       ? labels?.formatLeftLine
         ? labels.formatLeftLine(leftFormatted, stats.daysLeft)
-        : `Is hafte ${leftFormatted} bacha, ${stats.daysLeft} din baaki`
+        : `${leftFormatted} left this week · ${stats.daysLeft} days left`
       : labels?.formatOverLine
       ? labels.formatOverLine(overFormatted, stats.daysLeft)
-      : `Is hafte ${overFormatted} zyada kharch, ${stats.daysLeft} din baaki`;
+      : `${overFormatted} over weekly budget · ${stats.daysLeft} days left`;
 
   if (isEditing) {
     return (
@@ -133,7 +133,7 @@ export const WeeklyEnvelopeBar: React.FC<WeeklyEnvelopeBarProps> = ({
         className="p-3 rounded-2xl bg-moss border border-line space-y-2.5"
       >
         <label className="block text-sm font-bold text-ink">
-          {labels?.budgetPrompt || 'Weekly ghar ka cash budget (0 = hide bar)'}
+          {labels?.budgetPrompt || 'Weekly household cash budget (0 = hide bar)'}
         </label>
         <div className="flex items-center gap-2">
           <input
@@ -247,7 +247,7 @@ export const WeeklyEnvelopeBar: React.FC<WeeklyEnvelopeBarProps> = ({
           }}
         >
           <div style={{ fontSize: 13, fontWeight: 700, color: '#0E5138', letterSpacing: 0.8 }}>
-            GROWLEDGER · GHAR KA CASH
+            GROWLEDGER · HOUSEHOLD CASH
           </div>
           <div style={{ fontSize: 32, fontWeight: 800, marginTop: 8 }}>
             {formatCurrency(account.balance, account.currency, numberFormat)}

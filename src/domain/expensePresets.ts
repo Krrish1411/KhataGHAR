@@ -11,16 +11,37 @@ export interface ExpensePreset {
 const EXPENSE_PRESETS_KEY_PREFIX = 'growledger_expense_presets_';
 export const MAX_EXPENSE_PRESETS = 12;
 
-export const DEFAULT_EXPENSE_PRESETS: ExpensePreset[] = [
-  { label: 'Chai / Coffee', amount: 40 },
-  { label: 'Auto / Metro', amount: 50 },
-  { label: 'Lunch / Snacks', amount: 150 },
-  { label: 'Groceries', amount: 300 },
+export const DEFAULT_EXPENSE_PRESETS: Array<ExpensePreset & { categoryKeywords: string[] }> = [
+  { label: 'Groceries', amount: 300, categoryKeywords: ['grocer'] },
+  { label: 'Tea / Coffee', amount: 40, categoryKeywords: ['dining', 'food', 'cafe'] },
+  { label: 'Bus / Metro', amount: 50, categoryKeywords: ['transport', 'commute', 'fuel'] },
+  { label: 'Lunch / Snacks', amount: 150, categoryKeywords: ['dining', 'food'] },
+  { label: 'Fruits & Milk', amount: 100, categoryKeywords: ['grocer', 'food'] },
+  { label: 'Mobile / WiFi', amount: 299, categoryKeywords: ['utilit', 'bill', 'recharge'] },
 ];
+
+function matchCategoryId(categories: Category[], keywords: string[]): string | undefined {
+  for (const kw of keywords) {
+    const hit = categories.find(
+      (c) => c.type === 'expense' && !c.hidden && c.name.toLowerCase().includes(kw)
+    );
+    if (hit) return hit.id;
+  }
+  return undefined;
+}
+
+export function getDefaultExpensePresets(categories: Category[] = []): ExpensePreset[] {
+  return DEFAULT_EXPENSE_PRESETS.map((item) => ({
+    label: item.label,
+    amount: item.amount,
+    categoryId: matchCategoryId(categories, item.categoryKeywords),
+  }));
+}
 
 /**
  * Derives top frequent expense presets from past transactions, ordered by frequency then recency.
- * Falls back to starter defaults when no expense history exists.
+ * Automatically fills remaining slots (up to `maxCount`) with starter defaults (including Groceries)
+ * so new or low-history vaults always have ready-to-use expense buttons.
  */
 export function deriveFrequentExpensePresets(
   transactions: Transaction[],
@@ -66,21 +87,30 @@ export function deriveFrequentExpensePresets(
     }
   }
 
-  if (buckets.size === 0) {
-    return DEFAULT_EXPENSE_PRESETS.slice(0, maxCount);
-  }
-
   const ranked = [...buckets.values()].sort((a, b) => {
     if (b.count !== a.count) return b.count - a.count;
     return b.latestDate.localeCompare(a.latestDate);
   });
 
-  return ranked.slice(0, maxCount).map((item) => ({
+  const combined: ExpensePreset[] = ranked.slice(0, maxCount).map((item) => ({
     label: item.label,
     amount: item.amount,
     categoryId: item.categoryId,
     accountId: item.accountId,
   }));
+
+  if (combined.length < maxCount) {
+    const seenLabels = new Set(combined.map((p) => p.label.toLowerCase()));
+    for (const def of getDefaultExpensePresets(categories)) {
+      if (combined.length >= maxCount) break;
+      if (!seenLabels.has(def.label.toLowerCase())) {
+        combined.push(def);
+        seenLabels.add(def.label.toLowerCase());
+      }
+    }
+  }
+
+  return combined;
 }
 
 /**

@@ -64,9 +64,9 @@ describe('householdCash domain helpers', () => {
     );
   });
 
-  it('buildHouseholdCashAccountInput builds expected Ghar ka Cash defaults', () => {
+  it('buildHouseholdCashAccountInput builds expected Household Cash defaults', () => {
     expect(buildHouseholdCashAccountInput('INR')).toEqual({
-      name: 'Ghar ka Cash',
+      name: 'Household Cash',
       type: 'cash',
       tag: 'household',
       currency: 'INR',

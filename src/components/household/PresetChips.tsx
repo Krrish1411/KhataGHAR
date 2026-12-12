@@ -9,6 +9,8 @@ import { formatDateISO } from '../../utils/dates';
 import { round2 } from '../../domain/fx';
 import { ArrowDown, ArrowUp, Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react';
 
+import type { SimpleLang } from '../../i18n/simple';
+
 export interface HouseholdPreset {
   label: string;
   amount: number;
@@ -18,13 +20,37 @@ const PRESETS_KEY_PREFIX = 'growledger_household_presets_';
 const MAX_PRESETS = 12;
 
 export const DEFAULT_HOUSEHOLD_PRESETS: HouseholdPreset[] = [
-  { label: 'Sabzi', amount: 100 },
-  { label: 'Dudh', amount: 60 },
-  { label: 'Kirana', amount: 300 },
-  { label: 'Gas cylinder', amount: 900 },
-  { label: 'Auto/Bus', amount: 50 },
-  { label: 'Chai-Nashta', amount: 40 },
+  { label: 'Vegetables', amount: 100 },
+  { label: 'Milk', amount: 60 },
+  { label: 'Groceries', amount: 300 },
+  { label: 'Cooking Gas', amount: 900 },
+  { label: 'Bus / Transit', amount: 50 },
+  { label: 'Tea & Snacks', amount: 40 },
 ];
+
+const DEFAULT_PRESET_TRANSLATIONS: Record<SimpleLang, Record<string, string>> = {
+  en: {},
+  hi: {
+    Vegetables: 'सब्ज़ी',
+    Milk: 'दूध',
+    Groceries: 'किराना',
+    'Cooking Gas': 'गैस सिलेंडर',
+    'Bus / Transit': 'बस / ऑटो',
+    'Tea & Snacks': 'चाय-नाश्ता',
+  },
+  gu: {
+    Vegetables: 'શાકભાજી',
+    Milk: 'દૂધ',
+    Groceries: 'કરિયાણું',
+    'Cooking Gas': 'ગેસ સિલિન્ડર',
+    'Bus / Transit': 'બસ / રિક્ષા',
+    'Tea & Snacks': 'ચા-નાસ્તો',
+  },
+};
+
+function getDisplayLabel(label: string, lang: SimpleLang = 'en'): string {
+  return DEFAULT_PRESET_TRANSLATIONS[lang]?.[label] || label;
+}
 
 export function loadHouseholdPresets(vaultId: string): HouseholdPreset[] {
   if (typeof localStorage === 'undefined' || !vaultId) {
@@ -70,6 +96,7 @@ interface PresetChipsProps {
   account: Account;
   numberFormat?: 'indian' | 'international';
   largeText?: boolean;
+  lang?: SimpleLang;
   labels?: {
     title?: string;
     edit?: string;
@@ -86,6 +113,7 @@ export const PresetChips: React.FC<PresetChipsProps> = ({
   account,
   numberFormat = 'indian',
   largeText = false,
+  lang = 'en',
   labels,
 }) => {
   const { addTransaction, deleteTransaction } = useVault();
@@ -220,7 +248,7 @@ export const PresetChips: React.FC<PresetChipsProps> = ({
     <div className="space-y-2.5">
       <div className="flex items-center justify-between gap-2">
         <span className={`font-bold text-muted ${largeText ? 'text-base' : 'text-xs uppercase tracking-wider'}`}>
-          {labels?.title || 'Quick Kharcha'}
+          {labels?.title || 'Quick Expenses'}
         </span>
         <button
           type="button"
@@ -261,7 +289,7 @@ export const PresetChips: React.FC<PresetChipsProps> = ({
               }`}
               title="Tap to add expense, hold to edit amount"
             >
-              <span>{preset.label}</span>
+              <span>{getDisplayLabel(preset.label, lang)}</span>
               <span className="font-mono font-bold text-pine-text">
                 {formatCurrency(preset.amount, account.currency, numberFormat)}
               </span>
@@ -276,7 +304,7 @@ export const PresetChips: React.FC<PresetChipsProps> = ({
           isOpen={isEditOpen}
           onClose={() => setIsEditOpen(false)}
           maxWidth="md"
-          title={labels?.title || 'Quick Kharcha Buttons'}
+          title={labels?.title || 'Quick Expense Buttons'}
           description={`Add, edit, delete, or reorder up to ${MAX_PRESETS} quick buttons.`}
         >
           <form onSubmit={handleSavePresets} className="space-y-3">

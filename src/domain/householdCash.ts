@@ -21,7 +21,7 @@ export function buildHouseholdCashAccountInput(
   currency: CurrencyCode
 ): Omit<Account, 'id' | 'vaultId' | 'updatedAt'> {
   return {
-    name: 'Ghar ka Cash',
+    name: 'Household Cash',
     type: 'cash',
     tag: 'household',
     currency,
