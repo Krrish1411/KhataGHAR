@@ -929,6 +929,27 @@ export const AssetsLiabilitiesView: React.FC = () => {
                     </div>
                   </div>
 
+                  {/* EMI Principal Progress Bar */}
+                  {loan.principalAmount > 0 && (
+                    (() => {
+                      const paidPct = Math.max(0, Math.min(100, Math.round(((loan.principalAmount - loan.outstandingBalance) / loan.principalAmount) * 100)));
+                      return (
+                        <div className="space-y-1 pt-1">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="font-semibold text-muted">Principal Repaid</span>
+                            <span className="font-mono font-bold text-pine-text">{paidPct}% paid</span>
+                          </div>
+                          <div className="h-1.5 w-full rounded-full bg-card2 overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-pine-600 transition-all duration-300"
+                              style={{ width: `${paidPct}%` }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })()
+                  )}
+
                   {/* Loan Details */}
                   <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-line text-xs">
                     <div>

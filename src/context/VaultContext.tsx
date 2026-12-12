@@ -38,6 +38,7 @@ import {
 import { generateThumbnail } from '../utils/imageCompressor';
 import { decryptData, encryptData, verifyKey } from '../services/crypto';
 import { generateDemoDataset } from '../services/demoData';
+import { generateDueRecurringTransactions } from '../domain/recurring';
 import { isTxAfterBaseline, formatDateISO, parseSafeDate } from '../utils/dates';
 import { generateStarterCategories } from '../utils/categories';
 import { suggestCategoryIcon } from '../components/common/IconRenderer';
@@ -625,8 +626,47 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       liabilitiesRef.current = liabs;
       categoriesRef.current = migratedCats;
 
-      setAccounts(accs);
-      setTransactions(txs);
+      // Auto-post any due recurring transactions since lastGeneratedDate (idempotent)
+      let finalTxs = txs;
+      let finalAccs = accs;
+      if (!activeVault.isDemo) {
+        const { newTransactions, updatedTemplates } = generateDueRecurringTransactions(txs, formatDateISO(new Date()));
+        if (newTransactions.length > 0 || updatedTemplates.length > 0) {
+          const tplMap = new Map(updatedTemplates.map((t) => [t.id, t]));
+          finalTxs = [
+            ...newTransactions,
+            ...txs.map((t) => tplMap.get(t.id) || t),
+          ].sort((a, b) => b.date.localeCompare(a.date));
+
+          for (const nt of newTransactions) {
+            await saveEncryptedRecord('transaction', nt, sessionKey);
+            finalAccs = finalAccs.map((acc) => {
+              if (acc.id === nt.accountId) {
+                const delta = nt.type === 'income' ? nt.amount : nt.type === 'expense' ? -nt.amount : -nt.amount;
+                return { ...acc, balance: round2(acc.balance + delta), updatedAt: new Date().toISOString() };
+              }
+              if (nt.type === 'transfer' && acc.id === nt.toAccountId) {
+                return { ...acc, balance: round2(acc.balance + nt.amount), updatedAt: new Date().toISOString() };
+              }
+              return acc;
+            });
+          }
+          for (const ut of updatedTemplates) {
+            await saveEncryptedRecord('transaction', ut, sessionKey);
+          }
+          for (const acc of finalAccs) {
+            const orig = accs.find((a) => a.id === acc.id);
+            if (orig && orig.balance !== acc.balance) {
+              await saveEncryptedRecord('account', acc, sessionKey);
+            }
+          }
+          accountsRef.current = finalAccs;
+          transactionsRef.current = finalTxs;
+        }
+      }
+
+      setAccounts(finalAccs);
+      setTransactions(finalTxs);
       setCategories(migratedCats);
       setPeopleLedger(rebalancedPeople);
       setBudgets(bdgs);

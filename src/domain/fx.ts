@@ -23,3 +23,25 @@ export function convertToBase(
   }
   return round2(amount * rate);
 }
+
+/**
+ * Converts an amount from `from` currency to `to` currency using `rates` relative to INR (INR = 1).
+ */
+export function convert(
+  amount: number,
+  from: string | undefined,
+  to: string | undefined,
+  rates: Record<string, number> = {}
+): number {
+  if (!Number.isFinite(amount)) return 0;
+  const f = (from || 'INR').toUpperCase();
+  const t = (to || 'INR').toUpperCase();
+  if (f === t) return round2(amount);
+
+  const fromInInr = f === 'INR' ? 1 : rates[f];
+  const toInInr = t === 'INR' ? 1 : rates[t];
+  if (!fromInInr || !toInInr || fromInInr <= 0 || toInInr <= 0) {
+    return round2(amount);
+  }
+  return round2((amount * fromInInr) / toInInr);
+}

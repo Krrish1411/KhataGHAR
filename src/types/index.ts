@@ -85,6 +85,7 @@ export interface Transaction {
   tags?: string[];
   isRecurring?: boolean;
   recurringFrequency?: RecurringFrequency;
+  lastGeneratedDate?: string;
   documentIds?: string[];
   rawSource?: string; // For imported transactions
   referenceNumber?: string;

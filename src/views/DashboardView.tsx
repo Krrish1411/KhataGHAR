@@ -61,6 +61,7 @@ export const DashboardView: React.FC = () => {
   const [isQuickAddOpen, setIsQuickAddOpen] = useState(false);
   const [quickAddType, setQuickAddType] = useState<'expense' | 'income' | 'transfer'>('expense');
   const [isBreakdownOpen, setIsBreakdownOpen] = useState(false);
+  const [isSpendableWhyOpen, setIsSpendableWhyOpen] = useState(false);
   const [netWorthMode, setNetWorthMode] = useState<'total' | 'liquid'>('total');
   const [showLiquidCash, setShowLiquidCash] = useState<boolean>(() => {
     return typeof localStorage !== 'undefined' ? localStorage.getItem('khataghar_hero_show_liquid') !== 'false' : true;
@@ -352,15 +353,26 @@ export const DashboardView: React.FC = () => {
             />
           </div>
 
-          <div className="text-xs text-pine-200/90 font-medium mt-0.5">
-            {showLiquidCash ? (
-              <span>Spendable after bills &amp; commitments: <b className="text-white num">{formatCurrency(d.availableToSpend, baseCurrency, numberFormat, isPrivacyMode)}</b></span>
+          <div className="text-xs text-pine-200/90 font-medium mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+            {transactions.length === 0 ? (
+              <span>No entries yet — tap Record Entry to add your first transaction.</span>
             ) : (
-              <span>Total Liquid Bank &amp; Cash: <b className="text-white num">{formatCurrency(d.liquidBalance, baseCurrency, numberFormat, isPrivacyMode)}</b></span>
+              <span>
+                This month: <b className="text-white num">{formatCompactCurrency(d.thisMonthIncome, baseCurrency, numberFormat, isPrivacyMode)}</b> in,{' '}
+                <b className="text-white num">{formatCompactCurrency(d.thisMonthExpense, baseCurrency, numberFormat, isPrivacyMode)}</b> out,{' '}
+                <b className="text-white num">{formatCompactCurrency(d.availableToSpend, baseCurrency, numberFormat, isPrivacyMode)}</b> left to spend.
+              </span>
             )}
+            <button
+              type="button"
+              onClick={() => setIsSpendableWhyOpen(true)}
+              className="underline text-pine-100 hover:text-white font-semibold cursor-pointer"
+            >
+              Why this number?
+            </button>
           </div>
 
-          <div className="flex gap-5 mt-2 text-[12.5px]">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 mt-2 text-[12.5px]">
             <span className="flex items-center gap-1.5 text-pine-200">
               <ArrowDownLeft className="w-3.5 h-3.5 text-pine-300" />
               <span>In</span>
@@ -374,6 +386,22 @@ export const DashboardView: React.FC = () => {
               <b className="num text-pine-50">
                 {formatCurrency(d.thisMonthExpense, baseCurrency, numberFormat, isPrivacyMode)}
               </b>
+              {!isPrivacyMode && d.lastMonthExpense > 0 && (() => {
+                const diffPct = Math.round(((d.thisMonthExpense - d.lastMonthExpense) / d.lastMonthExpense) * 100);
+                if (diffPct === 0) return null;
+                const isLower = diffPct < 0;
+                return (
+                  <span
+                    className={`px-1.5 py-0.5 rounded-full text-xs font-bold ${
+                      isLower
+                        ? 'bg-emerald-500/20 text-emerald-200'
+                        : 'bg-amber-400/20 text-amber-200'
+                    }`}
+                  >
+                    {isLower ? `↓${Math.abs(diffPct)}%` : `↑${diffPct}%`} vs last month
+                  </span>
+                );
+              })()}
             </span>
           </div>
 
@@ -441,13 +469,22 @@ export const DashboardView: React.FC = () => {
               <span>Quick Transfer</span>
             </button>
 
-            <button
-              onClick={() => setIsBreakdownOpen(true)}
-              className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 active:scale-[0.97] text-pine-100 border border-white/15 transition-all text-xs font-semibold flex items-center gap-1.5 cursor-pointer sm:ml-auto"
-            >
-              <BarChart3 className="w-3.5 h-3.5" />
-              <span>Monthly Breakdown</span>
-            </button>
+            <div className="flex items-center gap-2 sm:ml-auto">
+              <button
+                onClick={() => navigate('/monthly-review')}
+                className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 active:scale-[0.97] text-pine-100 border border-white/15 transition-all text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+              >
+                <CalendarClock className="w-3.5 h-3.5" />
+                <span>Monthly Review</span>
+              </button>
+              <button
+                onClick={() => setIsBreakdownOpen(true)}
+                className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 active:scale-[0.97] text-pine-100 border border-white/15 transition-all text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+              >
+                <BarChart3 className="w-3.5 h-3.5" />
+                <span>Monthly Breakdown</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -1025,6 +1062,53 @@ export const DashboardView: React.FC = () => {
                 );
               })
             )}
+          </div>
+        </div>
+      </Modal>
+
+      {/* WHY THIS NUMBER? SPENDABLE BREAKDOWN MODAL */}
+      <Modal
+        isOpen={isSpendableWhyOpen}
+        onClose={() => setIsSpendableWhyOpen(false)}
+        title="How Your Spendable Cash Is Calculated"
+        maxWidth="sm"
+      >
+        <div className="space-y-2.5 text-sm">
+          <div className="flex items-center justify-between py-1.5 border-b border-line">
+            <span className="text-muted">Total Liquid Bank &amp; Cash</span>
+            <span className="font-mono font-bold text-ink">
+              {formatCurrency(d.spendableBreakdown.liquidCash, baseCurrency, numberFormat, isPrivacyMode)}
+            </span>
+          </div>
+          <div className="flex items-center justify-between py-1.5 border-b border-line">
+            <span className="text-muted">− Others&apos; Money (Borrowed / Holding)</span>
+            <span className="font-mono font-bold text-mari-text">
+              −{formatCurrency(d.spendableBreakdown.othersMoney, baseCurrency, numberFormat, isPrivacyMode)}
+            </span>
+          </div>
+          <div className="flex items-center justify-between py-1.5 border-b border-line">
+            <span className="text-muted">− Unpaid Credit Card Dues</span>
+            <span className="font-mono font-bold text-mari-text">
+              −{formatCurrency(d.spendableBreakdown.creditCardDues, baseCurrency, numberFormat, isPrivacyMode)}
+            </span>
+          </div>
+          <div className="flex items-center justify-between py-1.5 border-b border-line">
+            <span className="text-muted">− Upcoming EMIs &amp; Bills This Month</span>
+            <span className="font-mono font-bold text-mari-text">
+              −{formatCurrency(d.spendableBreakdown.upcomingDues, baseCurrency, numberFormat, isPrivacyMode)}
+            </span>
+          </div>
+          <div className="flex items-center justify-between py-1.5 border-b border-line">
+            <span className="text-muted">− Earmarked Savings Goals</span>
+            <span className="font-mono font-bold text-mari-text">
+              −{formatCurrency(d.spendableBreakdown.goalEarmarks, baseCurrency, numberFormat, isPrivacyMode)}
+            </span>
+          </div>
+          <div className="flex items-center justify-between pt-2 text-base font-extrabold text-pine-text">
+            <span>Left to Spend</span>
+            <span className="font-mono">
+              {formatCurrency(d.spendableBreakdown.availableToSpend, baseCurrency, numberFormat, isPrivacyMode)}
+            </span>
           </div>
         </div>
       </Modal>

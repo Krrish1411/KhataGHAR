@@ -14,6 +14,10 @@
     --dur3: 400ms;
     --ease-out: cubic-bezier(0.22, 0.9, 0.3, 1);
     --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-fast: 150ms;
+    --dur-base: 240ms;
+    --dur-slow: 400ms;
+    --ease: cubic-bezier(.22,.9,.3,1);
 
     /* Calm Money v2/v3 — Pine (Default Light) */
     --bg: #F4F1E8;

@@ -34,6 +34,16 @@ jobs:
       - name: TypeScript type-check
         run: npx tsc -b --noEmit
 
+      - name: ESLint check
+        run: npx eslint src --max-warnings 60
+
+      - name: Run Vitest domain & unit tests
+        run: npx vitest run
+
+      - name: Security audit (high+)
+        run: npm audit --audit-level=high
+        continue-on-error: true
+
       - name: Production build
         run: npm run build
 

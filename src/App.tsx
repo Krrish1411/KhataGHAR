@@ -31,6 +31,7 @@ const FamilyOverviewView = lazy(() => import('./views/FamilyOverviewView').then(
 const SettingsView = lazy(() => import('./views/SettingsView').then((m) => ({ default: m.SettingsView })));
 const CalculatorsView = lazy(() => import('./views/CalculatorsView').then((m) => ({ default: m.CalculatorsView })));
 const SecurityPrivacyView = lazy(() => import('./views/SecurityPrivacyView').then((m) => ({ default: m.SecurityPrivacyView })));
+const MonthlyReviewView = lazy(() => import('./views/MonthlyReviewView').then((m) => ({ default: m.MonthlyReviewView })));
 
 const AuthenticatedApp: React.FC = () => {
   const { isUnlocked, isLoading } = useAuth();
@@ -75,6 +76,7 @@ const AuthenticatedApp: React.FC = () => {
                 <Route path="family" element={<FamilyOverviewView />} />
                 <Route path="settings" element={<SettingsView />} />
                 <Route path="security-privacy" element={<SecurityPrivacyView />} />
+                <Route path="monthly-review" element={<MonthlyReviewView />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Route>
             </Routes>

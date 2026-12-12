@@ -708,6 +708,48 @@ export const SettingsView: React.FC = () => {
             </div>
           </div>
         </div>
+
+        {/* Manual Multi-Currency Exchange Rates */}
+        <div className="rounded-card border border-line bg-card p-5 sm:p-6 space-y-3 shadow-card lift">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span className="block text-sm font-bold text-ink">
+                Multi-Currency Exchange Rates (to {activeVault?.currency || 'INR'})
+              </span>
+              <span className="block text-sm text-muted mt-0.5">
+                Rates are manual. Used to convert USD, EUR, GBP, AED &amp; SGD accounts or assets into your Net Worth.
+              </span>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 pt-1">
+            {(['USD', 'EUR', 'GBP', 'AED', 'SGD'] as const).map((code) => {
+              const currentVal = activeVault?.exchangeRates?.[code] ?? ({ USD: 85, EUR: 92, GBP: 107, AED: 23.1, SGD: 63 }[code]);
+              return (
+                <div key={code} className="space-y-1">
+                  <label className="block text-xs font-bold text-muted uppercase">1 {code} = ₹</label>
+                  <input
+                    type="number"
+                    step="0.1"
+                    min="0.01"
+                    defaultValue={currentVal}
+                    onBlur={(e) => {
+                      const num = parseFloat(e.target.value);
+                      if (!isNaN(num) && num > 0) {
+                        updateVaultSettings({
+                          exchangeRates: {
+                            ...(activeVault?.exchangeRates || { USD: 85, EUR: 92, GBP: 107, AED: 23.1, SGD: 63 }),
+                            [code]: num,
+                          },
+                        });
+                      }
+                    }}
+                    className="w-full rounded-xl border border-line bg-card2 px-3 py-2 text-xs font-mono font-bold text-ink outline-none focus:border-pine-500"
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
       {/* ── APP UPDATES & RELEASE CHANNEL ─────────────────────── */}
