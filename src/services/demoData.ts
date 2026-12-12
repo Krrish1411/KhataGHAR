@@ -12,6 +12,8 @@ import type {
   CurrencyCode,
 } from '../types';
 import { generateUUID } from './storage';
+import { getWeeklyHouseholdBudget, setWeeklyHouseholdBudget } from '../domain/envelope';
+import { formatDateISO } from '../utils/dates';
 
 export interface DemoDataset {
   accounts: Account[];
@@ -89,10 +91,14 @@ export function generateDemoDataset(vaultId: string, baseCurrency: CurrencyCode 
   const accHdfc = mkAcc('HDFC Bank Imperia ••4821', 'bank', 1245000);
   const accIcici = mkAcc('ICICI Wealth Savings ••9014', 'bank', 215000);
   const accCash = mkAcc('Cash in Hand', 'cash', 32500);
+  const accHouseholdCash: Account = {
+    ...mkAcc('Ghar ka Cash', 'cash', 4250),
+    tag: 'household',
+  };
   const accPaytm = mkAcc('Paytm UPI Wallet', 'wallet', 18500);
   const accSbiCard = mkAcc('SBI Prime Credit Card', 'credit_card', -11000);
 
-  const accounts: Account[] = [accHdfc, accIcici, accCash, accPaytm, accSbiCard];
+  const accounts: Account[] = [accHdfc, accIcici, accCash, accHouseholdCash, accPaytm, accSbiCard];
 
   // Helper for Transaction creation
   const mkTx = (tx: Omit<Transaction, 'id' | 'vaultId' | 'currency' | 'updatedAt'>): Transaction => ({
@@ -366,6 +372,62 @@ export function generateDemoDataset(vaultId: string, baseCurrency: CurrencyCode 
         })
       );
     }
+  }
+
+  // Current-week Ghar ka Cash (Household) daily-use demo entries + weekly envelope seed
+  const dayOffsetFromMonday = (now.getDay() + 6) % 7;
+  const mondayDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dayOffsetFromMonday);
+  const weekDayISO = (offsetFromMon: number) => {
+    const clamped = Math.min(offsetFromMon, dayOffsetFromMonday);
+    const dt = new Date(mondayDate);
+    dt.setDate(mondayDate.getDate() + clamped);
+    return formatDateISO(dt);
+  };
+
+  transactions.push(
+    mkTx({
+      accountId: accHouseholdCash.id,
+      amount: 5000,
+      type: 'income',
+      date: weekDayISO(0),
+      note: 'Cash diya — Ghar kharch',
+    }),
+    mkTx({
+      accountId: accHouseholdCash.id,
+      amount: 180,
+      type: 'expense',
+      categoryId: catGroceries.id,
+      date: weekDayISO(0),
+      note: 'Sabzi & Dudh',
+    }),
+    mkTx({
+      accountId: accHouseholdCash.id,
+      amount: 420,
+      type: 'expense',
+      categoryId: catGroceries.id,
+      date: weekDayISO(1),
+      note: 'Kirana Store',
+    }),
+    mkTx({
+      accountId: accHouseholdCash.id,
+      amount: 60,
+      type: 'expense',
+      categoryId: catTransport.id,
+      date: weekDayISO(2),
+      note: 'Auto/Bus',
+    }),
+    mkTx({
+      accountId: accHouseholdCash.id,
+      amount: 90,
+      type: 'expense',
+      categoryId: catDining.id,
+      date: formatDateISO(now),
+      note: 'Chai-Nashta',
+    })
+  );
+
+  if (getWeeklyHouseholdBudget(vaultId) === 0) {
+    setWeeklyHouseholdBudget(vaultId, 3000);
   }
 
   // 4. People Ledger ("Not Your Money" / Custodial)

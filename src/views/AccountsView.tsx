@@ -9,6 +9,12 @@ import { AnimatedNumber } from '../components/common/AnimatedNumber';
 import { Sparkline } from '../components/charts/Sparkline';
 import { AccountModal } from '../components/accounts/AccountModal';
 import { QuickAddModal } from '../components/transactions/QuickAddModal';
+import { CountCashSheet } from '../components/household/CountCashSheet';
+import {
+  buildHouseholdCashAccountInput,
+  findHouseholdCashAccount,
+} from '../domain/householdCash';
+import { useToast } from '../ui/Toast';
 import { formatCurrency } from '../utils/formatters';
 import { formatReadableDate } from '../utils/dates';
 import type { Account, AccountType } from '../types';
@@ -26,24 +32,40 @@ import {
   Smartphone,
   ShieldAlert,
   ArrowRightLeft,
+  Banknote,
+  Calculator,
 } from 'lucide-react';
 import { RelocateHoldingModal } from '../components/accounts/RelocateHoldingModal';
 
 export const AccountsView: React.FC = () => {
-  const { accounts, transactions, peopleLedger, activeVault, deleteAccount, updateAccount } = useVault();
+  const { accounts, transactions, peopleLedger, activeVault, addAccount, deleteAccount, updateAccount } = useVault();
   const { isPrivacyMode } = usePrivacy();
   const confirm = useConfirm();
+  const { toast } = useToast();
 
   const [isAccountModalOpen, setIsAccountModalOpen] = useState(false);
   const [accountToEdit, setAccountToEdit] = useState<Account | undefined>(undefined);
   const [selectedAccountId, setSelectedAccountId] = useState<string | null>(null);
   const [isQuickAddOpen, setIsQuickAddOpen] = useState(false);
+  const [countCashAccount, setCountCashAccount] = useState<Account | null>(null);
+  const [isCreatingHousehold, setIsCreatingHousehold] = useState(false);
   const [relocateSourceAccount, setRelocateSourceAccount] = useState<Account | null>(null);
   const [selectedTypeFilter, setSelectedTypeFilter] = useState<string>('all');
   const [selectedTagFilter, setSelectedTagFilter] = useState<string>('all');
 
   const baseCurrency = activeVault?.currency || 'INR';
   const numberFormat = activeVault?.numberFormat || 'indian';
+  const householdCashAccount = useMemo(() => findHouseholdCashAccount(accounts), [accounts]);
+
+  const handleSetupHouseholdCash = async () => {
+    setIsCreatingHousehold(true);
+    try {
+      await addAccount(buildHouseholdCashAccountInput(baseCurrency));
+      toast({ message: 'Ghar ka Cash account ready' });
+    } finally {
+      setIsCreatingHousehold(false);
+    }
+  };
 
   // Total balance sum
   const totalBalance = useMemo(() => {
@@ -220,7 +242,19 @@ export const AccountsView: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {!householdCashAccount && (
+            <Button
+              onClick={handleSetupHouseholdCash}
+              disabled={isCreatingHousehold}
+              variant="outline"
+              size="sm"
+            >
+              <Banknote className="w-3.5 h-3.5 mr-1 text-pine-text" />
+              <span>{isCreatingHousehold ? 'Setting up…' : 'Set up Ghar ka Cash'}</span>
+            </Button>
+          )}
+
           <Button
             onClick={() => setIsQuickAddOpen(true)}
             variant="secondary"
@@ -528,13 +562,28 @@ export const AccountsView: React.FC = () => {
                 </div>
 
                 {/* Badges footer */}
-                <div className="pt-2.5 border-t border-line flex items-center justify-between text-xs">
+                <div className="pt-2.5 border-t border-line flex items-center justify-between gap-2 text-xs">
                   <Badge tone={account.tag === 'household' ? 'sky' : 'gray'} size="xs">
                     {account.tag === 'household' ? 'Household' : 'Personal'}
                   </Badge>
-                  <span className="text-xs text-muted font-medium capitalize">
-                    {account.type.replace('_', ' ')}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    {account.type === 'cash' && account.tag === 'household' && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setCountCashAccount(account);
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-pine-soft text-pine-text font-bold hover:opacity-90 flex items-center gap-1 cursor-pointer"
+                      >
+                        <Calculator className="w-3 h-3" />
+                        <span>Kitna bacha?</span>
+                      </button>
+                    )}
+                    <span className="text-xs text-muted font-medium capitalize">
+                      {account.type.replace('_', ' ')}
+                    </span>
+                  </div>
                 </div>
               </div>
             );
@@ -566,6 +615,14 @@ export const AccountsView: React.FC = () => {
         onClose={() => setRelocateSourceAccount(null)}
         sourceAccount={relocateSourceAccount}
       />
+
+      {countCashAccount && (
+        <CountCashSheet
+          isOpen={Boolean(countCashAccount)}
+          onClose={() => setCountCashAccount(null)}
+          account={countCashAccount}
+        />
+      )}
     </div>
   );
 };

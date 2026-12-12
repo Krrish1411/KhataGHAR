@@ -41,6 +41,7 @@ import { AttachmentField, type AttachmentItem } from '../documents/AttachmentFie
 import { StyledDatePicker } from '../common/StyledDatePicker';
 import { StyledSelect } from '../common/StyledSelect';
 import { evaluateBasicMath } from '../../utils/mathEval';
+import { ExpensePresetChips } from './ExpensePresetChips';
 
 export type TransactionEntryMode = 'expense' | 'income' | 'transfer' | 'invest' | 'redeem' | 'debt_payment' | 'people';
 
@@ -954,6 +955,30 @@ export const QuickAddModal: React.FC<QuickAddModalProps> = ({
                   {key}
                 </button>
               ))}
+            </div>
+          )}
+
+          {/* Dynamic Frequent & Custom Expense Presets */}
+          {entryMode === 'expense' && activeVault && (
+            <div className="pt-1.5 border-t border-line/60">
+              <ExpensePresetChips
+                vaultId={activeVault.id}
+                transactions={transactions}
+                categories={categories}
+                currency={activeVault.currency || 'INR'}
+                numberFormat={activeVault.numberFormat || 'indian'}
+                onSelectPreset={(preset) => {
+                  setAmount(String(preset.amount));
+                  setNote(preset.label);
+                  setShowNoteTag(true);
+                  if (preset.categoryId && cats.some((c) => c.id === preset.categoryId)) {
+                    setCategoryId(preset.categoryId);
+                  }
+                  if (preset.accountId && accounts.some((a) => a.id === preset.accountId)) {
+                    setAccountId(preset.accountId);
+                  }
+                }}
+              />
             </div>
           )}
         </div>

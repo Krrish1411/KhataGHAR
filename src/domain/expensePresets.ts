@@ -1,0 +1,132 @@
+import type { Category, Transaction } from '../types';
+import { round2 } from './fx';
+
+export interface ExpensePreset {
+  label: string;
+  amount: number;
+  categoryId?: string;
+  accountId?: string;
+}
+
+const EXPENSE_PRESETS_KEY_PREFIX = 'growledger_expense_presets_';
+export const MAX_EXPENSE_PRESETS = 12;
+
+export const DEFAULT_EXPENSE_PRESETS: ExpensePreset[] = [
+  { label: 'Chai / Coffee', amount: 40 },
+  { label: 'Auto / Metro', amount: 50 },
+  { label: 'Lunch / Snacks', amount: 150 },
+  { label: 'Groceries', amount: 300 },
+];
+
+/**
+ * Derives top frequent expense presets from past transactions, ordered by frequency then recency.
+ * Falls back to starter defaults when no expense history exists.
+ */
+export function deriveFrequentExpensePresets(
+  transactions: Transaction[],
+  categories: Category[],
+  maxCount: number = 6
+): ExpensePreset[] {
+  const catMap = new Map(categories.map((c) => [c.id, c.name]));
+  const buckets = new Map<
+    string,
+    {
+      label: string;
+      amount: number;
+      categoryId?: string;
+      accountId?: string;
+      count: number;
+      latestDate: string;
+    }
+  >();
+
+  for (const tx of transactions) {
+    if (tx.type !== 'expense' || !Number.isFinite(tx.amount) || tx.amount <= 0) continue;
+    const rawLabel = (tx.note || '').trim() || (tx.categoryId ? catMap.get(tx.categoryId) || '' : '');
+    if (!rawLabel) continue;
+    const cleanAmt = round2(tx.amount);
+    const key = `${rawLabel.toLowerCase()}__${cleanAmt}`;
+    const existing = buckets.get(key);
+    if (existing) {
+      existing.count += 1;
+      if (tx.date > existing.latestDate) {
+        existing.latestDate = tx.date;
+        existing.categoryId = tx.categoryId;
+        existing.accountId = tx.accountId;
+      }
+    } else {
+      buckets.set(key, {
+        label: rawLabel,
+        amount: cleanAmt,
+        categoryId: tx.categoryId,
+        accountId: tx.accountId,
+        count: 1,
+        latestDate: tx.date || '',
+      });
+    }
+  }
+
+  if (buckets.size === 0) {
+    return DEFAULT_EXPENSE_PRESETS.slice(0, maxCount);
+  }
+
+  const ranked = [...buckets.values()].sort((a, b) => {
+    if (b.count !== a.count) return b.count - a.count;
+    return b.latestDate.localeCompare(a.latestDate);
+  });
+
+  return ranked.slice(0, maxCount).map((item) => ({
+    label: item.label,
+    amount: item.amount,
+    categoryId: item.categoryId,
+    accountId: item.accountId,
+  }));
+}
+
+/**
+ * Returns `null` when user has not customized presets yet (so auto-frequent mode applies).
+ */
+export function loadCustomExpensePresets(vaultId: string): ExpensePreset[] | null {
+  if (typeof localStorage === 'undefined' || !vaultId) return null;
+  try {
+    const raw = localStorage.getItem(`${EXPENSE_PRESETS_KEY_PREFIX}${vaultId}`);
+    if (raw === null) return null;
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return null;
+    return parsed
+      .filter(
+        (p): p is ExpensePreset =>
+          Boolean(p) &&
+          typeof p.label === 'string' &&
+          p.label.trim().length > 0 &&
+          typeof p.amount === 'number' &&
+          Number.isFinite(p.amount) &&
+          p.amount > 0
+      )
+      .slice(0, MAX_EXPENSE_PRESETS)
+      .map((p) => ({
+        label: p.label.trim(),
+        amount: round2(p.amount),
+        categoryId: typeof p.categoryId === 'string' ? p.categoryId : undefined,
+        accountId: typeof p.accountId === 'string' ? p.accountId : undefined,
+      }));
+  } catch {
+    return null;
+  }
+}
+
+export function saveCustomExpensePresets(vaultId: string, presets: ExpensePreset[] | null): void {
+  if (typeof localStorage === 'undefined' || !vaultId) return;
+  try {
+    if (presets === null) {
+      localStorage.removeItem(`${EXPENSE_PRESETS_KEY_PREFIX}${vaultId}`);
+    } else {
+      localStorage.setItem(
+        `${EXPENSE_PRESETS_KEY_PREFIX}${vaultId}`,
+        JSON.stringify(presets.slice(0, MAX_EXPENSE_PRESETS))
+      );
+    }
+  } catch {
+    // ignore storage errors
+  }
+}

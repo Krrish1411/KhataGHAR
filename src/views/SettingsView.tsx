@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useVault } from '../context/VaultContext';
 import { useTheme } from '../context/ThemeContext';
+import { useLens, type InterfaceLens } from '../context/LensContext';
 import { useConfirm } from '../context/DialogContext';
 import { Button } from '../components/common/Button';
 import { Input } from '../components/common/Input';
@@ -83,6 +84,7 @@ export const SettingsView: React.FC = () => {
     reconcileAccounts,
   } = useVault();
   const { palette, setPalette, mode, setMode } = useTheme();
+  const { lens, setLens } = useLens();
   const confirm = useConfirm();
 
   const [vaultNameInput, setVaultNameInput] = useState(activeVault?.name || '');
@@ -559,6 +561,53 @@ export const SettingsView: React.FC = () => {
           <div className="lg:col-span-2 space-y-4">
             <NotificationSettingsCard />
             <HouseholdReminderCard />
+          </div>
+
+          {/* Default Startup / Interface Mode */}
+          <div className="rounded-card border border-line bg-card p-5 sm:p-6 space-y-4 shadow-card lift lg:col-span-2">
+            <div>
+              <span className="block text-sm font-display font-bold text-ink">
+                Default Interface Mode
+              </span>
+              <span className="block text-sm text-muted mt-0.5">
+                Choose which mode opens by default when you unlock GrowLedger (Essentials is default; your choice is saved).
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {(
+                [
+                  {
+                    id: 'essentials' as InterfaceLens,
+                    title: 'Essentials (Default)',
+                    desc: 'Daily balances, accounts, spending, people & bills',
+                  },
+                  {
+                    id: 'pro' as InterfaceLens,
+                    title: 'Pro Mode',
+                    desc: 'Full tools — assets, loans, calculators, documents & reports',
+                  },
+                  {
+                    id: 'simple' as InterfaceLens,
+                    title: 'Simple Mode',
+                    desc: '3 big buttons for Ghar ka Cash in English, हिन्दी, or ગુજરાતી',
+                  },
+                ]
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setLens(opt.id)}
+                  className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer min-h-[48px] ${
+                    lens === opt.id
+                      ? 'border-pine bg-pine-soft text-pine-text ring-2 ring-pine/30'
+                      : 'border-line bg-card2 text-ink hover:border-pine/50'
+                  }`}
+                >
+                  <div className="text-sm font-bold">{opt.title}</div>
+                  <div className="text-xs text-muted mt-1 leading-snug">{opt.desc}</div>
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Theme Mode & Palettes */}

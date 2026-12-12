@@ -9,6 +9,7 @@ import { AnimatedNumber } from '../components/common/AnimatedNumber';
 import { QuickAddModal } from '../components/transactions/QuickAddModal';
 import { Modal } from '../components/common/Modal';
 import { HouseholdCashCard } from '../components/household/HouseholdCashCard';
+import { findHouseholdCashAccount } from '../domain/householdCash';
 import { formatCurrency, formatCompactCurrency } from '../utils/formatters';
 import { computeDerivedFinancials } from '../utils/financials';
 import type { Category } from '../types';
@@ -83,6 +84,7 @@ export const DashboardView: React.FC = () => {
 
   // Visible accounts on dashboard (excludes accounts where isVisibleOnDashboard === false)
   const visibleAccounts = useMemo(() => accounts.filter((a) => a.isVisibleOnDashboard !== false), [accounts]);
+  const householdCashAccount = useMemo(() => findHouseholdCashAccount(accounts), [accounts]);
 
   // Compute all derived financials & 8-month series via unified moneyEngine
   const d = useMemo(
@@ -490,9 +492,6 @@ export const DashboardView: React.FC = () => {
         </div>
       </section>
 
-      {/* 1B. HOUSEHOLD CASH BOX (GHAR KA CASH) */}
-      <HouseholdCashCard />
-
       {/* 2. NET WORTH CARD & 8-MONTH TRAJECTORY */}
       <Card className="p-4 sm:p-5 overflow-hidden relative lift">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
@@ -739,6 +738,12 @@ export const DashboardView: React.FC = () => {
                 </div>
               );
             })}
+          </div>
+        )}
+
+        {householdCashAccount && (
+          <div className="pt-1">
+            <HouseholdCashCard />
           </div>
         )}
       </section>
