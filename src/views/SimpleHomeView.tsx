@@ -11,6 +11,7 @@ import {
 import { WeeklyEnvelopeBar } from '../components/household/WeeklyEnvelopeBar';
 import { CountCashSheet } from '../components/household/CountCashSheet';
 import { PresetChips } from '../components/household/PresetChips';
+import { SimpleBackupButton } from '../components/household/SimpleBackupButton';
 import { QuickAddModal, type TransactionEntryMode } from '../components/transactions/QuickAddModal';
 import { getSimpleLang, setSimpleLang, tSimple, type SimpleLang } from '../i18n/simple';
 import { ArrowDownLeft, ArrowUpRight, Calculator, PlusCircle, Banknote } from 'lucide-react';
@@ -185,8 +186,18 @@ export const SimpleHomeView: React.FC = () => {
         )}
       </div>
 
-      {/* Bottom Footer: Switch back to full app */}
-      <footer className="pt-2 pb-4 flex items-center justify-center">
+      {/* Bottom Footer: One-tap Backup & Switch back to full app */}
+      <footer className="pt-2 pb-4 flex flex-col items-center gap-4">
+        <SimpleBackupButton
+          labels={{
+            backupNow: tSimple(lang, 'backupNow'),
+            backupReady: tSimple(lang, 'backupReady'),
+            lastBackupNever: tSimple(lang, 'lastBackupNever'),
+            lastBackupToday: tSimple(lang, 'lastBackupToday'),
+            formatLastBackupDays: (days) => tSimple(lang, 'lastBackupDays', { days }),
+            backupReminderOld: tSimple(lang, 'backupReminderOld'),
+          }}
+        />
         <button
           type="button"
           onClick={() => setLens('essentials')}

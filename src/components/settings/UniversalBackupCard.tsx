@@ -6,6 +6,7 @@ import { Input } from '../common/Input';
 import { useAuth } from '../../context/AuthContext';
 import { useVault } from '../../context/VaultContext';
 import { exportVaultEncrypted, importVaultEncrypted, importPlainSnapshot } from '../../services/backup';
+import { SimpleBackupButton } from '../household/SimpleBackupButton';
 import type { VaultData } from '../../types';
 import {
   Download,
@@ -328,8 +329,10 @@ export const UniversalBackupCard: React.FC = () => {
           Complete portable database snapshot with all accounts, transactions, people, budgets, notes, and attachments. 100% compatible across Desktop, Android, and Web.
         </p>
 
-        {/* 3 Action Buttons Row */}
+        {/* Action Buttons Row */}
         <div className="flex flex-wrap items-center gap-2.5 pt-1">
+          <SimpleBackupButton compact />
+
           {/* Button 1: Export Portable Snapshot */}
           <Button
             onClick={() => setIsPlainWarningOpen(true)}
