@@ -34,9 +34,7 @@ export const DriveDesktopWidget: React.FC<DriveDesktopWidgetProps> = ({
   totalStorageBytes,
   onOpenTools,
 }) => {
-  if (!isOpen) return null;
-
-  // Calculate storage categories
+  // Calculate storage categories (hooks must run before early return)
   const storageBreakdown = React.useMemo(() => {
     let images = 0;
     let pdfs = 0;
@@ -82,6 +80,8 @@ export const DriveDesktopWidget: React.FC<DriveDesktopWidgetProps> = ({
   const getFileIcon = (doc: DocumentRecord) => {
     return <InternxtFileIcon name={doc.name} mimeType={doc.fileType} size="sm" />;
   };
+
+  if (!isOpen) return null;
 
   return (
     <>

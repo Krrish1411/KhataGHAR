@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Modal } from '../common/Modal';
 import { useVault } from '../../context/VaultContext';
@@ -158,6 +158,158 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
     }
   }, [dataUrl, isPdf]);
 
+  // Compile active links (hooks placed above early return)
+  const activeLinks = useMemo<DocumentLink[]>(() => {
+    if (!doc) return [];
+    if (doc.links && doc.links.length > 0) return doc.links;
+    if (doc.linkedType && doc.linkedType !== 'none' && doc.linkedId) {
+      return [{ entityType: doc.linkedType, entityId: doc.linkedId, linkedAt: doc.createdAt }];
+    }
+    return [];
+  }, [doc]);
+
+  const isEntityLinked = useCallback(
+    (type: LinkedEntityType, id: string) => {
+      return activeLinks.some((l) => l.entityType === type && l.entityId === id);
+    },
+    [activeLinks]
+  );
+
+  // Safe display for Upload Date
+  const safeUploadDate = useMemo(() => {
+    if (!doc) return '';
+    return formatReadableDateTime(doc.createdAt) || formatReadableDate(doc.createdAt) || 'Recently uploaded';
+  }, [doc]);
+
+  // Safe display for Last Modified
+  const safeModifiedDate = useMemo(() => {
+    if (!doc) return '';
+    const d = doc.updatedAt || doc.createdAt;
+    return formatReadableDateTime(d) || formatReadableDate(d) || 'Recently';
+  }, [doc]);
+
+  // Available linkable items filtered by search
+  const linkableItems = useMemo(() => {
+    if (!doc) return [];
+    const q = linkerSearch.toLowerCase().trim();
+    if (linkerCategory === 'transaction') {
+      return transactions
+        .filter(
+          (t) =>
+            !q ||
+            t.type.toLowerCase().includes(q) ||
+            t.amount.toString().includes(q) ||
+            (t.note && t.note.toLowerCase().includes(q)) ||
+            (t.date && t.date.includes(q))
+        )
+        .slice(0, 40)
+        .map((t) => ({
+          id: t.id,
+          title: `${t.type.toUpperCase()}: ${t.currency} ${t.amount}`,
+          subtitle: `${t.date}${t.note ? ` • ${t.note}` : ''}`,
+          isLinked: isEntityLinked('transaction', t.id),
+        }));
+    }
+    if (linkerCategory === 'asset') {
+      return assets
+        .filter(
+          (a) =>
+            !q ||
+            a.name.toLowerCase().includes(q) ||
+            (a.type && a.type.toLowerCase().includes(q))
+        )
+        .map((a) => ({
+          id: a.id,
+          title: a.name,
+          subtitle: `${formatCurrency(a.currentValue, a.currency)} • ${a.type.toUpperCase()}`,
+          isLinked: isEntityLinked('asset', a.id),
+        }));
+    }
+    if (linkerCategory === 'liability') {
+      return liabilities
+        .filter(
+          (l) =>
+            !q ||
+            l.name.toLowerCase().includes(q) ||
+            (l.lender && l.lender.toLowerCase().includes(q))
+        )
+        .map((l) => ({
+          id: l.id,
+          title: l.name,
+          subtitle: `Balance: ${formatCurrency(l.outstandingBalance, l.currency)}${l.lender ? ` • ${l.lender}` : ''}`,
+          isLinked: isEntityLinked('liability', l.id),
+        }));
+    }
+    if (linkerCategory === 'account') {
+      return accounts
+        .filter(
+          (acc) =>
+            !q ||
+            acc.name.toLowerCase().includes(q) ||
+            (acc.accountNumberLast4 && acc.accountNumberLast4.includes(q))
+        )
+        .map((acc) => ({
+          id: acc.id,
+          title: acc.name,
+          subtitle: `${formatCurrency(acc.balance, acc.currency)} • ${acc.type.toUpperCase()}`,
+          isLinked: isEntityLinked('account', acc.id),
+        }));
+    }
+    if (linkerCategory === 'note') {
+      return notes
+        .filter(
+          (n) =>
+            !q ||
+            n.title.toLowerCase().includes(q) ||
+            (n.content && n.content.toLowerCase().includes(q))
+        )
+        .map((n) => ({
+          id: n.id,
+          title: n.title,
+          subtitle: `Vault Note • ${formatReadableDate(n.updatedAt || n.createdAt)}`,
+          isLinked: isEntityLinked('note', n.id),
+        }));
+    }
+    if (linkerCategory === 'people') {
+      return peopleLedger
+        .filter(
+          (p) =>
+            !q ||
+            p.contactName.toLowerCase().includes(q) ||
+            (p.contactPhone && p.contactPhone.includes(q))
+        )
+        .map((p) => ({
+          id: p.id,
+          title: p.contactName,
+          subtitle: `${p.type.toUpperCase()}: ${p.currency} ${p.amount}`,
+          isLinked: isEntityLinked('people', p.id),
+        }));
+    }
+    if (linkerCategory === 'goal') {
+      return goals
+        .filter((g) => !q || g.name.toLowerCase().includes(q))
+        .map((g) => ({
+          id: g.id,
+          title: g.name,
+          subtitle: `Target: ${formatCurrency(g.targetAmount, g.currency)}`,
+          isLinked: isEntityLinked('goal', g.id),
+        }));
+    }
+    return [];
+  }, [
+    doc,
+    linkerCategory,
+    linkerSearch,
+    transactions,
+    assets,
+    liabilities,
+    accounts,
+    notes,
+    peopleLedger,
+    goals,
+    isEntityLinked,
+  ]);
+
   if (!doc) return null;
 
   const handleDownload = () => {
@@ -261,18 +413,6 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
 
   const handleUnlink = async (linkType: LinkedEntityType, linkId: string) => {
     await unlinkDocumentFromEntity(doc.id, linkType, linkId);
-  };
-
-  // Compile active links
-  const activeLinks =
-    doc.links && doc.links.length > 0
-      ? doc.links
-      : doc.linkedType && doc.linkedType !== 'none' && doc.linkedId
-      ? [{ entityType: doc.linkedType, entityId: doc.linkedId, linkedAt: doc.createdAt }]
-      : [];
-
-  const isEntityLinked = (type: LinkedEntityType, id: string) => {
-    return activeLinks.some((l) => l.entityType === type && l.entityId === id);
   };
 
   const getEnrichedLinkInfo = (link: DocumentLink) => {
@@ -394,137 +534,6 @@ export const DocumentDetailModal: React.FC<DocumentDetailModalProps> = ({
         break;
     }
   };
-
-  // Safe display for Upload Date
-  const safeUploadDate = useMemo(() => {
-    return formatReadableDateTime(doc.createdAt) || formatReadableDate(doc.createdAt) || 'Recently uploaded';
-  }, [doc.createdAt]);
-
-  // Safe display for Last Modified
-  const safeModifiedDate = useMemo(() => {
-    const d = doc.updatedAt || doc.createdAt;
-    return formatReadableDateTime(d) || formatReadableDate(d) || 'Recently';
-  }, [doc.updatedAt, doc.createdAt]);
-
-  // Available linkable items filtered by search
-  const linkableItems = useMemo(() => {
-    const q = linkerSearch.toLowerCase().trim();
-    if (linkerCategory === 'transaction') {
-      return transactions
-        .filter(
-          (t) =>
-            !q ||
-            t.type.toLowerCase().includes(q) ||
-            t.amount.toString().includes(q) ||
-            (t.note && t.note.toLowerCase().includes(q)) ||
-            (t.date && t.date.includes(q))
-        )
-        .slice(0, 40)
-        .map((t) => ({
-          id: t.id,
-          title: `${t.type.toUpperCase()}: ${t.currency} ${t.amount}`,
-          subtitle: `${t.date}${t.note ? ` • ${t.note}` : ''}`,
-          isLinked: isEntityLinked('transaction', t.id),
-        }));
-    }
-    if (linkerCategory === 'asset') {
-      return assets
-        .filter(
-          (a) =>
-            !q ||
-            a.name.toLowerCase().includes(q) ||
-            (a.type && a.type.toLowerCase().includes(q))
-        )
-        .map((a) => ({
-          id: a.id,
-          title: a.name,
-          subtitle: `${formatCurrency(a.currentValue, a.currency)} • ${a.type.toUpperCase()}`,
-          isLinked: isEntityLinked('asset', a.id),
-        }));
-    }
-    if (linkerCategory === 'liability') {
-      return liabilities
-        .filter(
-          (l) =>
-            !q ||
-            l.name.toLowerCase().includes(q) ||
-            (l.lender && l.lender.toLowerCase().includes(q))
-        )
-        .map((l) => ({
-          id: l.id,
-          title: l.name,
-          subtitle: `Balance: ${formatCurrency(l.outstandingBalance, l.currency)}${l.lender ? ` • ${l.lender}` : ''}`,
-          isLinked: isEntityLinked('liability', l.id),
-        }));
-    }
-    if (linkerCategory === 'account') {
-      return accounts
-        .filter(
-          (acc) =>
-            !q ||
-            acc.name.toLowerCase().includes(q) ||
-            (acc.accountNumberLast4 && acc.accountNumberLast4.includes(q))
-        )
-        .map((acc) => ({
-          id: acc.id,
-          title: acc.name,
-          subtitle: `${formatCurrency(acc.balance, acc.currency)} • ${acc.type.toUpperCase()}`,
-          isLinked: isEntityLinked('account', acc.id),
-        }));
-    }
-    if (linkerCategory === 'note') {
-      return notes
-        .filter(
-          (n) =>
-            !q ||
-            n.title.toLowerCase().includes(q) ||
-            (n.content && n.content.toLowerCase().includes(q))
-        )
-        .map((n) => ({
-          id: n.id,
-          title: n.title,
-          subtitle: `Vault Note • ${formatReadableDate(n.updatedAt || n.createdAt)}`,
-          isLinked: isEntityLinked('note', n.id),
-        }));
-    }
-    if (linkerCategory === 'people') {
-      return peopleLedger
-        .filter(
-          (p) =>
-            !q ||
-            p.contactName.toLowerCase().includes(q) ||
-            (p.contactPhone && p.contactPhone.includes(q))
-        )
-        .map((p) => ({
-          id: p.id,
-          title: p.contactName,
-          subtitle: `${p.type.toUpperCase()}: ${p.currency} ${p.amount}`,
-          isLinked: isEntityLinked('people', p.id),
-        }));
-    }
-    if (linkerCategory === 'goal') {
-      return goals
-        .filter((g) => !q || g.name.toLowerCase().includes(q))
-        .map((g) => ({
-          id: g.id,
-          title: g.name,
-          subtitle: `Target: ${formatCurrency(g.targetAmount, g.currency)}`,
-          isLinked: isEntityLinked('goal', g.id),
-        }));
-    }
-    return [];
-  }, [
-    linkerCategory,
-    linkerSearch,
-    transactions,
-    assets,
-    liabilities,
-    accounts,
-    notes,
-    peopleLedger,
-    goals,
-    activeLinks,
-  ]);
 
   return (
     <Modal
